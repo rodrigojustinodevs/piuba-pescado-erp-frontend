@@ -30,9 +30,11 @@ export type Snapshot = {
   status: string;
   readOnly: boolean;
   daysLeftInTrial: number | null;
+  /** Entitlements adicionais (ex.: cota de IA). */
+  extra?: Record<string, unknown>[];
 };
 
-export const snapshot = ({ status, readOnly, daysLeftInTrial }: Snapshot) => ({
+export const snapshot = ({ status, readOnly, daysLeftInTrial, extra = [] }: Snapshot) => ({
   plan: { code: 'free', name: 'Free' },
   status,
   readOnly,
@@ -50,6 +52,7 @@ export const snapshot = ({ status, readOnly, daysLeftInTrial }: Snapshot) => ({
       resetPeriod: null,
       resetsAt: null,
     },
+    ...extra,
   ],
 });
 
