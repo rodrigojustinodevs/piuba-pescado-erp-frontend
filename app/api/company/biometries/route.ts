@@ -6,7 +6,7 @@ import type {
 } from '@/features/biometry';
 import { mapApiBiometry, mapApiBiometryList } from '@/features/biometry/utils/apiMapper';
 import { createListGetHandler, createUpsertHandler } from '@/shared/lib/api/routeFactories';
-import { buildPaginationQueryString } from '@/shared/lib/pagination/paginationQuery';
+import { buildPaginationQueryStringWithPassthrough } from '@/shared/lib/pagination/paginationQuery';
 
 const CONTEXT = 'Biometries API Proxy';
 
@@ -15,7 +15,10 @@ export const GET = createListGetHandler<ApiBiometryListResponse, BiometryListRes
   mapResponse: mapApiBiometryList,
   context: CONTEXT,
   buildQueryString: (searchParams) =>
-    buildPaginationQueryString(searchParams, { limitParam: 'per_page' }),
+    buildPaginationQueryStringWithPassthrough(searchParams, {
+      limitParam: 'per_page',
+      passthrough: ['batch_id'],
+    }),
 });
 
 type ApiBiometryCreateResponse = { response?: ApiBiometry } | ApiBiometry;

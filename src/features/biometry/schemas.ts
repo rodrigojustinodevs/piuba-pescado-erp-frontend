@@ -9,7 +9,8 @@ export const createBiometrySchema = z.object({
     .number()
     .int('Quantidade da amostra deve ser um número inteiro')
     .min(1, 'Quantidade da amostra deve ser pelo menos 1'),
-  fcr: z.number().min(0, 'FCR deve ser maior ou igual a zero'),
+  // FCA é calculado pela API; o campo só existe para preservar o valor na edição.
+  fcr: z.number().min(0, 'FCR deve ser maior ou igual a zero').optional(),
 });
 
 export const updateBiometrySchema = createBiometrySchema.extend({

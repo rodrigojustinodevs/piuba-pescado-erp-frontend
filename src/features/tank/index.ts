@@ -42,3 +42,5 @@ export {
   TankDialog,
   TankDetailsDialog,
 } from './components';
+
+export { PondsQuota } from './components/PondsQuota';

@@ -13,7 +13,7 @@ import {
   usePlans,
   useSubscription,
 } from '../hooks/queries';
-import { useRetryCooldown } from '../hooks/useRetryCooldown';
+import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
 import type { BillingCycle, Plan, PlanTier, Subscription, SubscriptionChange } from '../types';
 import { previewCancel } from '../utils/changePreview';
 import { formatBRL, formatDate, planPrice } from '../utils/format';

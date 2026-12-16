@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from '@/shared/components/ui/Dialog';
 import { Button } from '@/shared/components/ui/Button';
+import { isHandledGlobally } from '@/shared/lib/http/apiError';
 import { useOnboardingGate } from '../hooks/useOnboardingGate';
 import { useDismissOnboarding } from '../hooks/useDismissOnboarding';
 import { OnboardingStepper } from './OnboardingStepper';
@@ -44,17 +45,24 @@ export function OnboardingWizardModal() {
 
         <div className="py-2">{step.render()}</div>
 
+        {dismiss.isError && !isHandledGlobally(dismiss.error) ? (
+          <p role="alert" className="text-sm text-destructive">
+            {dismiss.error.message || 'Não foi possível concluir o onboarding. Tente de novo.'}
+          </p>
+        ) : null}
+
         <DialogFooter className="sm:items-center sm:justify-between">
-          <p className="text-xs text-muted-foreground">
+          <p id="onboarding-finish-hint" className="text-xs text-muted-foreground">
             {gate.canFinishTanksStep
-              ? 'Etapa concluída — você já pode fechar.'
-              : 'Cadastre pelo menos um tanque para concluir esta etapa.'}
+              ? 'Etapa concluída. Você já pode concluir o onboarding.'
+              : 'Para concluir, cadastre pelo menos um tanque.'}
           </p>
           <Button
-            disabled={!gate.canFinishTanksStep}
+            disabled={!gate.canFinishTanksStep || dismiss.isPending}
+            aria-describedby="onboarding-finish-hint"
             onClick={() => dismiss.mutate(undefined, { onSuccess: () => setClosedForNow(true) })}
           >
-            Concluir
+            {dismiss.isPending ? 'Concluindo…' : 'Concluir'}
           </Button>
         </DialogFooter>
       </DialogContent>

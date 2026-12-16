@@ -2,19 +2,27 @@
 
 import { Suspense } from 'react';
 import Link from 'next/link';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { useForm } from 'react-hook-form';
+import { useSearchParams } from 'next/navigation';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Lock } from 'lucide-react';
 import { z } from 'zod';
 import { resetPasswordSchema, useResetPassword, type ResetPasswordFormData } from '@/features/auth';
 import { AuthCard } from '@/features/auth/components/AuthCard';
+import { PasswordChecklist } from '@/features/auth/components/PasswordChecklist';
+import { DEFAULT_PASSWORD_POLICY } from '@/features/auth/utils/passwordPolicy';
 import { PasswordInput } from '@/shared/components/form';
-import { Button } from '@/shared/components/ui/Button';
+import { Button, buttonVariants } from '@/shared/components/ui/Button';
+import { cn } from '@/shared/lib/utils';
 
 const formSchema = z
   .object({
-    password: z.string().min(8, 'Senha deve ter no mínimo 8 caracteres'),
+    password: z
+      .string()
+      .min(
+        DEFAULT_PASSWORD_POLICY.minLength,
+        `A senha deve ter pelo menos ${DEFAULT_PASSWORD_POLICY.minLength} caracteres.`,
+      ),
     password_confirmation: z.string().min(1, 'Confirme a senha'),
   })
   .refine((d) => d.password === d.password_confirmation, {
@@ -23,7 +31,6 @@ const formSchema = z
   });
 
 function ResetPasswordForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const token = params.get('token') ?? '';
   const email = params.get('email') ?? '';
@@ -38,8 +45,12 @@ function ResetPasswordForm() {
   const {
     register,
     handleSubmit,
+    control,
     formState: { errors },
   } = useForm<ResetPasswordFormData>({ resolver: zodResolver(formSchema) });
+  const password = useWatch({ control, name: 'password' }) ?? '';
+  // "Token inválido ou expirado." da API: o link não serve mais; a saída é pedir outro.
+  const tokenExpired = isError && /token/i.test(error.message);
 
   if (!linkValid) {
     return (
@@ -68,9 +79,9 @@ function ResetPasswordForm() {
         <output className="block rounded-md border border-green-100 bg-green-50 p-3 text-sm text-green-700">
           Senha redefinida com sucesso.
         </output>
-        <Button className="mt-6 w-full" onClick={() => router.push('/login')}>
+        <Link href="/login" className={cn(buttonVariants(), 'mt-6 w-full')}>
           Ir para o login
-        </Button>
+        </Link>
       </>
     );
   }
@@ -96,8 +107,14 @@ function ResetPasswordForm() {
             inputClassName="pl-10"
             {...register('password')}
             error={errors.password?.message}
+            aria-describedby="password-rules"
           />
         </div>
+        <PasswordChecklist
+          id="password-rules"
+          password={password}
+          policy={DEFAULT_PASSWORD_POLICY}
+        />
       </div>
       <div>
         <label
@@ -126,6 +143,17 @@ function ResetPasswordForm() {
           className="rounded-md border border-red-100 bg-red-50 p-3 text-sm text-red-600"
         >
           {error.message}
+          {tokenExpired ? (
+            <>
+              {' '}
+              <Link
+                href="/forgot-password"
+                className="font-medium underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+              >
+                Solicitar novo link
+              </Link>
+            </>
+          ) : null}
         </div>
       )}
       <Button type="submit" disabled={isPending} className="w-full">

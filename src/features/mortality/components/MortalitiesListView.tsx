@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import {
   CAUSE_LABELS,
@@ -97,7 +98,7 @@ export function MortalitiesListView({
     [],
   );
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (row: Mortality) => [
       {
         label: 'Ver detalhes',
@@ -118,6 +119,15 @@ export function MortalitiesListView({
       },
     ],
     [handleDelete, isDeleting, openMortalityDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-mortality', write: true },
+        Excluir: { permission: 'delete-mortality', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -183,6 +193,7 @@ export function MortalitiesListView({
         subtitle="Acompanhe perdas, identifique padrões e proteja a saúde dos seus lotes."
         dialogOpen
         dialogLabel="Registrar Mortalidade"
+        createGate={{ permission: 'create-mortality', write: true }}
         setDialogOpen={() => openMortalityDialog('create')}
       />
 

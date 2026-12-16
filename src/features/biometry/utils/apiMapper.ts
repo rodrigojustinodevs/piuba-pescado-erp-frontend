@@ -5,6 +5,12 @@ import type {
   BiometryListResponse,
 } from '../types';
 
+function nullableNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === '') return null;
+  const n = typeof value === 'number' ? value : Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
 function coerceNumber(value: unknown, fallback = 0): number {
   const n = typeof value === 'number' ? value : Number(value);
   return Number.isFinite(n) ? n : fallback;
@@ -21,6 +27,9 @@ export type ApiBiometryDetail = {
   sampleWeight?: number;
   sampleQuantity?: number;
   fcr: number;
+  biomassEstimated?: number | string | null;
+  densityAtTime?: number | string | null;
+  recommendedRation?: number | string | null;
   createdAt: string;
   updatedAt: string;
   batchName?: string;
@@ -39,6 +48,9 @@ export function mapApiBiometry(api: ApiBiometry): Biometry {
     sampleWeight: coerceNumber(api.sampleWeight),
     sampleQuantity: coerceNumber(api.sampleQuantity),
     fcr: coerceNumber(api.fcr),
+    biomassEstimated: nullableNumber(api.biomassEstimated),
+    densityAtTime: nullableNumber(api.densityAtTime),
+    recommendedRation: nullableNumber(api.recommendedRation),
     createdAt: api.createdAt,
     updatedAt: api.updatedAt,
   };
@@ -58,6 +70,9 @@ export function mapApiBiometryDetail(api: ApiBiometryDetail): Biometry {
     sampleWeight: coerceNumber(api.sampleWeight),
     sampleQuantity: coerceNumber(api.sampleQuantity),
     fcr: coerceNumber(api.fcr),
+    biomassEstimated: nullableNumber(api.biomassEstimated),
+    densityAtTime: nullableNumber(api.densityAtTime),
+    recommendedRation: nullableNumber(api.recommendedRation),
     createdAt: api.createdAt,
     updatedAt: api.updatedAt,
   };

@@ -5,6 +5,7 @@ import { DataTable, type DataTableAction, type DataTableColumn } from '@/shared/
 import { SensorType, sensorTypeLabels } from '../../sensor/types';
 import { Minus, Radio, TrendingDown, TrendingUp, type LucideIcon } from 'lucide-react';
 import { Badge } from '@/shared/components/ui/Badge';
+import { paramForSensor, rangeLabel } from '../utils/thresholds';
 
 type Trend = 'up' | 'down' | 'stable';
 type IdealRanges = Record<
@@ -64,7 +65,12 @@ function WaterQualityRangeCell({
   return (
     <>
       <span className="font-mono text-sm text-muted-foreground">
-        {range.min} – {range.max} {row.tank?.sensor?.unit}
+        {(() => {
+          const param = paramForSensor(sensorType);
+          return param
+            ? rangeLabel(param)
+            : `${range.min} – ${range.max} ${row.tank?.sensor?.unit ?? ''}`;
+        })()}
       </span>
       <span className="text-xs text-muted-foreground">
         {range.critical.min} – {range.critical.max} {row.tank?.sensor?.unit}

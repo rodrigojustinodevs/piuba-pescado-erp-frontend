@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { parameterStatus, rangeLabel, type WaterParam } from '../utils/thresholds';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTanks } from '@/features/tank';
 import { FormActions, FormCardSection } from '@/shared/components/form';
@@ -28,6 +29,18 @@ type WaterQualityFormProps = {
 };
 
 export { toDateTimeLocalInputValue as toDateTimeLocalValue } from '@/shared/utils/datetimeForm';
+
+/** Faixa da API abaixo do campo; fora dela vira aviso (a medição continua permitida). */
+function paramHint(param: WaterParam, value: unknown) {
+  const status = parameterStatus(param, value);
+  const base = `Faixa: ${rangeLabel(param)}.`;
+  if (!status || status.inRange || Number(value) === 0)
+    return { helperText: base, helperTone: 'default' as const };
+  return {
+    helperText: `${base} Valor ${status.tone === 'danger' ? 'crítico' : 'fora da faixa'}: a API vai abrir um alerta.`,
+    helperTone: 'warning' as const,
+  };
+}
 
 export function WaterQualityForm({
   initialValues,
@@ -62,6 +75,13 @@ export function WaterQualityForm({
       notes: '',
     },
   });
+
+  const watched = {
+    ph: useWatch({ control, name: 'ph' }),
+    dissolvedOxygen: useWatch({ control, name: 'dissolvedOxygen' }),
+    temperature: useWatch({ control, name: 'temperature' }),
+    ammonia: useWatch({ control, name: 'ammonia' }),
+  };
 
   useEffect(() => {
     if (initialValues) reset(initialValues);
@@ -145,6 +165,7 @@ export function WaterQualityForm({
             disabled={isSubmitting}
             {...register('ph', { valueAsNumber: true })}
             error={errors.ph?.message}
+            {...paramHint('ph', watched.ph)}
           />
 
           <Input
@@ -155,6 +176,7 @@ export function WaterQualityForm({
             disabled={isSubmitting}
             {...register('dissolvedOxygen', { valueAsNumber: true })}
             error={errors.dissolvedOxygen?.message}
+            {...paramHint('dissolvedOxygen', watched.dissolvedOxygen)}
           />
 
           <Input
@@ -165,6 +187,7 @@ export function WaterQualityForm({
             disabled={isSubmitting}
             {...register('temperature', { valueAsNumber: true })}
             error={errors.temperature?.message}
+            {...paramHint('temperature', watched.temperature)}
           />
 
           <Input
@@ -175,6 +198,7 @@ export function WaterQualityForm({
             disabled={isSubmitting}
             {...register('ammonia', { valueAsNumber: true })}
             error={errors.ammonia?.message}
+            {...paramHint('ammonia', watched.ammonia)}
           />
 
           <Input

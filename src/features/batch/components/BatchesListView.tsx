@@ -5,6 +5,7 @@ import type { Batch, BatchCultivation, BatchDialogMode, BatchesListViewProps } f
 import { BatchTable } from './BatchTable';
 import { BatchCreateDialog } from './BatchCreateDialog';
 import { ListHeader, Pagination, SearchField } from '@/shared/components/list';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { SpinnerIcon } from '@/shared/components/icons/AppIcons';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import { CheckCircle2, Eye, Fish, Package, Pencil, Sprout, Trash } from 'lucide-react';
@@ -69,27 +70,38 @@ export function BatchesListView({
   }, [search, statusFilter, cultivationFilter, data?.batches]);
   const visibleBatches = filtered ?? filteredBatches;
 
+  const { guardAll } = useActionGuard();
   const getRowActions = useCallback(
-    (batch: Batch) => [
-      {
-        label: 'Ver detalhes',
-        onClick: () => openBatchDialog('view', batch),
-        icon: <Eye className="h-4 w-4" />,
-      },
-      {
-        label: 'Editar',
-        onClick: () => openBatchDialog('edit', batch),
-        icon: <Pencil className="h-4 w-4" />,
-      },
-      {
-        label: 'Excluir',
-        onClick: () => handleDelete(batch.id, batch.species),
-        disabled: isDeleting,
-        variant: 'danger' as const,
-        icon: <Trash className="h-4 w-4" />,
-      },
-    ],
-    [handleDelete, isDeleting, openBatchDialog],
+    (batch: Batch) =>
+      guardAll([
+        [
+          {
+            label: 'Ver detalhes',
+            onClick: () => openBatchDialog('view', batch),
+            icon: <Eye className="h-4 w-4" />,
+          },
+          null,
+        ],
+        [
+          {
+            label: 'Editar',
+            onClick: () => openBatchDialog('edit', batch),
+            icon: <Pencil className="h-4 w-4" />,
+          },
+          { permission: 'update-batch', write: true },
+        ],
+        [
+          {
+            label: 'Excluir',
+            onClick: () => handleDelete(batch.id, batch.species),
+            disabled: isDeleting,
+            variant: 'danger' as const,
+            icon: <Trash className="h-4 w-4" />,
+          },
+          { permission: 'delete-batch', write: true },
+        ],
+      ]),
+    [guardAll, handleDelete, isDeleting, openBatchDialog],
   );
 
   const renderContent = () => {
@@ -159,6 +171,7 @@ export function BatchesListView({
         dialogOpen
         dialogLabel="Novo Lote"
         setDialogOpen={() => openBatchDialog('create')}
+        createGate={{ permission: 'create-batch', write: true }}
       />
 
       <div className="grid gap-4 md:grid-cols-4">

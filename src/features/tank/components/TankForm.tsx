@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm, useWatch, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createTankSchema, type CreateTankFormData } from '../schemas';
 import type { Tank } from '../types';
@@ -9,6 +9,9 @@ import { useCompanies } from '@/features/company';
 import { useTankTypes } from '../hooks/useTankTypes';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { FormActions, TextInput, NumberInput, Select } from '@/shared/components/form';
+import { useEntitlements } from '@/shared/access/useEntitlements';
+import { FeatureKey } from '@/shared/access/types';
+import { limitMessage } from '@/shared/access/messages';
 
 interface TankFormProps {
   initialData?: Tank;
@@ -57,6 +60,22 @@ export function TankForm({
           status: 'active' as const,
         },
   });
+
+  // Tanque ativo ocupa vaga de `ponds.included`; criar ou reativar consome uma (inativo não).
+  const status = useWatch({ control, name: 'status' });
+  const { usage, snapshot, requiredPlanFor } = useEntitlements();
+  const ponds = usage(FeatureKey.PONDS);
+  const takesSlot = status === 'active' && initialData?.status !== 'active';
+  const noSlotLeft = ponds !== null && ponds.remaining !== null && ponds.remaining <= 0;
+  const statusHint =
+    takesSlot && noSlotLeft
+      ? limitMessage({
+          feature: FeatureKey.PONDS,
+          limit: ponds.limit,
+          currentPlan: String(snapshot?.plan.code ?? ''),
+          requiredPlan: requiredPlanFor(FeatureKey.PONDS),
+        })
+      : 'Tanque inativo não ocupa vaga do plano.';
 
   useEffect(() => {
     if (!isMaster() && user?.companyId && !initialData) {
@@ -153,6 +172,7 @@ export function TankForm({
             ]}
             {...register('status')}
             error={errors.status?.message}
+            helperText={errors.status ? undefined : statusHint}
           />
         </div>
       </div>

@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import type { Harvest, HarvestDialogMode, HarvestListResponse, HarvestStatus } from '../types';
 import { HARVEST_STATUS_LABELS } from '../types';
@@ -124,7 +125,7 @@ export function HarvestsListView({
     setDialogOpen(true);
   }, []);
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (row: Harvest): DataTableAction[] =>
       createStandardRowActions(
         () => openDialog('view', row),
@@ -133,6 +134,15 @@ export function HarvestsListView({
         isDeleting,
       ),
     [handleDelete, isDeleting, openDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-harvest', write: true },
+        Excluir: { permission: 'delete-harvest', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -185,6 +195,7 @@ export function HarvestsListView({
         subtitle="Gerencie as despescas com controle de biomassa, classificação por tamanho e resultado financeiro."
         dialogOpen
         dialogLabel="Nova Despesca"
+        createGate={{ permission: 'create-harvest', write: true }}
         setDialogOpen={() => openDialog('create')}
       />
 

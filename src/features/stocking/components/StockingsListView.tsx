@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useState } from 'react';
 import type { Stocking, StockingDialogMode, StockingListResponse } from '../types';
 import { StockingCreateDialog } from './StockingCreateDialog';
@@ -69,7 +70,7 @@ export function StockingsListView({
     [handleDelete],
   );
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (stocking: Stocking) => [
       {
         label: 'Ver detalhes',
@@ -90,6 +91,15 @@ export function StockingsListView({
       },
     ],
     [batchMap, handleStockingDelete, isDeleting, openStockingDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { role: 'manager', write: true },
+        Excluir: { role: 'manager', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -152,6 +162,7 @@ export function StockingsListView({
         subtitle="Gerencie e acompanhe os povoamentos de lotes"
         dialogOpen
         dialogLabel="Novo Povoamento"
+        createGate={{ role: 'operator', write: true }}
         setDialogOpen={() => openStockingDialog('create')}
       />
 

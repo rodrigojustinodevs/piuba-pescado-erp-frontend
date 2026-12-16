@@ -1,5 +1,6 @@
 'use client';
 
+import { GatedMenuItem } from '@/shared/access/GatedMenuItem';
 import {
   Building2,
   Calendar,
@@ -75,16 +76,22 @@ export function TankCards({
                   <DropdownMenuItem onClick={() => openTankDialog('view', tank)}>
                     <Eye /> Visualizar
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => openTankDialog('edit', tank)}>
+                  <GatedMenuItem
+                    permission="update-tank"
+                    write
+                    onSelect={() => openTankDialog('edit', tank)}
+                  >
                     <Pencil /> Editar
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
+                  </GatedMenuItem>
+                  <GatedMenuItem
+                    permission="delete-tank"
+                    write
                     className="text-destructive focus:text-destructive"
                     disabled={isDeleting}
-                    onClick={() => onDelete(tank.id, tank.name)}
+                    onSelect={() => onDelete(tank.id, tank.name)}
                   >
                     <Trash2 /> Excluir
-                  </DropdownMenuItem>
+                  </GatedMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </CardHeader>

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { useTanks } from '@/features/tank';
+import { useEntitlements } from '@/shared/access/useEntitlements';
 import { useOnboardingProgress } from './useOnboardingProgress';
 import { useUpdateOnboardingStep } from './useUpdateOnboardingStep';
 import type { OnboardingStepStatus } from '../types';
@@ -21,7 +22,10 @@ const TANKS_ROUTE_PREFIX = '/company/tanks';
 export function useOnboardingGate() {
   const pathname = usePathname();
   const { isAuthenticated, isLoading, isCompanyAdmin, hasCompany } = useAuthContext();
-  const eligible = isAuthenticated && !isLoading && isCompanyAdmin() && hasCompany();
+  // Onboarding é do company_admin (permissão `edit-company`); manager e operator não veem.
+  // Em somente leitura o checklist não tem o que fazer (toda escrita volta 402): fica oculto.
+  const { isReadOnly } = useEntitlements();
+  const eligible = isAuthenticated && !isLoading && isCompanyAdmin() && hasCompany() && !isReadOnly;
 
   const { data: progress, isLoading: progressLoading } = useOnboardingProgress(eligible);
   const { data: tanksData } = useTanks({ limit: 1, enabled: eligible });

@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import type {
   WaterQuality,
@@ -42,16 +43,26 @@ import { Sensor, SensorType } from '../../sensor/types';
 import { Progress } from '@/shared/components/ui/Progress';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/components/ui/Tabs';
 import { WaterQualityTable } from './WaterQualityTable';
+import { paramForSensor, parameterStatus } from '../utils/thresholds';
 
+/** Faixas exibidas e usadas na avaliação do sensor: as da API (`WaterQualityThresholds`). */
 const idealRanges: Record<
   SensorType,
   { min: number; max: number; critical: { min: number; max: number } }
 > = {
-  temperature: { min: 24, max: 30, critical: { min: 20, max: 34 } },
-  ph: { min: 6.5, max: 8.5, critical: { min: 5.5, max: 9.5 } },
-  oxygen: { min: 5, max: 10, critical: { min: 3, max: 12 } },
-  dissolved_oxygen: { min: 5, max: 10, critical: { min: 3, max: 12 } },
-  ammonia: { min: 0, max: 35, critical: { min: 0, max: 35 } },
+  temperature: { min: 20, max: 32, critical: { min: 20, max: 32 } },
+  ph: { min: 6.5, max: 8.5, critical: { min: 6.5, max: 8.5 } },
+  oxygen: {
+    min: 5,
+    max: Number.POSITIVE_INFINITY,
+    critical: { min: 5, max: Number.POSITIVE_INFINITY },
+  },
+  dissolved_oxygen: {
+    min: 5,
+    max: Number.POSITIVE_INFINITY,
+    critical: { min: 5, max: Number.POSITIVE_INFINITY },
+  },
+  ammonia: { min: 0, max: 0.1, critical: { min: 0, max: 0.1 } },
   etc: { min: 0, max: 25, critical: { min: 0, max: 25 } },
 };
 
@@ -67,14 +78,12 @@ const typeIcon: Record<SensorType, typeof Thermometer> = {
 function evaluateQuality(sensor?: Sensor): Quality {
   if (!sensor) return 'unknown';
   if (sensor.status === 'offline' || sensor.lastReading === null) return 'unknown';
-  const range = idealRanges[sensor.sensorType];
-  const v = sensor.lastReading;
-  if (v < range.critical.min || v > range.critical.max) return 'critical';
-  if (v < range.min || v > range.max) return 'warning';
-  const span = range.max - range.min;
-  const center = (range.max + range.min) / 2;
-  const dist = Math.abs(v - center) / (span / 2);
-  return dist < 0.5 ? 'excellent' : 'good';
+  const param = paramForSensor(sensor.sensorType);
+  if (!param) return 'unknown';
+  const status = parameterStatus(param, sensor.lastReading);
+  if (!status) return 'unknown';
+  if (status.inRange) return 'good';
+  return status.tone === 'danger' ? 'critical' : 'warning';
 }
 
 const qualityConfig: Record<
@@ -212,7 +221,7 @@ export function WaterQualitiesListView({
     return Array.from(map.values());
   }, [enriched]);
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (w: WaterQuality) => {
       const label = `${w.tank?.name ?? 'Tanque'} · pH ${w.ph}`;
       return [
@@ -236,6 +245,15 @@ export function WaterQualitiesListView({
       ];
     },
     [handleDelete, isDeleting, openWaterQualityDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { role: 'manager', write: true },
+        Excluir: { role: 'manager', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -319,6 +337,7 @@ export function WaterQualitiesListView({
         subtitle="Monitoramento dos parâmetros físico-químicos dos viveiros"
         dialogOpen
         dialogLabel="Nova medição"
+        createGate={{ role: 'operator', write: true }}
         setDialogOpen={() => openWaterQualityDialog('create')}
       />
 

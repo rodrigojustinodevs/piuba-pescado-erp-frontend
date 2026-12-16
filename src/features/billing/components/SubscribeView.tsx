@@ -9,7 +9,7 @@ import { HttpError, extractHttpStatus } from '@/shared/lib/http/httpError';
 import { cn } from '@/shared/lib/utils';
 import { maskCpfCnpj } from '@/shared/utils/documentMask';
 import { usePlans, useSubscribe, useSubscription } from '../hooks/queries';
-import { useRetryCooldown } from '../hooks/useRetryCooldown';
+import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
 import type { BillingCycle, PaidPlanTier, PaymentMethod, Plan } from '../types';
 import { onlyDigits, validateDocument } from '../utils/document';
 import { billingErrorMessage, isUncertainFailure } from '../utils/errors';

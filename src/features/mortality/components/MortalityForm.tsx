@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useForm, useWatch } from 'react-hook-form';
+import { useSurvivalRate } from '../hooks/useSurvivalRate';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   CAUSE_LABELS,
@@ -92,10 +93,22 @@ export function MortalityForm({
     if (initialValues) reset(initialValues);
   }, [initialValues, reset]);
 
+  // A API recusa mortalidade acima dos sobreviventes (MortalityExceedsSurvivorsException).
+  // Na edição, a quantidade já registrada volta a contar como disponível.
+  const batchId = useWatch({ control, name: 'batchId' });
+  const quantity = useWatch({ control, name: 'quantity' });
+  const { data: survival } = useSurvivalRate(batchId);
+  const editingSameBatch = Boolean(initialValues) && initialValues?.batchId === batchId;
+  const maxQuantity = survival
+    ? survival.currentSurvivors + (editingSameBatch ? (initialValues?.quantity ?? 0) : 0)
+    : undefined;
+  const exceeds = maxQuantity !== undefined && Number(quantity) > maxQuantity;
+
   return (
     <form
       className="space-y-6"
       onSubmit={handleSubmit((data) => {
+        if (exceeds) return;
         onSubmit({
           ...data,
           mortalityDate: toMortalityDateString(data.mortalityDate),
@@ -134,8 +147,17 @@ export function MortalityForm({
           min={1}
           step={1}
           disabled={isSubmitting}
+          max={maxQuantity}
           {...register('quantity', { valueAsNumber: true })}
-          error={errors.quantity?.message}
+          error={
+            errors.quantity?.message ??
+            (exceeds
+              ? `O lote tem ${maxQuantity} peixes vivos. Informe no máximo ${maxQuantity}.`
+              : undefined)
+          }
+          helperText={
+            maxQuantity === undefined ? undefined : `Peixes vivos no lote: ${maxQuantity}.`
+          }
         />
 
         <Controller
@@ -193,6 +215,7 @@ export function MortalityForm({
         submitLabel={submitLabel}
         loadingLabel={submittingLabel}
         isLoading={isSubmitting}
+        disabled={exceeds}
         onCancel={onCancel}
       />
     </form>

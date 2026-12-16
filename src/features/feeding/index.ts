@@ -17,6 +17,7 @@ export {
   useUpdateFeeding,
   useDeleteFeeding,
   useFeedingStocks,
+  useBatchHasFeeding,
   type UseCreateFeedingOptions,
   type UseUpdateFeedingOptions,
 } from './hooks';

@@ -7,3 +7,4 @@ export { useUpdateFeeding } from './useUpdateFeeding';
 export type { UseUpdateFeedingOptions } from './useUpdateFeeding';
 export { useDeleteFeeding } from './useDeleteFeeding';
 export { useFeedingStocks } from './useFeedingStocks';
+export { useBatchHasFeeding } from './useBatchHasFeeding';

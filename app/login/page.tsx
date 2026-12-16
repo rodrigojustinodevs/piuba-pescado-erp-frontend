@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import { Suspense } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Fish, Mail, Lock } from 'lucide-react';
@@ -8,6 +10,19 @@ import { useAuth, loginSchema, type LoginFormData } from '@/features/auth';
 import { ErrorMessages } from '@/shared/constants/errorMessages';
 import { EmailInput, PasswordInput } from '@/shared/components/form';
 import { Button } from '@/shared/components/ui/Button';
+import { Alert, AlertDescription } from '@/shared/components/ui/Alert';
+import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
+
+/** Chegou aqui porque a sessão acabou (senha trocada, refresh recusado ou janela vencida). */
+function SessionEndedNotice() {
+  const reason = useSearchParams().get('reason');
+  if (reason !== 'session_ended') return null;
+  return (
+    <Alert className="mb-5">
+      <AlertDescription>{ErrorMessages.SESSION_ENDED}</AlertDescription>
+    </Alert>
+  );
+}
 
 function LoginHero() {
   return (
@@ -53,7 +68,11 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
+  // Bloqueio por tentativas (5 falhas em 60 s): o botão espera o tempo da API.
+  const lockedFor = useRetryCooldown(isLoginError ? loginError : null);
+
   const onSubmit = (data: LoginFormData) => {
+    if (lockedFor > 0) return;
     resetLoginError();
     login(data);
   };
@@ -68,6 +87,10 @@ export default function LoginPage() {
             <h1 className="text-balance text-xl font-bold text-gray-900">Acesse sua conta</h1>
             <p className="mt-1 text-sm text-gray-500">Entre com suas credenciais para continuar.</p>
           </header>
+
+          <Suspense fallback={null}>
+            <SessionEndedNotice />
+          </Suspense>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
             <div>
@@ -128,8 +151,12 @@ export default function LoginPage() {
               </div>
             )}
 
-            <Button type="submit" disabled={isLoading} className="w-full">
-              {isLoading ? 'Autenticando…' : 'Entrar'}
+            <Button type="submit" disabled={isLoading || lockedFor > 0} className="w-full">
+              {isLoading
+                ? 'Autenticando…'
+                : lockedFor > 0
+                  ? `Tente de novo em ${lockedFor}\u00a0s`
+                  : 'Entrar'}
             </Button>
 
             <p className="text-center text-sm text-gray-500">

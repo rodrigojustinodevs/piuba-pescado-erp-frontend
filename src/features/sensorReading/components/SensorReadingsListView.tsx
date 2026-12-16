@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { SensorReading, SensorReadingListResponse, SensorReadingType } from '../types';
 import { SensorReadingTable } from './SensorReadingTable';
@@ -175,7 +176,7 @@ export function SensorReadingsListView({
     [],
   );
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (sensorReading: SensorReading) => [
       {
         label: 'Ver detalhes',
@@ -200,6 +201,15 @@ export function SensorReadingsListView({
       },
     ],
     [handleDelete, isDeleting, openSensorReadingDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-sensor-reading', write: true },
+        Excluir: { permission: 'delete-sensor-reading', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -252,6 +262,7 @@ export function SensorReadingsListView({
         subtitle="Histórico de medições registradas pelos sensores."
         dialogOpen
         dialogLabel="Nova leitura"
+        createGate={{ permission: 'create-sensor-reading', write: true }}
         setDialogOpen={() => openSensorReadingDialog('create')}
       />
 

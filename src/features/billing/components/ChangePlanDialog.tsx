@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useChangeSubscription } from '../hooks/queries';
-import { useRetryCooldown } from '../hooks/useRetryCooldown';
+import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
 import type { BillingCycle, PaymentMethod, Plan, PlanTier, Subscription } from '../types';
 import { previewChange } from '../utils/changePreview';
 import { formatBRL, formatDate, planPrice } from '../utils/format';

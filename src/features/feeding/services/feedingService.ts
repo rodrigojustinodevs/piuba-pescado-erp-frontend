@@ -7,12 +7,14 @@ export const feedingService = {
     page?: number;
     limit?: number;
     search?: string;
+    batchId?: string;
   }): Promise<FeedingListResponse> {
     const queryString = buildQueryString(
       {
         page: params?.page,
-        per_page: params?.limit,
+        perPage: params?.limit,
         search: params?.search,
+        batchId: params?.batchId,
       },
       { skipEmptyString: true },
     );

@@ -1,8 +1,11 @@
 'use client';
 
-import { isGateError } from '@/features/billing/utils/gating';
+import { isHandledGlobally } from '@/shared/lib/http/apiError';
 import { useGenerateManagementPlan } from '../hooks/useGenerateManagementPlan';
 import { MissingSpeciesBanner } from './MissingSpeciesBanner';
+import { AiQuotaNote } from './AiQuotaNote';
+import { useEntitlements } from '@/shared/access/useEntitlements';
+import { FeatureKey } from '@/shared/access/types';
 import {
   Dialog,
   DialogContent,
@@ -31,6 +34,9 @@ export function GenerateManagementPlanDialog({
 }: Readonly<GenerateManagementPlanDialogProps>) {
   const generateManagementPlan = useGenerateManagementPlan();
   const saving = generateManagementPlan.isPending;
+  // Cota esgotada ou empresa em somente leitura: explica antes de gastar a chamada.
+  const { blockReason } = useEntitlements();
+  const blocked = blockReason(FeatureKey.AI_MANAGEMENT_PLAN);
 
   function handleClose(value: boolean) {
     if (saving) return;
@@ -45,7 +51,7 @@ export function GenerateManagementPlanDialog({
       },
       // Bloqueio por plano: fecha para o diálogo global de billing assumir.
       onError: (error) => {
-        if (isGateError(error)) onOpenChange(false);
+        if (isHandledGlobally(error)) onOpenChange(false);
       },
     });
   }
@@ -65,6 +71,9 @@ export function GenerateManagementPlanDialog({
 
         {!hasSpecies && <MissingSpeciesBanner />}
 
+        <AiQuotaNote />
+        {blocked ? <p className="text-sm text-amber-700">{blocked}</p> : null}
+
         {saving && (
           <p className="text-sm text-slate-600">
             Gerando plano com IA... isso pode levar até 1 minuto.
@@ -80,7 +89,7 @@ export function GenerateManagementPlanDialog({
           >
             Cancelar
           </Button>
-          <Button type="button" onClick={handleConfirm} disabled={saving}>
+          <Button type="button" onClick={handleConfirm} disabled={saving || Boolean(blocked)}>
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             {saving ? 'Gerando...' : 'Gerar Plano'}
           </Button>

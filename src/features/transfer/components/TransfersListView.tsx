@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import {
   STATUS_LABELS,
@@ -108,7 +109,7 @@ export function TransfersListView({
     setDialogOpen(true);
   }, []);
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (row: Transfer): DataTableAction[] =>
       createStandardRowActions(
         () => openDialog('view', row),
@@ -117,6 +118,15 @@ export function TransfersListView({
         isDeleting,
       ),
     [handleDelete, isDeleting, openDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { role: 'manager', write: true },
+        Excluir: { role: 'manager', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -173,6 +183,7 @@ export function TransfersListView({
         subtitle="Movimente lotes entre tanques com rastreabilidade e controle de biomassa."
         dialogOpen
         dialogLabel="Nova Transferência"
+        createGate={{ role: 'operator', write: true }}
         setDialogOpen={() => openDialog('create')}
       />
 

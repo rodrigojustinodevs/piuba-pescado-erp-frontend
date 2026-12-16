@@ -12,7 +12,11 @@ export interface Biometry {
   averageWeight: number;
   sampleWeight: number;
   sampleQuantity: number;
+  /** Calculados pela API na criação (FCA, biomassa, densidade e ração recomendada). */
   fcr: number;
+  biomassEstimated: number | null;
+  densityAtTime: number | null;
+  recommendedRation: number | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -31,6 +35,9 @@ export interface ApiBiometry {
   sampleWeight?: number;
   sampleQuantity?: number;
   fcr: number;
+  biomassEstimated?: number | string | null;
+  densityAtTime?: number | string | null;
+  recommendedRation?: number | string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -59,7 +66,8 @@ export interface CreateBiometryData {
   averageWeight: number;
   sampleWeight: number;
   sampleQuantity: number;
-  fcr: number;
+  /** Ignorado pela API na criação: o FCA é calculado a partir das alimentações. */
+  fcr?: number;
 }
 
 /**
