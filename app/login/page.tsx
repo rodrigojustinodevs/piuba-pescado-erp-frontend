@@ -11,6 +11,7 @@ import { ErrorMessages } from '@/shared/constants/errorMessages';
 import { EmailInput, PasswordInput } from '@/shared/components/form';
 import { Button } from '@/shared/components/ui/Button';
 import { Alert, AlertDescription } from '@/shared/components/ui/Alert';
+import { useRetryCooldown } from '@/shared/hooks/useRetryCooldown';
 
 /** Chegou aqui porque a sessão acabou (senha trocada, refresh recusado ou janela vencida). */
 function SessionEndedNotice() {
@@ -67,7 +68,11 @@ export default function LoginPage() {
     resolver: zodResolver(loginSchema),
   });
 
+  // Bloqueio por tentativas (5 falhas em 60 s): o botão espera o tempo da API.
+  const lockedFor = useRetryCooldown(isLoginError ? loginError : null);
+
   const onSubmit = (data: LoginFormData) => {
+    if (lockedFor > 0) return;
     resetLoginError();
     login(data);
   };
@@ -146,8 +151,12 @@ export default function LoginPage() {
               </div>
             )}
 
-            <Button type="submit" disabled={isLoading} className="w-full">
-              {isLoading ? 'Autenticando…' : 'Entrar'}
+            <Button type="submit" disabled={isLoading || lockedFor > 0} className="w-full">
+              {isLoading
+                ? 'Autenticando…'
+                : lockedFor > 0
+                  ? `Tente de novo em ${lockedFor}\u00a0s`
+                  : 'Entrar'}
             </Button>
 
             <p className="text-center text-sm text-gray-500">

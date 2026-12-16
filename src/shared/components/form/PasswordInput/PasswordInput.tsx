@@ -70,8 +70,10 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<TextInputProps, '
             required={required}
             className={inputClasses}
             aria-invalid={hasError}
-            aria-describedby={describedBy}
             {...inputProps}
+            aria-describedby={
+              [describedBy, inputProps['aria-describedby']].filter(Boolean).join(' ') || undefined
+            }
           />
           <button
             type="button"

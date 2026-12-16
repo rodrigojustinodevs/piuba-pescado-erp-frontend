@@ -9,6 +9,11 @@ import { HttpError } from '@/shared/lib/http/httpError';
 import { renewSession } from '@/shared/lib/http/serverSession';
 import { shouldRefresh } from '@/shared/lib/http/sessionRefresh';
 import { decodeJWT } from '@/shared/utils/jwt';
+import {
+  LOGIN_LOCK_SECONDS,
+  LOGIN_LOCKED_MESSAGE,
+  parseLoginLockout,
+} from '@/features/auth/utils/loginLockout';
 
 const publicHttpClient = new HttpClient({ baseUrl: getApiBaseUrl() });
 
@@ -44,8 +49,20 @@ export async function POST(req: Request) {
     // O token nunca é devolvido ao browser: fica apenas no cookie httpOnly.
     return successResponse({ ok: true, message: data.message || 'Login successful' }, 200);
   } catch (error) {
-    if (error instanceof HttpError && error.status === 401) {
-      return failureResponse(ErrorMessages.LOGIN_CREDENTIALS, 401);
+    if (error instanceof HttpError) {
+      // Bloqueio por tentativas: a API responde 401 com texto próprio; aqui vira 429.
+      const lockSeconds =
+        error.status === 429
+          ? (error.retryAfterSeconds ?? LOGIN_LOCK_SECONDS)
+          : parseLoginLockout(error.message);
+      if (lockSeconds !== null && (error.status === 401 || error.status === 429)) {
+        return failureResponse(LOGIN_LOCKED_MESSAGE, 429, undefined, {
+          code: 'LOGIN_LOCKED',
+          retryAfterSeconds: lockSeconds,
+        });
+      }
+      if (error.status === 401) return failureResponse(ErrorMessages.LOGIN_CREDENTIALS, 401);
+      if (error.status === 422) return failureResponse(ErrorMessages.LOGIN_REQUIRED_FIELDS, 400);
     }
     return failureResponse(ErrorMessages.LOGIN_SERVER_ERROR, 500);
   }

@@ -2,6 +2,13 @@ import axios from 'axios';
 import { ErrorMessages } from '@/shared/constants/errorMessages';
 import type { LoginCredentials, LoginResponse } from './types';
 import type { ResetPasswordPayload } from './schemas';
+import { LOGIN_LOCK_SECONDS, LoginLockedError } from './utils/loginLockout';
+
+function retryAfter(headers: unknown): number {
+  const raw = (headers as Record<string, unknown> | undefined)?.['retry-after'];
+  const seconds = Number(raw);
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : LOGIN_LOCK_SECONDS;
+}
 
 type ApiEnvelope<T> = { success: true; data: T } | { success: false; error: string };
 
@@ -41,6 +48,10 @@ authApi.interceptors.response.use(
     const url = String(error.config?.url ?? '');
 
     if (status === 429) {
+      // Login bloqueado por tentativas: guarda o tempo para o contador do formulário.
+      if (!url.includes('password')) {
+        return Promise.reject(new LoginLockedError(retryAfter(error.response.headers)));
+      }
       return Promise.reject(new Error(ErrorMessages.TOO_MANY_REQUESTS));
     }
 
