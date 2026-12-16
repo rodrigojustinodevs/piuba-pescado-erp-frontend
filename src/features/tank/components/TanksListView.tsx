@@ -10,6 +10,8 @@ import { TankDetailsDialog } from './TankDetailsDialog';
 import { useTankTypes } from '../hooks/useTankTypes';
 import { TANK_STATUS_FILTER_OPTIONS } from '../utils/tankDisplayLabels';
 import { ListHeader, Pagination, SearchField } from '@/shared/components/list';
+import { FeatureKey } from '@/shared/access/types';
+import { PondsQuota } from './PondsQuota';
 import {
   ListEmptyState,
   ListErrorState,
@@ -145,7 +147,10 @@ export function TanksListView({
         dialogOpen
         dialogLabel="Novo Tanque"
         setDialogOpen={() => openTankDialog('create')}
+        createGate={{ permission: 'create-tank', feature: FeatureKey.PONDS }}
       />
+
+      <PondsQuota className="max-w-md" />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
