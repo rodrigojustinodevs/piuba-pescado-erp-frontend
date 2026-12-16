@@ -11,6 +11,7 @@ import {
   Wind,
 } from 'lucide-react';
 import type { Quality, WaterQuality } from '../types';
+import { parameterStatus, rangeLabel, type WaterParam } from '../utils/thresholds';
 import { formatDateTimeShortPtBR } from '@/shared/utils/dateFormat';
 import {
   DetailsCopyId,
@@ -65,6 +66,25 @@ function Reading({
   );
 }
 
+/** Leitura + selo pela faixa da API (o tom vem de `DetailTone`, sem cores próprias). */
+function ParamReading({
+  param,
+  value,
+  unit,
+}: Readonly<{ param: WaterParam; value: RawReading; unit?: string }>) {
+  if (readingText(value) === null) return null;
+  const status = parameterStatus(param, value);
+  return (
+    <span className="flex flex-wrap items-center gap-2">
+      <Reading value={value} unit={unit} />
+      {status ? <DetailsStatusBadge tone={status.tone} label={status.label} /> : null}
+      <span className="w-full text-xs font-normal text-muted-foreground">
+        Faixa: {rangeLabel(param)}
+      </span>
+    </span>
+  );
+}
+
 function WaterQualityDetailsBody({ record }: Readonly<{ record: WaterQuality }>) {
   const quality = QUALITY[record.quality] ?? QUALITY.unknown;
 
@@ -80,16 +100,16 @@ function WaterQualityDetailsBody({ record }: Readonly<{ record: WaterQuality }>)
 
       <DetailsGrid>
         <DetailsTile icon={Gauge} label="pH">
-          <Reading value={record.ph} />
+          <ParamReading param="ph" value={record.ph} />
         </DetailsTile>
         <DetailsTile icon={Wind} label="O₂ dissolvido">
-          <Reading value={record.dissolvedOxygen} unit="mg/L" />
+          <ParamReading param="dissolvedOxygen" value={record.dissolvedOxygen} unit="mg/L" />
         </DetailsTile>
         <DetailsTile icon={Thermometer} label="Temperatura">
-          <Reading value={record.temperature} unit="°C" />
+          <ParamReading param="temperature" value={record.temperature} unit="°C" />
         </DetailsTile>
         <DetailsTile icon={FlaskConical} label="Amônia">
-          <Reading value={record.ammonia} unit="mg/L" />
+          <ParamReading param="ammonia" value={record.ammonia} unit="mg/L" />
         </DetailsTile>
         <DetailsTile icon={Waves} label="Salinidade" emptyLabel="Não medida">
           {readingText(record.salinity) && <Reading value={record.salinity} size="md" />}
