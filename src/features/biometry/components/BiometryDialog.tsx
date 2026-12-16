@@ -126,6 +126,7 @@ export function BiometryDialog({
           onSubmit={handleSubmit}
           isSubmitting={isLoading}
           isUpdate={mode === 'edit'}
+          currentId={biometry?.id}
           submitLabel={mode === 'edit' ? 'Atualizar biometria' : 'Criar biometria'}
           submittingLabel={mode === 'edit' ? 'Atualizando...' : 'Criando...'}
           onCancel={handleClose}

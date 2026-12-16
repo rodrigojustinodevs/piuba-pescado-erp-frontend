@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import type { Biometry, BiometryDialogMode, BiometryListResponse } from '../types';
 import { BiometryTable } from './BiometryTable';
@@ -66,7 +67,7 @@ export function BiometriesListView({
       avgFcr: arithmeticMean(fcrs),
     };
   }, [biometries]);
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (row: Biometry) => [
       {
         label: 'Ver detalhes',
@@ -80,6 +81,15 @@ export function BiometriesListView({
       },
     ],
     [openBiometryDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-biometry', write: true },
+        Excluir: { permission: 'delete-biometry', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -126,6 +136,7 @@ export function BiometriesListView({
         subtitle="Acompanhe o crescimento dos lotes através de amostragens periódicas."
         dialogOpen
         dialogLabel="Nova Biometria"
+        createGate={{ permission: 'create-biometry', write: true }}
         setDialogOpen={() => openBiometryDialog('create')}
       />
 

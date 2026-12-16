@@ -12,12 +12,15 @@ export const biometryService = {
     page?: number;
     limit?: number;
     search?: string;
+    /** Biometrias de um lote, da mais recente para a mais antiga. */
+    batchId?: string;
   }): Promise<BiometryListResponse> {
     const queryString = buildQueryString(
       {
         page: params?.page,
         per_page: params?.limit,
         search: params?.search,
+        batch_id: params?.batchId,
       },
       { skipEmptyString: true },
     );

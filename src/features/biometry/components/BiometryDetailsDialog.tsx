@@ -1,8 +1,13 @@
 'use client';
 
-import { BarChart3, CalendarDays, Fish, Gauge, Hash, Scale } from 'lucide-react';
+import { BarChart3, CalendarDays, Fish, Gauge, Hash, Layers, Scale, Wheat } from 'lucide-react';
 import type { Biometry } from '../types';
-import { formatNumber, formatSampleQuantity, formatSampleWeight } from '../utils/formatters';
+import {
+  formatIndicator,
+  formatNumber,
+  formatSampleQuantity,
+  formatSampleWeight,
+} from '../utils/formatters';
 import { formatDatePtBR } from '@/shared/utils/dateFormat';
 import {
   DetailsCopyId,
@@ -38,8 +43,14 @@ function BiometryDetailsBody({ biometry }: Readonly<{ biometry: Biometry }>) {
         <DetailsTile icon={Scale} label="Peso médio">
           <span className="text-xl tabular-nums">{formatNumber(biometry.averageWeight)}</span>
         </DetailsTile>
-        <DetailsTile icon={Gauge} label="FCR">
-          <span className="text-xl tabular-nums">{formatNumber(biometry.fcr)}</span>
+        <DetailsTile icon={Gauge} label="FCA">
+          <span className="text-xl tabular-nums">{formatIndicator(biometry.fcr)}</span>
+        </DetailsTile>
+        <DetailsTile icon={Layers} label="Densidade">
+          <span className="tabular-nums">{formatIndicator(biometry.densityAtTime)}</span>
+        </DetailsTile>
+        <DetailsTile icon={Wheat} label="Ração recomendada por dia">
+          <span className="tabular-nums">{formatIndicator(biometry.recommendedRation)}</span>
         </DetailsTile>
         <DetailsTile icon={Scale} label="Peso da amostra">
           <span className="tabular-nums">{formatSampleWeight(biometry.sampleWeight)}</span>

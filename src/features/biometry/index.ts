@@ -15,6 +15,7 @@ export {
   useBiometry,
   useCreateBiometry,
   useUpdateBiometry,
+  useBatchBiometries,
 } from './hooks';
 export {
   BiometryTable,
