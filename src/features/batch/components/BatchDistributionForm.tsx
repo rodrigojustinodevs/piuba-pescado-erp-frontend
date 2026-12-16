@@ -1,12 +1,14 @@
 'use client';
 
-import { useFieldArray, useForm, Controller } from 'react-hook-form';
+import { useFieldArray, useForm, useWatch, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { batchDistributionSchema, type BatchDistributionFormData } from '../schemas';
 import { useSuppliers } from '@/features/supplier';
 import { useTanksWithoutBatches } from '@/features/tank';
 import { FormActions, Select } from '@/shared/components/form';
 import { Input } from '@/shared/components/ui';
+import { formatCurrency } from '@/shared/utils/numberFormat';
+import { distributionCostPreview, tanksTakenByOtherRows } from '../utils/distributionPreview';
 
 const CULTIVATION_OPTIONS = [
   { value: 'growout', label: 'Engorda' },
@@ -58,6 +60,9 @@ export function BatchDistributionForm({
     control,
     name: 'distribution',
   });
+  const rows = useWatch({ control, name: 'distribution' }) ?? [];
+  const totalCost = useWatch({ control, name: 'totalCost' });
+  const costPreview = distributionCostPreview(Number(totalCost), rows);
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
@@ -161,8 +166,8 @@ export function BatchDistributionForm({
           <div>
             <h3 className="text-lg font-semibold text-gray-900">Distribuição por tanque</h3>
             <p className="mt-1 text-sm text-slate-500">
-              Apenas tanques sem lote ativo aparecem na lista. Informe quantidade e peso médio por
-              tanque.
+              Apenas tanques sem lote ativo aparecem na lista. O custo total é dividido entre os
+              tanques na proporção da quantidade. Informe quantidade e peso médio por tanque.
             </p>
           </div>
           <button
@@ -197,10 +202,9 @@ export function BatchDistributionForm({
                       placeholder={
                         isLoadingTanks ? 'Carregando tanques sem lote...' : 'Selecione o tanque'
                       }
-                      options={tanks.map((t) => ({
-                        value: String(t.id),
-                        label: t.name,
-                      }))}
+                      options={tanks
+                        .filter((t) => !tanksTakenByOtherRows(rows, index).has(String(t.id)))
+                        .map((t) => ({ value: String(t.id), label: t.name }))}
                       value={f.value || ''}
                       onChange={(e) => f.onChange(e.target.value)}
                       error={errors.distribution?.[index]?.tankId?.message}
@@ -219,6 +223,11 @@ export function BatchDistributionForm({
                   {...register(`distribution.${index}.quantity`, { valueAsNumber: true })}
                   error={errors.distribution?.[index]?.quantity?.message}
                 />
+                {costPreview[index] === null ? null : (
+                  <p className="mt-1 text-xs text-muted-foreground tabular-nums">
+                    Custo estimado: {formatCurrency(costPreview[index] ?? 0)}
+                  </p>
+                )}
               </div>
               <div className="md:col-span-3">
                 <Input

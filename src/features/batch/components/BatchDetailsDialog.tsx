@@ -1,5 +1,8 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
+import { usePermission } from '@/shared/access/useRole';
+import { FeatureKey } from '@/shared/access/types';
 import { useState } from 'react';
 import {
   CalendarDays,
@@ -85,6 +88,8 @@ function BatchDetailsBody({ batch }: Readonly<{ batch: Batch }>) {
 export function BatchDetailsDialog({ batch, open, onOpenChange, onEdit }: BatchDetailsDialogProps) {
   const { canAccess } = useAuthContext();
   const canViewManagementPlan = canAccess(MANAGEMENT_PLAN_VIEW_ROLES);
+  // Gerar plano: a partir de operator. Editar lote: `update-batch` (manager+).
+  const canEdit = usePermission('update-batch');
   const [generatePlanOpen, setGeneratePlanOpen] = useState(false);
 
   return (
@@ -98,14 +103,16 @@ export function BatchDetailsDialog({ batch, open, onOpenChange, onEdit }: BatchD
         {batch ? <BatchDetailsBody batch={batch} /> : <DetailsDialogSkeleton />}
         <DetailsDialogFooter
           onClose={() => onOpenChange(false)}
-          onEdit={batch ? onEdit : undefined}
+          onEdit={batch && canEdit ? onEdit : undefined}
           editLabel="Editar lote"
         >
           {canViewManagementPlan && batch && (
-            <Button type="button" variant="outline" onClick={() => setGeneratePlanOpen(true)}>
-              <Sparkles className="size-4" aria-hidden="true" />
-              Criar Plano de Manejo
-            </Button>
+            <Gate permission="generate-management-plan" feature={FeatureKey.AI_MANAGEMENT_PLAN}>
+              <Button type="button" variant="outline" onClick={() => setGeneratePlanOpen(true)}>
+                <Sparkles className="size-4" aria-hidden="true" />
+                Criar Plano de Manejo
+              </Button>
+            </Gate>
           )}
         </DetailsDialogFooter>
       </DetailsDialog>

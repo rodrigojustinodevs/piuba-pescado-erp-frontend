@@ -36,3 +36,27 @@ describe('mapApiBatchList', () => {
     expect(mapApiBatchList({} as never)).toEqual({ batches: [], total: 0, page: 1, limit: 25 });
   });
 });
+
+import { distributionCostPreview, tanksTakenByOtherRows } from './utils/distributionPreview';
+
+describe('distribuição: preview de custo', () => {
+  it('divide o custo total proporcionalmente à quantidade', () => {
+    expect(distributionCostPreview(1000, [{ quantity: 300 }, { quantity: 700 }])).toEqual([
+      300, 700,
+    ]);
+  });
+
+  it('sem custo ou sem quantidade não mostra preview', () => {
+    expect(distributionCostPreview(0, [{ quantity: 10 }])).toEqual([null]);
+    expect(distributionCostPreview(100, [{ quantity: 0 }, { quantity: Number.NaN }])).toEqual([
+      null,
+      null,
+    ]);
+  });
+
+  it('um tanque escolhido numa linha some das outras', () => {
+    const rows = [{ tankId: 't1' }, { tankId: 't2' }, { tankId: '' }];
+    expect([...tanksTakenByOtherRows(rows, 2)]).toEqual(['t1', 't2']);
+    expect([...tanksTakenByOtherRows(rows, 0)]).toEqual(['t2']);
+  });
+});

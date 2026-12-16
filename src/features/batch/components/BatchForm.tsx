@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
+import { formatCurrency } from '@/shared/utils/numberFormat';
+import { distributionCostPreview, tanksTakenByOtherRows } from '../utils/distributionPreview';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   batchDistributionSchema,
@@ -564,6 +566,10 @@ function DistributionRow({
   canRemove,
   onRemove,
 }: Readonly<DistributionRowProps>) {
+  const rows = useWatch({ control, name: 'distribution' }) ?? [];
+  const totalCost = useWatch({ control, name: 'totalCost' });
+  const estimated = distributionCostPreview(Number(totalCost), rows)[idx] ?? null;
+  const taken = tanksTakenByOtherRows(rows, idx);
   return (
     <div className="rounded-md border p-3 grid gap-3 sm:grid-cols-[1fr_1fr_1fr_auto] sm:items-end">
       <div className="space-y-1.5">
@@ -577,11 +583,13 @@ function DistributionRow({
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
-                {tanks.map((t) => (
-                  <SelectItem key={String(t.id)} value={String(t.id)}>
-                    {t.name}
-                  </SelectItem>
-                ))}
+                {tanks
+                  .filter((t) => !taken.has(String(t.id)))
+                  .map((t) => (
+                    <SelectItem key={String(t.id)} value={String(t.id)}>
+                      {t.name}
+                    </SelectItem>
+                  ))}
               </SelectContent>
             </Select>
           )}
@@ -597,6 +605,11 @@ function DistributionRow({
           disabled={isView}
           {...register(`distribution.${idx}.quantity`, { valueAsNumber: true })}
         />
+        {estimated === null ? null : (
+          <p className="text-xs text-muted-foreground tabular-nums">
+            Custo estimado: {formatCurrency(estimated)}
+          </p>
+        )}
       </div>
 
       <div className="space-y-1.5">
