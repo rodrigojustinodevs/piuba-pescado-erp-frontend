@@ -6,7 +6,7 @@ import type {
 } from '@/features/feeding/types';
 import { mapApiFeeding, mapApiFeedingList } from '@/features/feeding/utils/apiMapper';
 import { createListGetHandler, createUpsertHandler } from '@/shared/lib/api/routeFactories';
-import { buildPaginationQueryString } from '@/shared/lib/pagination/paginationQuery';
+import { buildPaginationQueryStringWithPassthrough } from '@/shared/lib/pagination/paginationQuery';
 
 const CONTEXT = 'Feedings API Proxy';
 
@@ -15,7 +15,10 @@ export const GET = createListGetHandler<ApiFeedingListResponse, FeedingListRespo
   mapResponse: mapApiFeedingList,
   context: CONTEXT,
   buildQueryString: (searchParams) =>
-    buildPaginationQueryString(searchParams, { limitParam: 'perPage' }),
+    buildPaginationQueryStringWithPassthrough(searchParams, {
+      limitParam: 'perPage',
+      passthrough: ['batchId'],
+    }),
 });
 
 type ApiFeedingCreateResponse = { response?: ApiFeeding } | ApiFeeding;

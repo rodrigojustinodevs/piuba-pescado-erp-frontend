@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useMemo, useState } from 'react';
 import type { Feeding, FeedingDialogMode, FeedingListResponse } from '../types';
 import { FeedingDialog } from './FeedingDialog';
@@ -79,7 +80,7 @@ export function FeedingsListView({
     [handleDelete],
   );
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (feeding: Feeding) => [
       {
         label: 'Ver detalhes',
@@ -100,6 +101,15 @@ export function FeedingsListView({
       },
     ],
     [handleFeedingDelete, isDeleting, openFeedingDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-feeding', write: true },
+        Excluir: { permission: 'delete-feeding', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const renderContent = () => {
@@ -157,6 +167,7 @@ export function FeedingsListView({
         subtitle="Registre e acompanhe o fornecimento de ração aos lotes."
         dialogOpen
         dialogLabel="Nova Alimentação"
+        createGate={{ permission: 'create-feeding', write: true }}
         setDialogOpen={(open) => {
           if (open) openFeedingDialog('create');
         }}

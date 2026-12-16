@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { CreateFeedingData } from '../types';
 import { FEED_TYPE_OPTIONS, FEED_TYPE_SELECT_OPTIONS } from '../constants';
@@ -10,6 +10,11 @@ import { useFeedingStocks } from '../hooks/useFeedingStocks';
 import { BatchSelectField, useBatches } from '@/features/batch';
 import { FormActions, Select } from '@/shared/components/form';
 import { Input } from '@/shared/components/ui';
+import { useBatchBiometries } from '@/features/biometry/hooks/useBatchBiometries';
+import { formatIndicator } from '@/features/biometry/utils/formatters';
+import { rationDeviation } from '../utils/rationDeviation';
+
+const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 });
 
 type FeedingFormProps = {
   initialValues?: CreateFeedingFormData;
@@ -90,6 +95,23 @@ export function FeedingForm({
     if (initialValues) reset(initialValues);
   }, [initialValues, reset]);
 
+  // Ração recomendada pela última biometria do lote (calculada pela API) e saldo do estoque.
+  const batchId = useWatch({ control, name: 'batchId' });
+  const quantityProvided = useWatch({ control, name: 'quantityProvided' });
+  const supplyId = useWatch({ control, name: 'supplyId' });
+  const { latest } = useBatchBiometries(batchId);
+  const recommended = latest?.recommendedRation ?? null;
+  const deviation = rationDeviation(Number(quantityProvided), recommended);
+  const selectedSupply = (stocksData?.supplies ?? []).find((s) => s.id === supplyId);
+
+  const rationHint = recommended
+    ? deviation?.exceeds
+      ? `Ração recomendada pela última biometria: ${formatIndicator(recommended)}. O valor está ${pct.format(Math.abs(deviation.ratio))} ${deviation.ratio > 0 ? 'acima' : 'abaixo'} dela; desvios maiores que 20% geram alerta.`
+      : `Ração recomendada pela última biometria: ${formatIndicator(recommended)}.`
+    : batchId
+      ? 'Sem biometria neste lote: ainda não há ração recomendada.'
+      : undefined;
+
   const isDialog = variant === 'dialog';
 
   const fieldsGrid = (
@@ -120,6 +142,8 @@ export function FeedingForm({
         disabled={isSubmitting}
         {...register('quantityProvided', { valueAsNumber: true })}
         error={errors.quantityProvided?.message}
+        helperText={errors.quantityProvided ? undefined : rationHint}
+        helperTone={deviation?.exceeds ? 'warning' : 'default'}
       />
 
       <Select
@@ -140,6 +164,11 @@ export function FeedingForm({
         placeholder={isLoadingStocks ? 'Carregando estoques...' : 'Selecione um estoque'}
         {...register('supplyId')}
         error={errors.supplyId?.message}
+        helperText={
+          errors.supplyId || !selectedSupply
+            ? undefined
+            : `Saldo em estoque: ${formatIndicator(selectedSupply.currentStock)}${selectedSupply.defaultUnit ? ` ${selectedSupply.defaultUnit}` : ''}.`
+        }
       />
 
       <Input
