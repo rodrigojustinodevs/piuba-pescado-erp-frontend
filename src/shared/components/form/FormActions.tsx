@@ -8,6 +8,8 @@ export type FormActionsProps = {
   submitLabel: string;
   loadingLabel?: string;
   isLoading?: boolean;
+  /** Pré-condição não atendida (o motivo aparece no próprio formulário). */
+  disabled?: boolean;
   className?: string;
 };
 
@@ -19,6 +21,7 @@ export function FormActions({
   submitLabel,
   loadingLabel = 'Salvando...',
   isLoading = false,
+  disabled = false,
   className = '',
 }: Readonly<FormActionsProps>) {
   return (
@@ -32,7 +35,7 @@ export function FormActions({
       </button>
       <button
         type="submit"
-        disabled={isLoading}
+        disabled={isLoading || disabled}
         className="px-4 py-2 text-sm font-medium text-white bg-[#0EA5A4] rounded-lg hover:bg-[#0F766E] disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
       >
         {isLoading && <SpinnerIcon className="w-4 h-4 animate-spin" />}

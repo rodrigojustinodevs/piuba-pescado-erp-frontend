@@ -50,6 +50,7 @@ const MENU_PERMISSION: Record<string, Permission> = {
   biometrias: 'view-biometry',
   mortalidades: 'view-mortality',
   despescas: 'view-harvest',
+  alertas: 'view-alert',
   compras: 'view-purchase',
   estoques: 'view-stock',
   'estoques-transacoes': 'view-stock',

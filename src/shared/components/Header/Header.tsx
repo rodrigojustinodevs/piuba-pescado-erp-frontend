@@ -13,6 +13,30 @@ import {
 } from '@/shared/components/DropdownMenu/dropdown-menu';
 import { Badge } from '@/shared/components/ui/Badge';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
+import Link from 'next/link';
+import { useUnreadAlertsCount } from '@/features/alert/hooks/useAlerts';
+
+/** Contador de alertas pendentes (`alerts/unread-count`); some para quem não vê alertas. */
+function AlertsBell() {
+  const { canView, count } = useUnreadAlertsCount();
+  if (!canView) return null;
+  const label = count > 0 ? `Alertas: ${count} pendentes` : 'Alertas: nenhum pendente';
+  return (
+    <Button variant="ghost" size="icon" className="relative" asChild>
+      <Link href="/company/alerts" aria-label={label}>
+        <Bell className="h-4 w-4" aria-hidden="true" />
+        {count > 0 ? (
+          <Badge
+            aria-hidden="true"
+            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 py-0 text-[10px] tabular-nums"
+          >
+            {count > 99 ? '99+' : count}
+          </Badge>
+        ) : null}
+      </Link>
+    </Button>
+  );
+}
 
 export interface HeaderProps {
   onMenuClick?: () => void;
@@ -32,12 +56,7 @@ export function AppHeader({ onMenuClick }: HeaderProps = {}) {
       </div>
 
       <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="h-4 w-4" />
-          <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 flex items-center justify-center text-[10px]">
-            3
-          </Badge>
-        </Button>
+        <AlertsBell />
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>

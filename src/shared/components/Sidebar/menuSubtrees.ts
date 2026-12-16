@@ -17,6 +17,7 @@ export const producaoSubmenuItems: MenuItem[] = [
   { id: 'mortalidades', label: 'Mortalidades', href: '/company/mortalities' },
   { id: 'transferencias', label: 'Transferências', href: '/company/transfers' },
   { id: 'despescas', label: 'Despescas', href: '/company/disposals' },
+  { id: 'alertas', label: 'Alertas', href: '/company/alerts' },
 ];
 
 export const insumosEstoqueSubmenuItems: MenuItem[] = [
