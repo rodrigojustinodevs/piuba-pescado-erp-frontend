@@ -19,13 +19,13 @@ import { useEntitlements } from './useEntitlements';
  *    há uma saída (upgrade, regularizar pagamento).
  */
 
-type AccessRule = {
+export type AccessRule = {
   /** Papel mínimo na empresa ativa. */
   role?: CompanyRole;
   permission?: Permission;
 };
 
-type PlanRule = {
+export type PlanRule = {
   /** Ação de escrita: fica desabilitada com a empresa em somente leitura. */
   write?: boolean;
   /** Feature do plano (boolean, limite ou cota). Implica `write`. */
@@ -43,6 +43,8 @@ export function useGate({ role, permission, write, feature }: AccessRule & PlanR
 
   return { visible, enabled: visible && !planReason, reason: planReason };
 }
+
+export type GateRules = AccessRule & PlanRule;
 
 type GateProps = AccessRule &
   PlanRule & {
@@ -83,7 +85,10 @@ function PlanBlocked({ reason, children }: Readonly<{ reason: string; children: 
             aria-label={reason}
             className="inline-flex cursor-not-allowed rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="pointer-events-none inline-flex">{child}</span>
+            {/* inert: link ou botão bloqueado não recebe foco nem ativação pelo teclado. */}
+            <span inert className="pointer-events-none inline-flex">
+              {child}
+            </span>
           </span>
         </TooltipTrigger>
         <TooltipContent side="bottom" className="max-w-72 text-pretty leading-relaxed">
