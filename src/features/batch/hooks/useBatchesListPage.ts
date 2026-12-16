@@ -34,7 +34,7 @@ export function useBatchesListPage() {
 
   const { data, isLoading, error } = useBatches({
     page,
-    limit: 10,
+    limit: 25,
     search,
     companyId: user?.companyId ?? undefined,
   });

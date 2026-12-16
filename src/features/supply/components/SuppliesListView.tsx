@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import type { Supply, SupplyListResponse, SupplyDialogMode, SupplyCatalogStats } from '../types';
+import type { Supply, SupplyDialogMode, SupplyCatalogStats } from '../types';
 import { SupplyTable } from './SupplyTable';
 import { SupplyDialog } from './SupplyDialog';
 import { SupplyCatalogStatsCards } from './SupplyCatalogStats';
@@ -11,6 +11,7 @@ import { Eye, Pencil, Plus, Trash } from 'lucide-react';
 import { SearchField } from '@/shared/components/list';
 import { Pagination } from '@/shared/components/list/Pagination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 export type SuppliesListViewProps = {
   page: number;
@@ -25,7 +26,6 @@ export type SuppliesListViewProps = {
   setStatusFilter: (next: string) => void;
   typeFilter: string;
   setTypeFilter: (next: string) => void;
-  data: SupplyListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   supplies: Supply[];
@@ -46,7 +46,6 @@ export function SuppliesListView({
   setStatusFilter,
   typeFilter,
   setTypeFilter,
-  data,
   isLoading,
   error,
   supplies,
@@ -86,8 +85,7 @@ export function SuppliesListView({
     [handleDelete, openDialog],
   );
 
-  const total = data?.total ?? 0;
-  const pagedSupplies = supplies.slice((page - 1) * perPage, page * perPage);
+  const paged = paginateRows(supplies, page, perPage);
 
   function renderContent() {
     if (isLoading) {
@@ -111,11 +109,11 @@ export function SuppliesListView({
     }
     return (
       <>
-        <SupplyTable supplies={pagedSupplies} getRowActions={getRowActions} />
+        <SupplyTable supplies={paged.rows} getRowActions={getRowActions} />
         <Pagination
-          page={page}
+          page={paged.page}
           limit={perPage}
-          total={total}
+          total={paged.total}
           itemLabelPlural="produtos"
           onPageChange={setPage}
         />

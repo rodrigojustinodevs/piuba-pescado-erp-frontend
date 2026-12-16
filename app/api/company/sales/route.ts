@@ -11,7 +11,6 @@ export const GET = createListGetHandler<ApiSaleListResponse, SaleListResponse>({
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
-      limitParam: 'per_page',
       passthrough: ['client_id', 'batch_id', 'status', 'date_from', 'date_to'],
     }),
 });

@@ -14,7 +14,6 @@ export const GET = createListGetHandler<ApiManagementPlanListResponse, Managemen
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
-      limitParam: 'perPage',
       passthrough: ['companyId', 'batchId', 'status'],
     }),
 });

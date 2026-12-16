@@ -10,7 +10,7 @@ export function useSpeciesListPage() {
   const listState = useListPageState({ initialSortBy: 'name' });
   const { page, setPage, search, setSearch, sortBy, setSortBy } = listState;
 
-  const { data, isLoading, error } = useSpeciesList({ page, limit: 10, search });
+  const { data, isLoading, error } = useSpeciesList({ page, limit: 25, search });
   const deleteSpecies = useDeleteSpecies();
   const { showError } = useAlertModal();
 

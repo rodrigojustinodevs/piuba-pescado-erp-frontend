@@ -1,5 +1,6 @@
 import { serverHttpClient } from '@/shared/lib/http';
 import { buildPaginationQueryString } from '@/shared/lib/pagination/paginationQuery';
+import { requestList } from '@/shared/lib/pagination/requestList';
 import { withAuthGuard } from '@/features/auth/guards/withAuthGuard';
 import { successResponse } from './responseEnvelope';
 import { withErrorHandling } from './routeMiddleware';
@@ -17,10 +18,7 @@ export function createListGetHandler<TApi, TFront>(config: ListGetConfig<TApi, T
     const queryString = config.buildQueryString
       ? config.buildQueryString(searchParams)
       : buildPaginationQueryString(searchParams);
-    const endpoint = queryString ? `${config.backendPath}?${queryString}` : config.backendPath;
-    const data = await serverHttpClient.request<TApi>(endpoint, {
-      method: 'GET',
-    });
+    const data = await requestList<TApi>(config.backendPath, queryString);
 
     return successResponse(config.mapResponse(data), 200);
   }, config.context);

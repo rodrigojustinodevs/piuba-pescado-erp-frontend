@@ -6,6 +6,7 @@ import { useStocks } from './useStocks';
 import { useDeleteStock } from './useDeleteStock';
 import { useAlertModal } from '@/shared/components/AlertModal';
 import { useListPageState } from '@/shared/hooks/useListPageState';
+import { FULL_LIST_LIMIT } from '@/shared/lib/pagination/paginateRows';
 
 function filterStocks(
   list: StockLocation[],
@@ -39,7 +40,7 @@ export function useStocksListPage() {
   const [typeFilter, setTypeFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
 
-  const { data, isLoading, error } = useStocks({ page, limit: 25 });
+  const { data, isLoading, error } = useStocks({ page: 1, limit: FULL_LIST_LIMIT });
 
   const allStocks = useMemo<StockLocation[]>(() => data?.stocks ?? [], [data?.stocks]);
 

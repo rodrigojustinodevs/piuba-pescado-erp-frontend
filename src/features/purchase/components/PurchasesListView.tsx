@@ -1,12 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import type {
-  Purchase,
-  PurchaseListResponse,
-  PurchaseDialogMode,
-  PurchaseCatalogStats,
-} from '../types';
+import type { Purchase, PurchaseDialogMode, PurchaseCatalogStats } from '../types';
 import { PurchaseTable } from './PurchaseTable';
 import { PurchaseDialog } from './PurchaseDialog';
 import { PurchaseReceiveDialog } from './PurchaseReceiveDialog';
@@ -19,6 +14,7 @@ import { SearchField } from '@/shared/components/list';
 import { Pagination } from '@/shared/components/list/Pagination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import { getPurchaseStatusLabel } from '../utils/purchaseStatusLabels';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 const STATUS_OPTIONS = [
   { value: 'draft', label: getPurchaseStatusLabel('draft') },
@@ -40,7 +36,6 @@ export type PurchasesListViewProps = {
   setStatusFilter: (next: string) => void;
   tabFilter: 'todas' | 'pendentes' | 'parcial' | 'pagos';
   setTabFilter: (next: 'todas' | 'pendentes' | 'parcial' | 'pagos') => void;
-  data: PurchaseListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   purchases: Purchase[];
@@ -62,7 +57,6 @@ export function PurchasesListView({
   setStatusFilter,
   tabFilter,
   setTabFilter,
-  data,
   isLoading,
   error,
   purchases,
@@ -87,8 +81,7 @@ export function PurchasesListView({
     setDialogOpen(true);
   }, []);
 
-  const total = data?.total ?? 0;
-  const pagedPurchases = purchases.slice((page - 1) * perPage, page * perPage);
+  const paged = paginateRows(purchases, page, perPage);
 
   const renderContent = () => {
     if (isLoading) {
@@ -112,7 +105,7 @@ export function PurchasesListView({
     }
     return (
       <PurchaseTable
-        purchases={pagedPurchases}
+        purchases={paged.rows}
         onView={(purchase) => openDialog('view', purchase)}
         onEdit={(purchase) => openDialog('edit', purchase)}
         onDelete={handleDelete}
@@ -200,9 +193,9 @@ export function PurchasesListView({
 
           {!isLoading && !error && purchases.length > 0 && (
             <Pagination
-              page={page}
+              page={paged.page}
               limit={perPage}
-              total={total}
+              total={paged.total}
               itemLabelPlural="compras"
               onPageChange={setPage}
             />

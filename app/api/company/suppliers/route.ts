@@ -11,7 +11,6 @@ export const GET = createListGetHandler<ApiSupplierListResponse, SupplierListRes
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
-      limitParam: 'per_page',
       passthrough: ['company_id'],
     }),
 });

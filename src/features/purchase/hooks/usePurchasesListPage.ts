@@ -8,6 +8,7 @@ import { useReceivePurchase } from './useReceivePurchase';
 import { useCancelPurchase } from './useCancelPurchase';
 import { useAlertModal } from '@/shared/components/AlertModal';
 import { useListPageState } from '@/shared/hooks/useListPageState';
+import { FULL_LIST_LIMIT } from '@/shared/lib/pagination/paginateRows';
 
 type TabFilter = 'todas' | 'pendentes' | 'parcial' | 'pagos';
 
@@ -77,7 +78,7 @@ export function usePurchasesListPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [tabFilter, setTabFilter] = useState<TabFilter>('todas');
 
-  const { data, isLoading, error } = usePurchases({ page, limit: 25, search });
+  const { data, isLoading, error } = usePurchases({ page: 1, limit: FULL_LIST_LIMIT });
   const deletePurchase = useDeletePurchase();
   const receivePurchase = useReceivePurchase();
   const cancelPurchase = useCancelPurchase();

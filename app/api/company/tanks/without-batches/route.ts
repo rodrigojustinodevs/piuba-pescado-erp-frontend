@@ -4,7 +4,7 @@ import { mapApiTankList } from '@/features/tank/utils/apiMapper';
 import { withAuthGuard } from '@/features/auth/guards/withAuthGuard';
 import { ErrorMessages } from '@/shared/constants/errorMessages';
 import { HttpError } from '@/shared/lib/http/httpError';
-import { serverHttpClient } from '@/shared/lib/http';
+import { requestList } from '@/shared/lib/pagination/requestList';
 import { buildPaginationQueryStringWithPassthrough } from '@/shared/lib/pagination/paginationQuery';
 
 /**
@@ -13,16 +13,13 @@ import { buildPaginationQueryStringWithPassthrough } from '@/shared/lib/paginati
 export const GET = withAuthGuard(async (_auth, req: NextRequest) => {
   try {
     const queryString = buildPaginationQueryStringWithPassthrough(req.nextUrl.searchParams, {
-      limitParam: 'per_page',
       defaultLimit: 15,
       passthrough: ['companyId'],
     });
 
-    const data = await serverHttpClient.request<ApiTankListResponse>(
-      `/api/company/tanks/without-batches?${queryString}`,
-      {
-        method: 'GET',
-      },
+    const data = await requestList<ApiTankListResponse>(
+      '/api/company/tanks/without-batches',
+      queryString,
     );
     const response: TankListResponse = mapApiTankList(data);
     return NextResponse.json(response, { status: 200 });

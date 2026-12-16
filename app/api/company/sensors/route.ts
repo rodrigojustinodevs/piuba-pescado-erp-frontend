@@ -14,8 +14,7 @@ export const GET = createListGetHandler<ApiSensorListResponse, SensorListRespons
   backendPath: '/api/company/sensors',
   mapResponse: mapApiSensorList,
   context: CONTEXT,
-  buildQueryString: (searchParams) =>
-    buildPaginationQueryString(searchParams, { limitParam: 'per_page' }),
+  buildQueryString: (searchParams) => buildPaginationQueryString(searchParams),
 });
 
 type ApiSensorCreateResponse = { response?: ApiSensor } | ApiSensor;
