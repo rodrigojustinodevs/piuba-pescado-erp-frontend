@@ -106,7 +106,6 @@ export function FinancialTransactionsListView({
   );
 
   const total = data?.total ?? 0;
-  const pagedTransactions = financialTransactions.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   const renderContent = () => {
     if (isLoading) {
@@ -131,12 +130,12 @@ export function FinancialTransactionsListView({
     return (
       <>
         <FinancialTransactionTable
-          financialTransactions={pagedTransactions}
+          financialTransactions={financialTransactions}
           getRowActions={getRowActions}
         />
         <Pagination
           page={page}
-          limit={PER_PAGE}
+          limit={data?.limit ?? PER_PAGE}
           total={total}
           itemLabelPlural="transações"
           onPageChange={setPage}

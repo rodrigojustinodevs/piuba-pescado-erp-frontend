@@ -1,12 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import type {
-  StockLocation,
-  StockListResponse,
-  StockDialogMode,
-  StockCatalogStats,
-} from '../types';
+import type { StockLocation, StockDialogMode, StockCatalogStats } from '../types';
 import { StockTable } from './StockTable';
 import { StockDialog } from './StockDialog';
 import { StockCatalogStatsCards } from './StockCatalogStats';
@@ -23,6 +18,7 @@ import {
 } from '@/shared/components/states/ListStates';
 import { createStandardRowActions } from '@/shared/utils/rowActions';
 import { stockLocationTypeOptions } from '../schemas';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 export type StocksListViewProps = {
   page: number;
@@ -35,7 +31,6 @@ export type StocksListViewProps = {
   setTypeFilter: (next: string) => void;
   statusFilter: string;
   setStatusFilter: (next: string) => void;
-  data: StockListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   stocks: StockLocation[];
@@ -53,7 +48,6 @@ export function StocksListView({
   setTypeFilter,
   statusFilter,
   setStatusFilter,
-  data,
   isLoading,
   error,
   stocks,
@@ -81,8 +75,7 @@ export function StocksListView({
     [handleDelete, openDialog],
   );
 
-  const total = data?.total ?? 0;
-  const pagedStocks = stocks.slice((page - 1) * perPage, page * perPage);
+  const paged = paginateRows(stocks, page, perPage);
 
   const statusTabs: Array<{ value: string; label: string; count: number }> = [
     { value: '', label: 'Todos', count: stats.totalStocks },
@@ -103,12 +96,12 @@ export function StocksListView({
       return <ListEmptyState title="Nenhum local de armazenamento encontrado." />;
     return (
       <>
-        <StockTable stocks={pagedStocks} getRowActions={getRowActions} />
+        <StockTable stocks={paged.rows} getRowActions={getRowActions} />
         {!isLoading && !error && stocks.length > 0 && (
           <Pagination
-            page={page}
+            page={paged.page}
             limit={perPage}
-            total={total}
+            total={paged.total}
             itemLabelPlural="locais"
             onPageChange={setPage}
           />

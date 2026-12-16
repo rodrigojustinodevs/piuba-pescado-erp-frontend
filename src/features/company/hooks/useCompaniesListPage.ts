@@ -11,7 +11,7 @@ export function useCompaniesListPage() {
   const listState = useListPageState<CompanyFilter>({ initialSortBy: 'name' });
   const { page, setPage, search, setSearch, filter, setFilter } = listState;
 
-  const { data, isLoading, error } = useCompanies({ page, limit: 6, search });
+  const { data, isLoading, error } = useCompanies({ page, limit: 25, search });
   const deleteCompany = useDeleteCompany();
   const { showError } = useAlertModal();
 

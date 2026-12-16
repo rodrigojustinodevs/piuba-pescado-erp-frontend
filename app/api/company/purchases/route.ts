@@ -14,8 +14,7 @@ export const GET = createListGetHandler<ApiPurchaseListResponse, PurchaseListRes
   backendPath: '/api/company/purchases',
   mapResponse: mapApiPurchaseList,
   context: CONTEXT,
-  buildQueryString: (searchParams) =>
-    buildPaginationQueryString(searchParams, { limitParam: 'per_page' }),
+  buildQueryString: (searchParams) => buildPaginationQueryString(searchParams),
 });
 
 type ApiPurchaseCreateResponse = { response?: ApiPurchase } | ApiPurchase;

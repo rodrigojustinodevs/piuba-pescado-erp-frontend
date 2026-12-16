@@ -17,7 +17,6 @@ export const GET = createListGetHandler<ApiStockingListResponse, StockingListRes
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
       pageParam: 'page',
-      limitParam: 'perPage',
       passthrough: ['batchId'],
     }),
 });

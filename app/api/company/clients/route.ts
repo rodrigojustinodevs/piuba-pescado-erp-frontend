@@ -11,7 +11,6 @@ export const GET = createListGetHandler<ApiClientListResponse, ClientListRespons
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
-      limitParam: 'per_page',
       passthrough: [],
     }),
 });

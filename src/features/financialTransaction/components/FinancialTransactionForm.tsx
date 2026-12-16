@@ -99,7 +99,7 @@ export function FinancialTransactionForm({
 
   const selectedCompanyId = useWatch({ control, name: 'companyId' });
   const { data: categoriesData, isLoading: loadingCategories } = useFinancialCategories({
-    limit: 100,
+    limit: 1000,
     companyId: showCompanySelect ? selectedCompanyId : undefined,
     enabled: showCompanySelect ? !!selectedCompanyId?.trim() : true,
   });

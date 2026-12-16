@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback } from 'react';
-import type { Client, ClientListResponse, ClientDialogMode, ClientCatalogStats } from '../types';
+import type { Client, ClientDialogMode, ClientCatalogStats } from '../types';
 import { ClientTable } from './ClientTable';
 import { ClientDialog } from './ClientDialog';
 import { ClientCatalogStatsCards } from './ClientCatalogStats';
@@ -16,6 +16,7 @@ import {
 } from '@/shared/components/states/ListStates';
 import { createStandardRowActions } from '@/shared/utils/rowActions';
 import { Plus } from 'lucide-react';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 export type ClientsListViewProps = {
   page: number;
@@ -28,7 +29,6 @@ export type ClientsListViewProps = {
   setStatusFilter: (next: string) => void;
   segmentFilter: string;
   setSegmentFilter: (next: string) => void;
-  data: ClientListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   clients: Client[];
@@ -46,7 +46,6 @@ export function ClientsListView({
   setStatusFilter,
   segmentFilter,
   setSegmentFilter,
-  data,
   isLoading,
   error,
   clients,
@@ -74,8 +73,7 @@ export function ClientsListView({
     [handleDelete, openDialog],
   );
 
-  const total = data?.total ?? 0;
-  const pagedClients = clients.slice((page - 1) * perPage, page * perPage);
+  const paged = paginateRows(clients, page, perPage);
 
   const renderContent = () => {
     if (isLoading) return <ListLoadingState />;
@@ -87,7 +85,7 @@ export function ClientsListView({
         />
       );
     if (clients.length === 0) return <ListEmptyState title="Nenhum cliente encontrado." />;
-    return <ClientTable clients={pagedClients} getRowActions={getRowActions} />;
+    return <ClientTable clients={paged.rows} getRowActions={getRowActions} />;
   };
 
   return (
@@ -157,9 +155,9 @@ export function ClientsListView({
 
           {!isLoading && !error && clients.length > 0 && (
             <Pagination
-              page={page}
+              page={paged.page}
               limit={perPage}
-              total={total}
+              total={paged.total}
               itemLabelPlural="clientes"
               onPageChange={setPage}
             />

@@ -10,8 +10,8 @@ import { useFinancialCategories } from './useFinancialCategories';
 import { useDeleteFinancialCategory } from './useDeleteFinancialCategory';
 import { useAlertModal } from '@/shared/components/AlertModal';
 import { useListPageState } from '@/shared/hooks/useListPageState';
+import { FULL_LIST_LIMIT } from '@/shared/lib/pagination/paginateRows';
 
-const PER_PAGE = 25;
 type TypeFilter = FinancialCategoryTypeStrict | 'all';
 type StatusFilter = FinancialCategoryStatusStrict | 'all';
 
@@ -26,8 +26,8 @@ export function useFinancialCategoriesListPage() {
   const { showError } = useAlertModal();
 
   const { data, isLoading, error } = useFinancialCategories({
-    page,
-    limit: PER_PAGE,
+    page: 1,
+    limit: FULL_LIST_LIMIT,
     type: type === 'all' ? undefined : type,
     status: status === 'all' ? undefined : status,
   });
@@ -88,8 +88,6 @@ export function useFinancialCategoriesListPage() {
     error,
     financialCategories,
     stats,
-    limit: data?.limit ?? PER_PAGE,
-    total: data?.total ?? 0,
     onDeleteCategory: handleDeleteCategory,
     isDeletingCategory: deleteCategory.isPending,
   };

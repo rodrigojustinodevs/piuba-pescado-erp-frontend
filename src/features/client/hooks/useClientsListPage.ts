@@ -6,6 +6,7 @@ import { useClients } from './useClients';
 import { useDeleteClient } from './useDeleteClient';
 import { useAlertModal } from '@/shared/components/AlertModal';
 import { useListPageState } from '@/shared/hooks/useListPageState';
+import { FULL_LIST_LIMIT } from '@/shared/lib/pagination/paginateRows';
 
 function sortClients(list: Client[], sortBy: string): Client[] {
   const rows = [...list];
@@ -54,7 +55,7 @@ export function useClientsListPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [segmentFilter, setSegmentFilter] = useState('');
 
-  const { data, isLoading, error } = useClients({ page, limit: 25, search: '' });
+  const { data, isLoading, error } = useClients({ page: 1, limit: FULL_LIST_LIMIT, search: '' });
   const deleteClient = useDeleteClient();
   const { showError } = useAlertModal();
 

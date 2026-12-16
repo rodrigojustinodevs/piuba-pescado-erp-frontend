@@ -17,6 +17,7 @@ export const GET = createListGetHandler<ApiCompanyListResponse, CompanyListRespo
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryString(searchParams, {
+      limitParam: 'per_page',
       defaultLimit: 10,
     }),
   mapResponse: (apiData) => ({
