@@ -17,6 +17,8 @@ import { tankService } from '@/features/tank/services/tankService';
 import { formatBatchOptionLabel } from '@/features/batch/utils/format';
 import { useTanksWithoutBatches } from '@/features/tank';
 import { useAlertModal } from '@/shared/components/AlertModal/AlertModalContext';
+import { Alert, AlertDescription, AlertTitle } from '@/shared/components/ui/Alert';
+import { AlertTriangle } from 'lucide-react';
 import { useCompanyBatchData } from '@/shared/hooks/useCompanyBatchData';
 import { addRequiredCompanyIssue } from '@/shared/utils/zod';
 import { labelsToOptions } from '@/shared/utils/labelOptions';
@@ -200,8 +202,6 @@ export function TransferForm({
   const currentStatus = watch('status') as TransferStatus | undefined;
 
   const quantity = useWatch({ control, name: 'quantity' }) ?? 0;
-  const averageWeight = useWatch({ control, name: 'averageWeight' }) ?? 0;
-  const biomass = (Number(quantity) * Number(averageWeight)) / 1000;
 
   const isCompleted = isEditMode && currentStatus === 'completed';
 
@@ -219,6 +219,12 @@ export function TransferForm({
   }, [companyId, showCompanyField, loadCompanyData, resetCompanyData, setValue]);
 
   const selectedBatch = useMemo(() => batches.find((b) => b.id === batchId), [batches, batchId]);
+  // Achado de severidade alta da API: transferência total concluída zera initial_quantity.
+  const isTotalTransfer =
+    !!selectedBatch &&
+    currentStatus === 'completed' &&
+    Number(quantity) > 0 &&
+    Number(quantity) === selectedBatch.initialQuantity;
   const originTankLabel = selectedBatch?.tank?.name ?? '—';
 
   const destinationTanksWithCurrent = useMemo(() => {
@@ -453,17 +459,17 @@ export function TransferForm({
         />
       </div>
 
-      {/* Biomassa calculada */}
-      <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-700">
-        Biomassa transferida:{' '}
-        <span className="font-semibold">
-          {biomass.toLocaleString('pt-BR', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-          })}{' '}
-          kg
-        </span>
-      </div>
+      {isTotalTransfer ? (
+        <Alert variant="destructive">
+          <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+          <AlertTitle>Transferência total: problema conhecido</AlertTitle>
+          <AlertDescription>
+            Ao transferir todos os peixes do lote, a API zera a quantidade inicial do lote.
+            Sobrevivência, população e biomassa passam a aparecer como zero nas telas e relatórios
+            até a correção. Se possível, registre uma transferência parcial.
+          </AlertDescription>
+        </Alert>
+      ) : null}
 
       {/* Motivo | Status */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -484,6 +490,10 @@ export function TransferForm({
           error={errors.status?.message}
         />
       </div>
+      <p className="-mt-2 text-xs text-slate-500">
+        Só o status <strong>{STATUS_LABELS.completed}</strong> move os peixes para o tanque de
+        destino. {STATUS_LABELS.scheduled} e {STATUS_LABELS.cancelled} não alteram os tanques.
+      </p>
 
       {/* Responsável */}
       <Input

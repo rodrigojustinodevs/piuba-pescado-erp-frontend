@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useState } from 'react';
 import type {
   Sensor,
@@ -72,7 +73,7 @@ export function SensorsListView({
     [handleDelete],
   );
 
-  const getRowActions = useCallback(
+  const getBaseRowActions = useCallback(
     (sensor: Sensor) => [
       {
         label: 'Ver detalhes',
@@ -94,6 +95,15 @@ export function SensorsListView({
       },
     ],
     [handleSensorDelete, isDeleting, openSensorDialog],
+  );
+  const { guardByLabel } = useActionGuard();
+  const getRowActions = useCallback(
+    (row: Parameters<typeof getBaseRowActions>[0]) =>
+      guardByLabel(getBaseRowActions(row), {
+        Editar: { permission: 'update-sensor', write: true },
+        Excluir: { permission: 'delete-sensor', write: true },
+      }),
+    [guardByLabel, getBaseRowActions],
   );
 
   const statusConfig: Record<
@@ -166,6 +176,7 @@ export function SensorsListView({
         subtitle="Acompanhe o status e as últimas leituras dos sensores instalados nos viveiros."
         dialogOpen
         dialogLabel="Novo Sensor"
+        createGate={{ permission: 'create-sensor', write: true }}
         setDialogOpen={() => openSensorDialog('create')}
       />
 
