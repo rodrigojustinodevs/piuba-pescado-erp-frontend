@@ -22,7 +22,10 @@ export function AccessBridge() {
 
   useEffect(() => {
     pathRef.current = pathname;
-    if (!isPublicRoute(pathname)) redirecting.current = false;
+    if (!isPublicRoute(pathname)) {
+      redirecting.current = false;
+      accessEvents.setSigningOut(false);
+    }
   }, [pathname]);
 
   useEffect(
@@ -32,6 +35,7 @@ export function AccessBridge() {
           case 'sessionEnded':
             // Sem loop: em rota pública (login, reset) ou já redirecionando, ignora.
             if (redirecting.current || isPublicRoute(pathRef.current)) return;
+            if (accessEvents.isSigningOut()) return;
             redirecting.current = true;
             queryClient.clear();
             accessEvents.reset();
