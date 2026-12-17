@@ -1,5 +1,6 @@
 'use client';
 
+import { canModifyPurchase, canReceivePurchase } from '../utils/statusRules';
 import type { ReactNode } from 'react';
 import {
   Building2,
@@ -168,7 +169,7 @@ export function PurchaseDetailsDialog({
   onOpenPaymentDialog,
 }: PurchaseDetailsDialogProps) {
   const status = purchase?.status?.toLowerCase();
-  const canReceive = !!purchase && status === 'confirmed' && !!onReceive;
+  const canReceive = !!purchase && canReceivePurchase(status) && !!onReceive;
   const canCancel = !!purchase && status !== 'received' && status !== 'cancelled' && !!onCancel;
   const canRegisterPayment =
     !!purchase &&
@@ -187,7 +188,7 @@ export function PurchaseDetailsDialog({
       {purchase ? <PurchaseDetailsBody purchase={purchase} /> : <DetailsDialogSkeleton />}
       <DetailsDialogFooter
         onClose={() => onOpenChange(false)}
-        onEdit={purchase ? onEdit : undefined}
+        onEdit={purchase && canModifyPurchase(status) ? onEdit : undefined}
         editLabel="Editar compra"
       >
         {canCancel && (

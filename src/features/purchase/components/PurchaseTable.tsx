@@ -1,5 +1,6 @@
 'use client';
 
+import { canModifyPurchase, canReceivePurchase } from '../utils/statusRules';
 import { Progress } from '@/shared/components/ui/Progress';
 import {
   PAYMENT_STATUS_LABELS,
@@ -85,7 +86,7 @@ function getEditAction(
   row: Purchase,
   onEdit: PurchaseTableProps['onEdit'],
 ): DataTableAction | null {
-  if (!onEdit) return null;
+  if (!onEdit || !canModifyPurchase(row.status)) return null;
   return { label: 'Editar', onClick: () => onEdit(row), icon: <EditIcon className="h-4 w-4" /> };
 }
 
@@ -94,7 +95,7 @@ function getReceiveAction(
   onReceive: PurchaseTableProps['onReceive'],
   isReceiving: boolean,
 ): DataTableAction | null {
-  if (!onReceive || row.status === 'received' || row.status === 'cancelled') return null;
+  if (!onReceive || !canReceivePurchase(row.status)) return null;
   return {
     label: isReceiving ? 'Recebendo...' : 'Receber compra',
     onClick: () => onReceive(row),
@@ -149,7 +150,7 @@ function getDeleteAction(
   onDelete: PurchaseTableProps['onDelete'],
   isDeleting: boolean,
 ): DataTableAction | null {
-  if (!onDelete) return null;
+  if (!onDelete || !canModifyPurchase(row.status)) return null;
   return {
     label: 'Excluir',
     onClick: () => onDelete(row.id, getRowLabel(row)),

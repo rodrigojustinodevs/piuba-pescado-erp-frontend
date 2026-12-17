@@ -162,7 +162,7 @@ export function PurchaseForm({
       orderDate: todayISODate(),
       expectedDeliveryDate: '',
       status: 'draft',
-      paymentMethod: 'boleto',
+      paymentMethod: 'bank_slip',
       items: [{ supplyId: '', quantity: 1, unit: 'kg', unitPrice: 0, discount: 0 }],
       freightCost: 0,
       otherCosts: 0,
