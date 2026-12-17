@@ -13,7 +13,7 @@ export const createUserSchema = z.object({
   name: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
   email: z.string().email('E-mail inválido'),
   phone: z.string().optional(),
-  position: z.enum(POSITION_VALUES).optional(),
+  position: z.enum(POSITION_VALUES).or(z.literal('')).optional(),
   role: z.enum(ROLE_VALUES),
   status: z.enum(['active', 'inactive', 'blocked']),
 });

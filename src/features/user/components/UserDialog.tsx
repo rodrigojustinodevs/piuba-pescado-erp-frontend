@@ -165,8 +165,9 @@ export function UserDialog({
     );
   }, [open, user, reset, isMasterUser, authUser?.companyId]);
 
-  function onSubmit(data: CreateUserFormData) {
+  function onSubmit(formData: CreateUserFormData) {
     if (isView) return;
+    const data = { ...formData, position: formData.position || undefined };
 
     if (isEdit) {
       if (!user?.id) return;
