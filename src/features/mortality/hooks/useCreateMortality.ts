@@ -15,10 +15,22 @@ export function useCreateMortality(_options: UseCreateMortalityOptions = {}) {
   const { showSuccess, showError } = useToast();
 
   return useMutation({
-    mutationFn: (data: CreateMortalityData) => mortalityService.create(data),
-    onSuccess: () => {
+    mutationFn: async ({ photos = [], ...data }: CreateMortalityData & { photos?: File[] }) => {
+      const mortality = await mortalityService.create(data);
+      if (!photos.length) return { mortality, photosError: null };
+      // O registro já existe: falha nas fotos não pode virar "tente de novo" e duplicar.
+      const photosError = await mortalityService.addPhotos(mortality.id, photos).then(
+        () => null,
+        (error: Error) => error,
+      );
+      return { mortality, photosError };
+    },
+    onSuccess: ({ photosError }) => {
       queryClient.invalidateQueries({ queryKey: ['mortalities', 'list'] });
-      showSuccess('Mortalidade criada com sucesso!');
+      if (!photosError) showSuccess('Mortalidade criada com sucesso!');
+      else if (!isHandledGlobally(photosError)) {
+        showError(`Mortalidade criada, mas as fotos não foram enviadas. ${photosError.message}`);
+      }
     },
     onError: (error: Error) => {
       if (isHandledGlobally(error)) return;

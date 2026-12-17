@@ -31,7 +31,9 @@ export const feedingService = {
   },
 
   async update(data: UpdateFeedingData): Promise<Feeding> {
-    const { id, ...body } = data;
+    const { id, supplyId, ...rest } = data;
+    // Sem insumo no PUT, a API mantém o estoque atual.
+    const body = supplyId ? { ...rest, supplyId } : rest;
     return browserHttpClient.put<Feeding>(`/api/company/feedings/${id}`, body);
   },
 

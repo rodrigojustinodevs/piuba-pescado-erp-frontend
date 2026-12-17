@@ -51,7 +51,8 @@ export const tankService = {
   },
 
   async update(data: UpdateTankData): Promise<Tank> {
-    const { id, ...updateData } = data;
+    const { id, companyId, ...rest } = data;
+    const updateData = companyId ? { ...rest, companyId } : rest;
     return browserHttpClient.put<Tank>(`/api/company/tanks/${id}`, updateData);
   },
 

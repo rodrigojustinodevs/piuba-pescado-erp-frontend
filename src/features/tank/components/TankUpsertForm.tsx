@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { applyServerFieldErrors } from '@/shared/utils/formErrors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { CreateTankFormData } from '@/features/tank';
-import { createTankSchema } from '@/features/tank/schemas';
+import { createTankSchema, editTankFormSchema } from '@/features/tank/schemas';
 import { useCompanies } from '@/features/company';
 import { useTankTypes } from '@/features/tank/hooks/useTankTypes';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
@@ -62,7 +62,7 @@ export function TankUpsertForm({
     reset,
     setError,
   } = useForm<CreateTankFormData>({
-    resolver: zodResolver(createTankSchema),
+    resolver: zodResolver(initialValues ? editTankFormSchema : createTankSchema),
     mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: initialValues ?? {

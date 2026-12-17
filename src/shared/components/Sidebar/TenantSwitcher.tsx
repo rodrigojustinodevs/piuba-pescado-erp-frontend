@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Check, ChevronsUpDown } from 'lucide-react';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { useSwitchCompany } from '@/shared/access/company/useSwitchCompany';
+import { useCompanyOptions } from '@/shared/hooks/useCompanyOptions';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { useCompanySettings } from '@/shared/contexts/CompanySettingsContext';
 import { cn } from '@/shared/lib/utils';
@@ -17,9 +18,14 @@ export function TenantSwitcher() {
   // Nome vem de /api/company/settings (já carregado no provider), que vale para todos os perfis.
   const { settings } = useCompanySettings();
   const companyName = settings?.general.name ?? FALLBACK_SUBTITLE;
-  const { user } = useAuthContext();
+  const { user, isMaster } = useAuthContext();
   const switchCompany = useSwitchCompany();
-  const others = (user?.companies ?? []).filter((c) => c.id !== user?.companyId);
+  // O master não tem vínculos: escolhe entre todas as empresas.
+  const { companyOptions } = useCompanyOptions(isMaster());
+  const companies = isMaster()
+    ? companyOptions.map((option) => ({ id: option.value, name: option.label }))
+    : (user?.companies ?? []);
+  const others = companies.filter((c) => c.id !== user?.companyId);
 
   return (
     <DropdownMenu.Root>
@@ -63,7 +69,7 @@ export function TenantSwitcher() {
           side={isCollapsed ? 'right' : 'bottom'}
           align="start"
           sideOffset={8}
-          className="z-50 min-w-56 rounded-lg border border-sidebar-border bg-sidebar p-1 text-sidebar-foreground shadow-lg"
+          className="z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-56 overflow-y-auto rounded-lg border border-sidebar-border bg-sidebar p-1 text-sidebar-foreground shadow-lg"
         >
           <DropdownMenu.Label className="px-2 py-1.5 text-[11px] uppercase tracking-wider text-sidebar-foreground/50">
             Empresa ativa

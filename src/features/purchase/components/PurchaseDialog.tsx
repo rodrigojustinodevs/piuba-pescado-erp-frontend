@@ -160,6 +160,7 @@ export function PurchaseDialog({
             'cancelled',
           ]}
           inDialog
+          received={purchase.status === 'received'}
         />
       );
     }

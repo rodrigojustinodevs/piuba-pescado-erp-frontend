@@ -31,6 +31,15 @@ export const mortalityService = {
     return browserHttpClient.post<Mortality>('/api/company/mortalities', data);
   },
 
+  async addPhotos(id: string, photos: File[]): Promise<void> {
+    const body = new FormData();
+    photos.forEach((photo) => body.append('photos[]', photo));
+    await browserHttpClient.request(`/api/company/mortalities/${id}/photos`, {
+      method: 'POST',
+      body,
+    });
+  },
+
   async getById(id: string): Promise<Mortality> {
     return browserHttpClient.get<Mortality>(`/api/company/mortalities/${id}`);
   },

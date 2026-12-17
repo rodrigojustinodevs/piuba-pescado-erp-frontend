@@ -1,6 +1,6 @@
 'use client';
 
-import { canModifyPurchase, canReceivePurchase } from '../utils/statusRules';
+import { canEditPurchase, canReceivePurchase } from '../utils/statusRules';
 import type { ReactNode } from 'react';
 import {
   Building2,
@@ -188,7 +188,7 @@ export function PurchaseDetailsDialog({
       {purchase ? <PurchaseDetailsBody purchase={purchase} /> : <DetailsDialogSkeleton />}
       <DetailsDialogFooter
         onClose={() => onOpenChange(false)}
-        onEdit={purchase && canModifyPurchase(status) ? onEdit : undefined}
+        onEdit={purchase && canEditPurchase(status) ? onEdit : undefined}
         editLabel="Editar compra"
       >
         {canCancel && (

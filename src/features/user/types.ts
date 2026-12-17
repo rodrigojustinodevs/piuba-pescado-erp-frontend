@@ -45,7 +45,7 @@ export interface UpdateUserData extends Partial<CreateUserData> {
 export interface UpdateUserRoleData {
   id: string;
   role: UserRoleType;
-  companyId: string;
+  companyId?: string;
 }
 
 /**
