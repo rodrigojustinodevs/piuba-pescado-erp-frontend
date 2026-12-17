@@ -52,7 +52,9 @@ export class HttpClient {
     const url = endpoint.startsWith('http') ? endpoint : `${this.baseUrl}${endpoint}`;
 
     const attempt = async () => {
-      const headers = await this.buildHeaders(customHeaders, expectJson);
+      // Em multipart o fetch define o Content-Type, com o boundary.
+      const isJson = expectJson && !(fetchInit.body instanceof FormData);
+      const headers = await this.buildHeaders(customHeaders, isJson);
       const signal = this.buildSignal(fetchInit.signal);
       return this.send(url, { ...fetchInit, headers, signal });
     };
@@ -77,11 +79,11 @@ export class HttpClient {
 
   private async buildHeaders(
     custom: HttpRequestOptions['headers'],
-    expectJson: boolean,
+    isJson: boolean,
   ): Promise<Headers> {
     const headers = new Headers(custom);
 
-    if (expectJson && !headers.has('Content-Type')) {
+    if (isJson && !headers.has('Content-Type')) {
       headers.set('Content-Type', 'application/json');
     }
 

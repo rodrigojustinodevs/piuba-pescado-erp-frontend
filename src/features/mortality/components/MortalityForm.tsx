@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useSurvivalRate } from '../hooks/useSurvivalRate';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,10 +15,12 @@ import { createMortalitySchema, type CreateMortalityFormData } from '../schemas'
 import { BatchSelectField, useBatches } from '@/features/batch';
 import { FormActions, Select } from '@/shared/components/form';
 import { Input } from '@/shared/components/ui';
+import { usePermission } from '@/shared/access/useRole';
+import { MortalityPhotosField } from './MortalityPhotosField';
 
 type MortalityFormProps = {
   initialValues?: CreateMortalityFormData;
-  onSubmit: (data: CreateMortalityData) => void;
+  onSubmit: (data: CreateMortalityData, photos: File[]) => void;
   isSubmitting?: boolean;
   submitLabel: string;
   submittingLabel: string;
@@ -69,6 +71,10 @@ export function MortalityForm({
     limit: 1000,
   });
 
+  const [photos, setPhotos] = useState<File[]>([]);
+  // A API exige `update-mortality` para anexar; fotos só entram no cadastro.
+  const canAttachPhotos = usePermission('update-mortality') && !initialValues;
+
   const {
     register,
     handleSubmit,
@@ -109,10 +115,7 @@ export function MortalityForm({
       className="space-y-6"
       onSubmit={handleSubmit((data) => {
         if (exceeds) return;
-        onSubmit({
-          ...data,
-          mortalityDate: toMortalityDateString(data.mortalityDate),
-        });
+        onSubmit({ ...data, mortalityDate: toMortalityDateString(data.mortalityDate) }, photos);
       })}
     >
       <div className="mb-2">
@@ -209,6 +212,11 @@ export function MortalityForm({
             error={errors.description?.message}
           />
         </div>
+        {canAttachPhotos ? (
+          <div className="md:col-span-2">
+            <MortalityPhotosField disabled={isSubmitting} onChange={setPhotos} />
+          </div>
+        ) : null}
       </div>
 
       <FormActions

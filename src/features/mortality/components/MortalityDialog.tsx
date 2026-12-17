@@ -72,7 +72,7 @@ export function MortalityDialog({
     };
   }, [mortality, mode]);
 
-  function handleSubmit(data: CreateMortalityData) {
+  function handleSubmit(data: CreateMortalityData, photos: File[]) {
     if (mode === 'edit') {
       if (!mortality?.id) return;
       updateMortality.mutate(
@@ -87,12 +87,15 @@ export function MortalityDialog({
       return;
     }
 
-    createMortality.mutate(data, {
-      onSuccess: () => {
-        onSuccess();
-        handleClose();
+    createMortality.mutate(
+      { ...data, photos },
+      {
+        onSuccess: () => {
+          onSuccess();
+          handleClose();
+        },
       },
-    });
+    );
   }
 
   if (mode === 'view') {
