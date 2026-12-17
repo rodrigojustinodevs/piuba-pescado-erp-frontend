@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { useTank, useUpdateTank } from '@/features/tank';
 import type { CreateTankFormData } from '@/features/tank';
 
+import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { DashboardLayout } from '@/shared/components/Layout';
 import { LoadingState, NotFoundState } from '@/shared/components/states/PageStates';
 import { TankDocumentIcon } from '@/shared/components/icons/AppIcons';
@@ -15,23 +16,23 @@ export default function EditTankPage() {
   const id = params.id as string;
   const { data: tank, isLoading } = useTank(id);
   const updateTank = useUpdateTank();
+  const { user } = useAuthContext();
 
   const onSubmit = (data: CreateTankFormData) => {
-    // UI de fotos (não enviado no payload por enquanto)
     return updateTank.mutateAsync({ ...data, id });
   };
 
   const initialValues = useMemo<CreateTankFormData | undefined>(() => {
     if (!tank) return undefined;
     return {
-      companyId: tank.company.id ?? '',
+      companyId: tank.company?.id || user?.companyId || '',
       tankTypeId: tank.tankType.id,
       name: tank.name,
       capacityLiters: tank.capacityLiters,
       location: tank.location || '',
       status: tank.status === 'maintenance' ? 'active' : tank.status,
     };
-  }, [tank]);
+  }, [tank, user?.companyId]);
 
   if (isLoading) {
     return (
