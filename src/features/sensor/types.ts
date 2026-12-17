@@ -4,7 +4,7 @@
 
 import type { ApiListResponse } from '@/shared/types/api';
 
-export type SensorType = 'ph' | 'temperature' | 'oxygen' | 'dissolved_oxygen' | 'ammonia' | 'etc';
+export type SensorType = 'ph' | 'temperature' | 'oxygen' | 'ammonia';
 export type SensorStatus = 'online' | 'offline' | 'maintenance';
 export type SensorTypeFilter = 'all' | SensorType;
 
@@ -12,9 +12,7 @@ export const sensorTypeLabels: Record<SensorType, string> = {
   temperature: 'Temperatura',
   ph: 'pH',
   oxygen: 'Oxigênio Dissolvido',
-  dissolved_oxygen: 'Oxigênio Dissolvido',
   ammonia: 'Amônia',
-  etc: 'Outros',
 };
 
 export interface Sensor {

@@ -25,6 +25,9 @@ type State = {
   companySelectorOpen: boolean;
 };
 
+/** Entre o clique em "Sair" e o próximo login, o 401 de consultas em voo é esperado. */
+let signingOut = false;
+
 let state: State = { planDialog: null, companyDenied: false, companySelectorOpen: false };
 const listeners = new Set<() => void>();
 const noticeListeners = new Set<(notice: AccessNotice) => void>();
@@ -44,6 +47,11 @@ export const accessEvents = {
     return () => {
       listeners.delete(listener);
     };
+  },
+
+  isSigningOut: () => signingOut,
+  setSigningOut(value: boolean) {
+    signingOut = value;
   },
 
   showPlanDialog: (planDialog: PlanDialog) => set({ planDialog }),

@@ -6,8 +6,6 @@ export type {
   CreateSensorData,
   UpdateSensorData,
 } from './types';
-export { createSensorSchema } from './schemas';
-export type { CreateSensorFormData } from './schemas';
 export {
   useSensors,
   useSensorsListPage,
@@ -16,5 +14,5 @@ export {
   useUpdateSensor,
   useDeleteSensor,
 } from './hooks';
-export { SensorCards, SensorsListView, SensorForm, SensorPageShell } from './components';
+export { SensorCards, SensorsListView } from './components';
 export { sensorService } from './services/sensorService';

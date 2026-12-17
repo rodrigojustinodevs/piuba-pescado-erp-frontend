@@ -46,9 +46,10 @@ const initialForm: CreateTankFormData = {
   status: 'active',
 };
 
-function tankToForm(tank: Tank): CreateTankFormData {
+/** A API devolve `company` só com o nome; a empresa vem da sessão. */
+function tankToForm(tank: Tank, sessionCompanyId: string): CreateTankFormData {
   return {
-    companyId: tank.company.id ?? '',
+    companyId: tank.company?.id || sessionCompanyId,
     tankTypeId: tank.tankType?.id ?? '',
     name: tank.name,
     capacityLiters: tank.capacityLiters,
@@ -90,7 +91,7 @@ export function TankDialog({
     if (!open) return;
 
     if (tank) {
-      reset(tankToForm(tank));
+      reset(tankToForm(tank, user?.companyId ?? ''));
       return;
     }
 

@@ -111,7 +111,6 @@ function canLoadSettings(role: string | undefined, companyId: string | null | un
   if (!role) return false;
   const normalized = role.replaceAll('-', '_');
   if (normalized === UserRole.GUEST) return false;
-  if (normalized === UserRole.MASTER || normalized === UserRole.MASTER_ADMIN) return true;
   return Boolean(companyId);
 }
 

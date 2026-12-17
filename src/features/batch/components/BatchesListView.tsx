@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useMemo, useState } from 'react';
-import type { Batch, BatchCultivation, BatchDialogMode, BatchesListViewProps } from '../types';
+import type { Batch, BatchDialogMode, BatchesListViewProps } from '../types';
+import { CULTIVATION_LABELS, normalizeCultivationValue } from '../utils/format';
 import { BatchTable } from './BatchTable';
 import { BatchCreateDialog } from './BatchCreateDialog';
 import { ListHeader, Pagination, SearchField } from '@/shared/components/list';
@@ -18,6 +19,8 @@ import {
 } from '@/shared/components/ui/Select';
 import { formatNumber } from '@/shared/utils/numberFormat';
 
+const TABLE_CULTIVATION_LABELS = { ...CULTIVATION_LABELS, daycare: CULTIVATION_LABELS.nursery };
+
 export function BatchesListView({
   page,
   setPage,
@@ -32,14 +35,6 @@ export function BatchesListView({
   handleDelete,
   isDeleting,
 }: Readonly<BatchesListViewProps>) {
-  const cultivationLabels: Record<BatchCultivation, string> = {
-    growout: 'Engorda',
-    daycare: 'Berçário',
-    nursery: 'Berçário',
-    broodstock: 'Reprodução',
-    larviculture: 'Larvicultura',
-  };
-
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [cultivationFilter, setCultivationFilter] = useState<string>('all');
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -64,7 +59,9 @@ export function BatchesListView({
         b.species.toLowerCase().includes(term) ||
         b.description?.toLowerCase().includes(term);
       const matchStatus = statusFilter === 'all' || b.status === statusFilter;
-      const matchCultivation = cultivationFilter === 'all' || b.cultivation === cultivationFilter;
+      const matchCultivation =
+        cultivationFilter === 'all' ||
+        normalizeCultivationValue(b.cultivation) === cultivationFilter;
       return matchSearch && matchStatus && matchCultivation;
     });
   }, [search, statusFilter, cultivationFilter, data?.batches]);
@@ -145,7 +142,7 @@ export function BatchesListView({
       <>
         <BatchTable
           batches={visibleBatches}
-          cultivationLabels={cultivationLabels}
+          cultivationLabels={TABLE_CULTIVATION_LABELS}
           getRowActions={getRowActions}
         />
 
@@ -250,7 +247,7 @@ export function BatchesListView({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">Todos os cultivos</SelectItem>
-                {Object.entries(cultivationLabels).map(([k, label]) => (
+                {Object.entries(CULTIVATION_LABELS).map(([k, label]) => (
                   <SelectItem key={k} value={k}>
                     {label}
                   </SelectItem>
@@ -277,9 +274,9 @@ export function BatchesListView({
             </Select>
           </div>
 
-          <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {renderContent()}
-          </main>
+          </section>
         </CardContent>
       </Card>
       <BatchCreateDialog

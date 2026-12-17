@@ -113,6 +113,7 @@ export function StockForm(props: Readonly<StockFormProps>) {
           disabled={isSubmitting}
           placeholder="Nome do responsável"
           {...register('responsible')}
+          required
           error={errors.responsible?.message}
         />
         <Input

@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import React from 'react';
 import { TrendingUp, CheckCircle2, DollarSign, AlertTriangle, Plus } from 'lucide-react';
 import type { Sale, SaleDialogMode, SaleListResponse, SaleStatusFilter } from '../types';
@@ -163,14 +164,16 @@ export function SalesListView({
               </p>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onNew}
-            className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors shrink-0"
-          >
-            <Plus className="h-4 w-4" />
-            Nova Venda
-          </button>
+          <Gate write>
+            <button
+              type="button"
+              onClick={onNew}
+              className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] transition-colors shrink-0"
+            >
+              <Plus className="h-4 w-4" />
+              Nova Venda
+            </button>
+          </Gate>
         </div>
 
         {/* Summary cards */}
@@ -230,9 +233,9 @@ export function SalesListView({
               setCurrentPage={setPage}
               placeholder="Buscar por código, NF, cliente..."
             />
-            <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+            <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
               {renderContent()}
-            </main>
+            </section>
           </CardContent>
         </Card>
       </div>

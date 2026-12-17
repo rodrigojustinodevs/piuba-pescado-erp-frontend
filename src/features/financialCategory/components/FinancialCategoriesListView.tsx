@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useState, useCallback } from 'react';
 import type {
   FinancialCategory,
@@ -135,10 +136,12 @@ export function FinancialCategoriesListView({
           <h1 className="text-2xl font-bold text-slate-900">Categorias Financeiras</h1>
           <p className="mt-1 text-sm text-slate-500">Organize receitas e despesas por categoria.</p>
         </div>
-        <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
-          <Plus className="h-4 w-4" />
-          Nova Categoria
-        </Button>
+        <Gate write>
+          <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
+            <Plus className="h-4 w-4" />
+            Nova Categoria
+          </Button>
+        </Gate>
       </div>
 
       {/* Stats */}
@@ -174,9 +177,9 @@ export function FinancialCategoriesListView({
             </select>
           </div>
 
-          <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {renderContent()}
-          </main>
+          </section>
         </CardContent>
       </Card>
 

@@ -172,7 +172,7 @@ export function SaleTable({
       });
     }
 
-    if (onDelete) {
+    if (onDelete && row.status === 'cancelled') {
       actions.push({
         label: 'Excluir',
         onClick: () => onDelete(row.id, label),

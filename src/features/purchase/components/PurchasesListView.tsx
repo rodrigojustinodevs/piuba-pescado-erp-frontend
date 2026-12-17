@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useState, useCallback } from 'react';
 import type { Purchase, PurchaseDialogMode, PurchaseCatalogStats } from '../types';
 import { PurchaseTable } from './PurchaseTable';
@@ -132,10 +133,12 @@ export function PurchasesListView({
           <h1 className="text-2xl font-bold text-slate-900">Compras</h1>
           <p className="mt-1 text-sm text-slate-500">Pedidos de insumos e fornecedores.</p>
         </div>
-        <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
-          <Plus className="h-4 w-4" />
-          Nova Compra
-        </Button>
+        <Gate write>
+          <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
+            <Plus className="h-4 w-4" />
+            Nova Compra
+          </Button>
+        </Gate>
       </div>
 
       {/* Stats */}
@@ -187,9 +190,9 @@ export function PurchasesListView({
             </select>
           </div>
 
-          <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {renderContent()}
-          </main>
+          </section>
 
           {!isLoading && !error && purchases.length > 0 && (
             <Pagination

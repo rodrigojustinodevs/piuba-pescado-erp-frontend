@@ -23,19 +23,19 @@ function mapDetail(data: Envelope): FinancialTransaction {
 }
 
 export const GET = createDetailGetHandler<Envelope, FinancialTransaction, { id: string }>({
-  backendPathBuilder: (params) => `/api/company/financial-transactions/${params.id}`,
+  backendPathBuilder: (params) => `/api/company/financial-transaction/${params.id}`,
   context: CONTEXT,
   mapResponse: mapDetail,
 });
 
 export const PUT = createPutHandler<Envelope, UpdateFinancialTransactionData, { id: string }>({
-  backendPathBuilder: (params) => `/api/company/financial-transactions/${params.id}`,
+  backendPathBuilder: (params) => `/api/company/financial-transaction/${params.id}`,
   context: CONTEXT,
   mapBody: buildFinancialTransactionBody,
   mapResponse: mapDetail,
 });
 
 export const DELETE = createDeleteHandler<{ id: string }>({
-  backendPathBuilder: (params) => `/api/company/financial-transactions/${params.id}`,
+  backendPathBuilder: (params) => `/api/company/financial-transaction/${params.id}`,
   context: CONTEXT,
 });

@@ -89,11 +89,12 @@ export async function GET() {
   }
 
   try {
-    const data = await serverHttpClient.request<AuthApiDataLike>('/api/auth/me', {
-      method: 'GET',
-    });
+    const data = await serverHttpClient.request<AuthApiDataLike & { response?: AuthApiDataLike }>(
+      '/api/auth/me',
+      { method: 'GET' },
+    );
     return successResponse(
-      { isAuthenticated: true, user: normalizeAuthUser(data, decodedToken) },
+      { isAuthenticated: true, user: normalizeAuthUser(data.response ?? data, decodedToken) },
       200,
     );
   } catch (error) {

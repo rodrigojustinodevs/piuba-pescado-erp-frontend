@@ -14,7 +14,9 @@ export const createHarvestSchema = z.object({
   harvestDate: z.string().min(1, 'Data é obrigatória'),
   type: z.enum(['total', 'partial', 'selective', 'emergency']).optional(),
   status: z.enum(['completed', 'scheduled', 'cancelled']).optional(),
-  destination: z.enum(['wholesale', 'retail', 'processing_plant', 'other']).optional(),
+  destination: z
+    .enum(['wholesale', 'retail', 'processing', 'restaurant', 'live_market', 'internal'])
+    .optional(),
   initialPopulation: z.number().min(0).optional(),
   harvestedQuantity: z.number().min(1, 'Quantidade despescada deve ser maior que zero'),
   averageWeight: z.number().min(0, 'Peso médio não pode ser negativo'),
@@ -31,7 +33,9 @@ export const updateHarvestSchema = z.object({
   harvestDate: z.string().optional(),
   type: z.enum(['total', 'partial', 'selective', 'emergency']).optional(),
   status: z.enum(['completed', 'scheduled', 'cancelled']).optional(),
-  destination: z.enum(['wholesale', 'retail', 'processing_plant', 'other']).optional(),
+  destination: z
+    .enum(['wholesale', 'retail', 'processing', 'restaurant', 'live_market', 'internal'])
+    .optional(),
   initialPopulation: z.number().min(0).optional(),
   harvestedQuantity: z.number().min(1).optional(),
   averageWeight: z.number().min(0).optional(),

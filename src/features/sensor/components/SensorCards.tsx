@@ -73,8 +73,13 @@ export function SensorCards({
               </div>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="-mr-2 -mt-1 h-8 w-8">
-                    <MoreHorizontal />
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="-mr-2 -mt-1 h-8 w-8"
+                    aria-label={`Ações do sensor ${s.name}`}
+                  >
+                    <MoreHorizontal aria-hidden="true" />
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">

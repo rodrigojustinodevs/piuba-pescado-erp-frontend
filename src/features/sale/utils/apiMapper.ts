@@ -40,11 +40,17 @@ export function mapApiSale(api: ApiSale): Sale {
           },
         ];
 
+  // A API atual só traz peso, preço e lote dentro de `items`.
+  const totalWeight = api.totalWeight ?? items.reduce((sum, i) => sum + i.totalWeight, 0);
+  const itemsValue = items.reduce((sum, i) => sum + i.totalWeight * i.pricePerKg, 0);
+  const pricePerKg = api.pricePerKg ?? (totalWeight ? itemsValue / totalWeight : 0);
+  const batchName = api.batch?.name ?? api.items?.find((i) => i.batch)?.batch?.name ?? '';
+
   return {
     id: api.id,
     code: api.code ?? null,
-    totalWeight: api.totalWeight,
-    pricePerKg: api.pricePerKg,
+    totalWeight,
+    pricePerKg,
     totalRevenue: api.totalRevenue,
     saleDate: api.saleDate,
     dueDate: api.dueDate ?? api.due_date ?? null,
@@ -53,8 +59,9 @@ export function mapApiSale(api: ApiSale): Sale {
     statusLabel: api.statusLabel,
     numberNf: api.invoiceNumber ?? api.number_nf ?? null,
     notes: api.notes ?? null,
-    batchId: api.batchId ?? api.batch?.id ?? null,
-    stockingId: api.stockingId ?? api.stocking?.id ?? api.stocking_id ?? null,
+    batchId: api.batchId ?? api.batch?.id ?? items[0]?.batchId ?? null,
+    stockingId:
+      api.stockingId ?? api.stocking?.id ?? api.stocking_id ?? items[0]?.stockingId ?? null,
     financialCategoryId: api.financialCategoryId ?? api.financial_category_id ?? null,
     isTotalHarvest: Boolean(api.isTotalHarvest ?? api.is_total_harvest),
     needsInvoice: Boolean(
@@ -63,7 +70,7 @@ export function mapApiSale(api: ApiSale): Sale {
     companyName: api.company?.name ?? '',
     clientId: api.client?.id ?? null,
     clientName: api.client?.name ?? '',
-    batchName: api.batch?.name ?? '',
+    batchName,
     discount: api.discount ?? 0,
     shipping: api.shipping ?? 0,
     taxes: api.taxes ?? 0,

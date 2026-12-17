@@ -54,9 +54,7 @@ const SENSOR_TYPE_ICON: Record<SensorType, LucideIcon> = {
   temperature: Thermometer,
   ph: FlaskConical,
   oxygen: Wind,
-  dissolved_oxygen: Wind,
   ammonia: Gauge,
-  etc: Ruler,
 };
 
 const LOW_BATTERY_THRESHOLD = 20;

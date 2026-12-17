@@ -84,7 +84,7 @@ export const authService = {
    */
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
     const response = await authApi.post<ApiEnvelope<LoginResponse> | LoginResponse>(
-      '/',
+      '',
       credentials,
     );
     return unwrapEnvelope(response.data);
@@ -120,7 +120,7 @@ export const authService = {
             isAuthenticated: boolean;
             user?: import('./types').User;
           }
-      >('/');
+      >('');
 
       const data = unwrapEnvelope(response.data);
 

@@ -41,6 +41,8 @@ export function AuthProvider({ children }: Readonly<{ children: React.ReactNode 
   });
 
   const logout = useCallback(async () => {
+    accessEvents.setSigningOut(true);
+    await queryClient.cancelQueries();
     try {
       await authService.logout();
     } catch (error) {

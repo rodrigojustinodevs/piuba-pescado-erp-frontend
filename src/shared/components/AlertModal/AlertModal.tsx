@@ -109,10 +109,7 @@ export function AlertModal({
     <AlertDialogPrimitive.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogPrimitive.Portal>
         <AlertDialogPrimitive.Overlay className="fixed inset-0 bg-gray-900/50 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 z-200" />
-        <AlertDialogPrimitive.Content
-          className="fixed left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] z-201 bg-white rounded-2xl shadow-xl max-w-md w-full p-6 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
-          aria-describedby="alert-modal-message"
-        >
+        <AlertDialogPrimitive.Content className="fixed left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%] z-201 bg-white rounded-2xl shadow-xl max-w-md w-full p-6 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95">
           <button
             onClick={onClose}
             className="absolute top-4 right-4 p-2 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors focus:ring-2 focus:ring-gray-300 outline-none"
@@ -146,10 +143,7 @@ export function AlertModal({
               {title}
             </AlertDialogPrimitive.Title>
 
-            <AlertDialogPrimitive.Description
-              id="alert-modal-message"
-              className="text-gray-600 text-sm leading-relaxed mb-8"
-            >
+            <AlertDialogPrimitive.Description className="text-gray-600 text-sm leading-relaxed mb-8">
               {message}
             </AlertDialogPrimitive.Description>
 

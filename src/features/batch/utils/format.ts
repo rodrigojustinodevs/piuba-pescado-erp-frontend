@@ -101,15 +101,23 @@ export function formatQuantity(value: number | undefined | null): string {
   });
 }
 
-const CULTIVATION_LABELS: Record<string, string> = {
-  daycare: 'Berçário',
+export const CULTIVATION_LABELS = {
+  growout: 'Engorda',
+  rearing: 'Recria',
+  nursery: 'Berçário',
 } as const;
+
+/** `daycare` é o nome antigo de `nursery` e ainda vem em registros existentes. */
+export function normalizeCultivationValue(cultivation: string): string {
+  return cultivation === 'daycare' ? 'nursery' : cultivation;
+}
 
 /**
  * Retorna label legível para o tipo de cultivo
  */
 export function getCultivationLabel(cultivation: string): string {
-  return CULTIVATION_LABELS[cultivation] ?? cultivation;
+  const value = normalizeCultivationValue(cultivation);
+  return CULTIVATION_LABELS[value as keyof typeof CULTIVATION_LABELS] ?? cultivation;
 }
 
 const MILLISECONDS_PER_HOUR = 1000 * 60 * 60;

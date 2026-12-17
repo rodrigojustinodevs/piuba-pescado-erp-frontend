@@ -1,5 +1,6 @@
 'use client';
 
+import { canModifyPurchase, canReceivePurchase } from '../utils/statusRules';
 import type { Purchase } from '../types';
 import { formatPurchaseMoney } from '../utils/formatPurchaseMoney';
 import { getPurchaseStatusLabel } from '../utils/purchaseStatusLabels';
@@ -100,7 +101,7 @@ export function PurchaseDetailView({
     { label: 'CRIADO EM', value: formatNullableDatePtBR(purchase.createdAt, true) },
     { label: 'ÚLTIMA ATUALIZAÇÃO', value: formatRelativeDateTimePtBR(purchase.updatedAt) },
   ];
-  const canReceivePurchase = purchase.status?.toLowerCase?.() === 'confirmed';
+  const isReceivable = canReceivePurchase(purchase.status);
   const canCancelPurchase = purchase.status?.toLowerCase?.() !== 'received';
 
   return (
@@ -115,11 +116,15 @@ export function PurchaseDetailView({
           </>
         }
         editHref={`/company/purchases/${purchase.id}/edit`}
-        onDeleteClick={onDelete ? () => onDelete(purchase.id, titleLabel) : undefined}
+        onDeleteClick={
+          onDelete && canModifyPurchase(purchase.status)
+            ? () => onDelete(purchase.id, titleLabel)
+            : undefined
+        }
         isDeleting={isDeleting}
         extraActions={
           <>
-            {canReceivePurchase ? (
+            {isReceivable ? (
               <button
                 type="button"
                 disabled={!onReceive || isReceiving}

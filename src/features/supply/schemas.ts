@@ -2,21 +2,14 @@ import { z } from 'zod';
 
 export const supplyDefaultUnitValues = ['kg', 'g', 'liter', 'ml', 'unit', 'box', 'piece'] as const;
 
-export const supplyCategoryValues = [
-  'feed',
-  'medicine',
-  'supplement',
-  'equipment',
-  'chemical',
-  'other',
-] as const;
-
 export const supplyCategoryOptions = [
   { value: 'feed', label: 'Ração' },
-  { value: 'medicine', label: 'Medicamento' },
-  { value: 'supplement', label: 'Suplemento' },
+  { value: 'medication', label: 'Medicamento' },
+  { value: 'fertilizer', label: 'Fertilizante' },
+  { value: 'probiotic', label: 'Probiótico' },
   { value: 'equipment', label: 'Equipamento' },
-  { value: 'chemical', label: 'Produto Químico' },
+  { value: 'packaging', label: 'Embalagem' },
+  { value: 'finished_product', label: 'Produto acabado' },
   { value: 'other', label: 'Outros' },
 ];
 

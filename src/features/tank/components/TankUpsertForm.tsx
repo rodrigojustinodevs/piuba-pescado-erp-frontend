@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { applyServerFieldErrors } from '@/shared/utils/formErrors';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,7 +11,6 @@ import { useTankTypes } from '@/features/tank/hooks/useTankTypes';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { Input } from '@/shared/components/ui';
 import { Select } from '@/shared/components/form';
-import { PhotoPlaceholderIcon } from '@/shared/components/icons/AppIcons';
 
 type TankUpsertFormProps = {
   initialValues?: CreateTankFormData;
@@ -21,8 +20,6 @@ type TankUpsertFormProps = {
   submitLabel: string;
   submittingLabel: string;
 };
-
-const PHOTO_SLOTS = ['photo-1', 'photo-2', 'photo-3', 'photo-4'] as const;
 
 function Spinner() {
   return (
@@ -55,17 +52,6 @@ export function TankUpsertForm({
   const companies = companiesData?.companies || [];
   const { data: tankTypesData, isLoading: isLoadingTypes } = useTankTypes();
   const tankTypes = tankTypesData?.tankTypes ?? [];
-
-  const [photos, setPhotos] = useState<Array<File | null>>([null, null, null, null]);
-  const previews = useMemo(() => photos.map((f) => (f ? URL.createObjectURL(f) : null)), [photos]);
-
-  useEffect(() => {
-    return () => {
-      previews.forEach((url) => {
-        if (url) URL.revokeObjectURL(url);
-      });
-    };
-  }, [previews]);
 
   const {
     register,
@@ -111,7 +97,7 @@ export function TankUpsertForm({
         }
       })}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6 items-start">
+      <div className="space-y-4">
         {/* Form */}
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
           <div className="mb-6">
@@ -213,74 +199,15 @@ export function TankUpsertForm({
           </div>
         </div>
 
-        {/* Imagens + CTA */}
-        <div className="space-y-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-            <h3 className="text-base font-semibold text-[#0F172A]">Imagens Tanque</h3>
-            <p className="mt-1 text-xs text-slate-500">
-              <span className="text-[#0EA5A4]">Note:</span> upload photos using JPEG, PNG, or JPG
-              (Max size 2mb)
-            </p>
-
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              {PHOTO_SLOTS.map((slotId, i) => {
-                const file = photos[i];
-                const preview = previews[i];
-
-                return (
-                  <label
-                    key={slotId}
-                    className="group relative flex flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#0EA5A4]/40 bg-[#F8FAFC] px-3 py-4 cursor-pointer hover:bg-white transition"
-                  >
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/jpg"
-                      className="hidden"
-                      onChange={(e) => {
-                        const next = e.target.files?.[0] ?? null;
-                        setPhotos((prev) => {
-                          const copy = [...prev];
-                          copy[i] = next;
-                          return copy;
-                        });
-                      }}
-                      disabled={isSubmitting}
-                    />
-
-                    {preview ? (
-                      <div className="h-16 w-full overflow-hidden rounded-lg border border-slate-200 bg-white">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={preview}
-                          alt={`Foto ${i + 1}`}
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0EA5A4]/10 text-[#0EA5A4]">
-                        <PhotoPlaceholderIcon className="h-5 w-5" />
-                      </div>
-                    )}
-
-                    <div className="text-[11px] text-slate-500 truncate w-full text-center">
-                      {file ? file.name : `Photo ${i + 1}`}
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex justify-end">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {isSubmitting && <Spinner />}
-              {isSubmitting ? submittingLabel : submitLabel}
-            </button>
-          </div>
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSubmitting && <Spinner />}
+            {isSubmitting ? submittingLabel : submitLabel}
+          </button>
         </div>
       </div>
     </form>

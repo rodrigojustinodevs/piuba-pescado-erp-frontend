@@ -31,18 +31,14 @@ import { Input } from '@/shared/components/ui/Input';
 import { Textarea } from '@/shared/components/ui/Textarea';
 import { Plus, Trash } from 'lucide-react';
 import { Supplier } from '../../supplier/types';
+import { CULTIVATION_LABELS, normalizeCultivationValue } from '../utils/format';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const CULTIVATION_OPTIONS: { value: BatchCultivation; label: string }[] = [
-  { value: 'growout', label: 'Engorda' },
-  /** Backend costuma enviar `daycare`; o formulário antigo usava `nursery` — mantemos os dois valores. */
-  { value: 'nursery', label: 'Berçário' },
-  { value: 'broodstock', label: 'Reprodução' },
-  { value: 'larviculture', label: 'Larvicultura' },
-];
-
-const VALID_CULTIVATIONS = new Set<string>(['growout', 'nursery', 'broodstock', 'larviculture']);
+const CULTIVATION_OPTIONS = Object.entries(CULTIVATION_LABELS).map(([value, label]) => ({
+  value,
+  label,
+}));
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -51,8 +47,8 @@ function today(): string {
 }
 
 function normalizeCultivation(value?: string | null): BatchCultivation {
-  const normalized = value?.trim().toLowerCase() ?? '';
-  return VALID_CULTIVATIONS.has(normalized) ? (normalized as BatchCultivation) : 'growout';
+  const normalized = normalizeCultivationValue(value?.trim().toLowerCase() ?? '');
+  return normalized in CULTIVATION_LABELS ? normalized : 'growout';
 }
 
 function emptySimple(): CreateBatchFormData {

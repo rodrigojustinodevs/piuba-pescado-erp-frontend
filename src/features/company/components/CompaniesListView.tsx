@@ -280,9 +280,9 @@ export function CompaniesListView({
         </CardContent>
       </Card>
 
-      <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         {renderTableContent()}
-      </main>
+      </section>
     </div>
   );
 }

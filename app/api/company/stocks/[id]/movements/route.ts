@@ -1,4 +1,5 @@
 import type { CreateMovementData } from '@/features/stock/types';
+import { toApiMovement } from '@/features/stock/utils/movementMapper';
 import { withAuthGuard } from '@/features/auth/guards/withAuthGuard';
 import { successResponse } from '@/shared/lib/api/responseEnvelope';
 import { withErrorHandling } from '@/shared/lib/api/routeMiddleware';
@@ -11,20 +12,11 @@ type ParamsContext = {
 };
 
 const handler = withErrorHandling(async function POST(req: Request, routeContext: ParamsContext) {
-  const params = await routeContext.params;
+  const { id } = await routeContext.params;
   const payload = (await req.json()) as Omit<CreateMovementData, 'stockId'>;
+  const { path, body } = toApiMovement(id, payload);
 
-  await serverHttpClient.request<unknown>(`/api/company/stock/${params.id}/movements`, {
-    method: 'POST',
-    body: JSON.stringify({
-      type: payload.type,
-      dest_stock_id: payload.destStockId || undefined,
-      supply_id: payload.supplyId,
-      quantity: payload.quantity,
-      reason: payload.reason,
-      notes: payload.notes || undefined,
-    }),
-  });
+  await serverHttpClient.request<unknown>(path, { method: 'POST', body: JSON.stringify(body) });
 
   return successResponse(null, 201);
 }, CONTEXT);

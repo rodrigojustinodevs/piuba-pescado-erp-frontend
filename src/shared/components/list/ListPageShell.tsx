@@ -89,9 +89,9 @@ export function ListPageShell({
           <ChevronRightIcon className="h-4 w-4" />
         </button>
       </section>
-      <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+      <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
         {renderMain()}
-      </main>
+      </section>
     </div>
   );
 }
