@@ -55,7 +55,7 @@ export const batchService = {
     companyId?: string;
   }): Promise<BatchListResponse> {
     const { companyId, ...rest } = params ?? {};
-    const response = await batchesApi.get<ApiEnvelope<BatchListResponse> | BatchListResponse>('/', {
+    const response = await batchesApi.get<ApiEnvelope<BatchListResponse> | BatchListResponse>('', {
       params: { ...rest, ...(companyId ? { companyId: companyId } : {}) },
     });
     return unwrapEnvelope(response.data);
@@ -75,7 +75,7 @@ export const batchService = {
    * Padronizado para /api/company/batches.
    */
   async create(data: CreateBatchData): Promise<Batch> {
-    const response = await batchesApi.post<ApiEnvelope<Batch> | Batch>('/', data);
+    const response = await batchesApi.post<ApiEnvelope<Batch> | Batch>('', data);
     return unwrapEnvelope(response.data);
   },
 
