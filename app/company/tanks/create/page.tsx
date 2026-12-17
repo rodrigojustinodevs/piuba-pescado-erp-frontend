@@ -10,7 +10,6 @@ export default function NewTankPage() {
   const createTank = useCreateTank();
 
   const onSubmit = (data: CreateTankFormData) => {
-    // UI de fotos (não enviado no payload por enquanto)
     // O hook já redireciona para a lista no sucesso.
     return createTank.mutateAsync(data);
   };

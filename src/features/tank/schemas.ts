@@ -12,6 +12,9 @@ export const createTankSchema = z.object({
   status: z.enum(['active', 'inactive']),
 });
 
+/** Formulário de edição: a API não devolve o id da empresa no tanque e o PUT não o exige. */
+export const editTankFormSchema = createTankSchema.extend({ companyId: z.string() });
+
 /**
  * Schema de validação para atualização de tanque
  */

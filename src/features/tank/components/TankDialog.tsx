@@ -6,7 +6,7 @@ import { applyServerFieldErrors } from '@/shared/utils/formErrors';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useCompanies } from '@/features/company';
 import { useCreateTank, useTankTypes, useUpdateTank } from '@/features/tank';
-import { createTankSchema, type CreateTankFormData } from '../schemas';
+import { createTankSchema, editTankFormSchema, type CreateTankFormData } from '../schemas';
 import type { CreateTankData, Tank, TankDialogMode, UpdateTankData } from '../types';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import {
@@ -46,10 +46,10 @@ const initialForm: CreateTankFormData = {
   status: 'active',
 };
 
-/** A API devolve `company` só com o nome; a empresa vem da sessão. */
-function tankToForm(tank: Tank, sessionCompanyId: string): CreateTankFormData {
+/** A API devolve `company` só com o nome; sem id, a edição não envia a empresa. */
+function tankToForm(tank: Tank): CreateTankFormData {
   return {
-    companyId: tank.company?.id || sessionCompanyId,
+    companyId: tank.company?.id ?? '',
     tankTypeId: tank.tankType?.id ?? '',
     name: tank.name,
     capacityLiters: tank.capacityLiters,
@@ -81,7 +81,7 @@ export function TankDialog({
     setError,
     formState: { errors },
   } = useForm<CreateTankFormData>({
-    resolver: zodResolver(createTankSchema),
+    resolver: zodResolver(mode === 'edit' ? editTankFormSchema : createTankSchema),
     defaultValues: initialForm,
   });
 
@@ -91,7 +91,7 @@ export function TankDialog({
     if (!open) return;
 
     if (tank) {
-      reset(tankToForm(tank, user?.companyId ?? ''));
+      reset(tankToForm(tank));
       return;
     }
 
