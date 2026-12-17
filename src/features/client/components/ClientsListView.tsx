@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useState, useCallback } from 'react';
 import type { Client, ClientListResponse, ClientDialogMode, ClientCatalogStats } from '../types';
 import { ClientTable } from './ClientTable';
@@ -100,10 +101,12 @@ export function ClientsListView({
             Cadastro comercial, segmentação e histórico de vendas.
           </p>
         </div>
-        <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
-          <Plus className="h-4 w-4" />
-          Novo Cliente
-        </Button>
+        <Gate write>
+          <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
+            <Plus className="h-4 w-4" />
+            Novo Cliente
+          </Button>
+        </Gate>
       </div>
 
       {/* Stats */}
@@ -151,9 +154,9 @@ export function ClientsListView({
             </FilterSelect>
           </div>
 
-          <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {renderContent()}
-          </main>
+          </section>
 
           {!isLoading && !error && clients.length > 0 && (
             <Pagination
