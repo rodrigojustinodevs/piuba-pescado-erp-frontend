@@ -164,7 +164,7 @@ test.describe('escrita pela tela', () => {
     expect(saved.sensorType ?? saved.sensor_type ?? saved.type).toBe('oxygen');
   });
 
-  test('compra: criar sem mexer na forma de pagamento; recebida não edita', async ({ page }) => {
+  test('compra: criar sem mexer na forma de pagamento; recebida não exclui', async ({ page }) => {
     const supplier = await call('post', 'supplier', {
       companyId,
       name: `${run} fornecedor`,
@@ -224,7 +224,8 @@ test.describe('escrita pela tela', () => {
       .getByRole('button', { name: 'Ações' })
       .click();
     await expect(page.getByRole('menuitem', { name: 'Ver detalhes' })).toBeVisible();
-    await expect(page.getByRole('menuitem', { name: 'Editar' })).toHaveCount(0);
+    // recebida continua editável (menos os itens); excluir não
+    await expect(page.getByRole('menuitem', { name: 'Editar' })).toBeVisible();
     await expect(page.getByRole('menuitem', { name: 'Excluir' })).toHaveCount(0);
   });
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { canModifyPurchase, canReceivePurchase } from '../utils/statusRules';
+import { canDeletePurchase, canReceivePurchase } from '../utils/statusRules';
 import type { Purchase } from '../types';
 import { formatPurchaseMoney } from '../utils/formatPurchaseMoney';
 import { getPurchaseStatusLabel } from '../utils/purchaseStatusLabels';
@@ -117,7 +117,7 @@ export function PurchaseDetailView({
         }
         editHref={`/company/purchases/${purchase.id}/edit`}
         onDeleteClick={
-          onDelete && canModifyPurchase(purchase.status)
+          onDelete && canDeletePurchase(purchase.status)
             ? () => onDelete(purchase.id, titleLabel)
             : undefined
         }

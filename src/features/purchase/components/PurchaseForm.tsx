@@ -52,6 +52,8 @@ type PurchaseFormProps = {
   submittingLabel: string;
   statusOptions?: Array<CreatePurchaseFormData['status']>;
   inDialog?: boolean;
+  /** Compra já recebida: itens e status não mudam (a API recusa ou ignora). */
+  received?: boolean;
 };
 
 // ─── Subcomponentes de cálculo ──────────────────────────────────────────────
@@ -122,6 +124,7 @@ export function PurchaseForm({
   submittingLabel,
   statusOptions,
   inDialog = false,
+  received = false,
 }: Readonly<PurchaseFormProps>) {
   const { user, isMaster } = useAuthContext();
   const showCompanySelect = isMaster();
@@ -338,7 +341,7 @@ export function PurchaseForm({
             render={({ field }) => (
               <Select
                 label="Status"
-                disabled={isSubmitting}
+                disabled={isSubmitting || received}
                 options={availableStatusOptions}
                 value={field.value ?? ''}
                 onChange={field.onChange}
@@ -395,6 +398,7 @@ export function PurchaseForm({
               type="button"
               variant="outline"
               size="sm"
+              disabled={received}
               onClick={() =>
                 append({ supplyId: '', quantity: 1, unit: 'kg', unitPrice: 0, discount: 0 })
               }
@@ -412,7 +416,7 @@ export function PurchaseForm({
                     render={({ field: f }) => (
                       <Select
                         label={`Item #${idx + 1}`}
-                        disabled={isSubmitting || loadingSupplies}
+                        disabled={isSubmitting || loadingSupplies || received}
                         options={supplySelectOptions}
                         placeholder={loadingSupplies ? 'Carregando...' : 'Selecione o insumo'}
                         value={f.value ?? ''}
@@ -430,7 +434,7 @@ export function PurchaseForm({
                     type="number"
                     min={0}
                     step="0.01"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || received}
                     {...register(`items.${idx}.quantity`, { valueAsNumber: true })}
                     error={errors.items?.[idx]?.quantity?.message}
                   />
@@ -441,7 +445,7 @@ export function PurchaseForm({
                     type="number"
                     min={0}
                     step="0.01"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || received}
                     {...register(`items.${idx}.unitPrice`, { valueAsNumber: true })}
                     error={errors.items?.[idx]?.unitPrice?.message}
                   />
@@ -452,7 +456,7 @@ export function PurchaseForm({
                     type="number"
                     min={0}
                     step="0.01"
-                    disabled={isSubmitting}
+                    disabled={isSubmitting || received}
                     {...register(`items.${idx}.discount`, { valueAsNumber: true })}
                     error={errors.items?.[idx]?.discount?.message}
                   />
@@ -464,7 +468,7 @@ export function PurchaseForm({
                     variant="ghost"
                     size="icon"
                     onClick={() => remove(idx)}
-                    disabled={fields.length === 1}
+                    disabled={received || fields.length === 1}
                   >
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
