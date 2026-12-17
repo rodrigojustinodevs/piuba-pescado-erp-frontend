@@ -17,7 +17,6 @@ export const GET = createListGetHandler<
   context: CONTEXT,
   buildQueryString: (searchParams) =>
     buildPaginationQueryStringWithPassthrough(searchParams, {
-      limitParam: 'per_page',
       passthrough: ['company_id', 'type', 'status'],
     }),
 });

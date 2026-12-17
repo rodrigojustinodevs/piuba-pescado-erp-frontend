@@ -2,7 +2,7 @@
 
 import { Gate } from '@/shared/access/Gate';
 import { useCallback, useState } from 'react';
-import type { Supplier, SupplierListResponse, SupplierDialogMode } from '../types';
+import type { Supplier, SupplierDialogMode } from '../types';
 import { CATEGORY_LABELS } from '../types';
 import type { SupplierStatusFilter } from '../hooks/useSuppliersListPage';
 import { SupplierTable } from './SupplierTable';
@@ -19,6 +19,7 @@ import {
   ListLoadingState,
 } from '@/shared/components/states/ListStates';
 import { createStandardRowActions } from '@/shared/utils/rowActions';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 const STATUS_TAB_LABELS: Record<SupplierStatusFilter, string> = {
   all: 'Todos',
@@ -46,7 +47,6 @@ export type SuppliersListViewProps = {
   setStatusFilter: (next: SupplierStatusFilter) => void;
   categoryFilter: string;
   setCategoryFilter: (next: string) => void;
-  data: SupplierListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   suppliers: Supplier[];
@@ -92,8 +92,7 @@ export function SuppliersListView({
     [handleDelete, openDialog],
   );
 
-  const total = suppliers.length;
-  const pagedSuppliers = suppliers.slice((page - 1) * perPage, page * perPage);
+  const paged = paginateRows(suppliers, page, perPage);
 
   const renderContent = () => {
     if (isLoading) return <ListLoadingState />;
@@ -107,11 +106,11 @@ export function SuppliersListView({
     if (suppliers.length === 0) return <ListEmptyState title="Nenhum fornecedor encontrado." />;
     return (
       <>
-        <SupplierTable suppliers={pagedSuppliers} getRowActions={getRowActions} />
+        <SupplierTable suppliers={paged.rows} getRowActions={getRowActions} />
         <Pagination
-          page={page}
+          page={paged.page}
           limit={perPage}
-          total={total}
+          total={paged.total}
           itemLabelPlural="fornecedores"
           onPageChange={setPage}
         />

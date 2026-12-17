@@ -6,6 +6,7 @@ import { useSupplies } from './useSupplies';
 import { useDeleteSupply } from './useDeleteSupply';
 import { useListPageState } from '@/shared/hooks/useListPageState';
 import { useAlertModal } from '@/shared/components/AlertModal';
+import { FULL_LIST_LIMIT } from '@/shared/lib/pagination/paginateRows';
 
 function sortSupplies(list: Supply[], sortBy: string): Supply[] {
   const rows = [...list];
@@ -60,7 +61,7 @@ export function useSuppliesListPage() {
   const [statusFilter, setStatusFilter] = useState('');
   const [typeFilter, setTypeFilter] = useState('todos');
 
-  const { data, isLoading, error } = useSupplies({ page, limit: 25, search: '' });
+  const { data, isLoading, error } = useSupplies({ page: 1, limit: FULL_LIST_LIMIT, search: '' });
 
   const supplies = useMemo(() => data?.supplies ?? [], [data?.supplies]);
 

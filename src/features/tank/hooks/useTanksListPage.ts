@@ -26,7 +26,7 @@ export function useTanksListPage() {
   const { page, setPage, search, setSearch, filter, setFilter, sortBy, setSortBy } = listState;
   const [tankTypeFilter, setTankTypeFilter] = useState<string>('all');
 
-  const { data, isLoading, error } = useTanks({ page, limit: 12, search });
+  const { data, isLoading, error } = useTanks({ page, limit: 25, search });
   const deleteTank = useDeleteTank();
   const { showError } = useAlertModal();
 

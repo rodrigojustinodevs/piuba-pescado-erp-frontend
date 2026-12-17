@@ -4,7 +4,6 @@ import { Gate } from '@/shared/access/Gate';
 import { useState, useCallback } from 'react';
 import type {
   FinancialCategory,
-  FinancialCategoryListResponse,
   FinancialCategoryDialogMode,
   FinancialCategoryCatalogStats,
   FinancialCategoryTypeStrict,
@@ -18,6 +17,7 @@ import { Eye, Pencil, Plus, Trash } from 'lucide-react';
 import { SearchField } from '@/shared/components/list';
 import { Pagination } from '@/shared/components/list/Pagination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
+import { paginateRows } from '@/shared/lib/pagination/paginateRows';
 
 type TypeFilter = FinancialCategoryTypeStrict | 'all';
 
@@ -32,7 +32,6 @@ export type FinancialCategoriesListViewProps = {
   setType: (next: TypeFilter) => void;
   status: FinancialCategoryStatusStrict | 'all';
   setStatus: (next: FinancialCategoryStatusStrict | 'all') => void;
-  data: FinancialCategoryListResponse | undefined;
   isLoading: boolean;
   error: unknown;
   financialCategories: FinancialCategory[];
@@ -50,7 +49,6 @@ export function FinancialCategoriesListView({
   setSearch,
   type,
   setType,
-  data,
   isLoading,
   error,
   financialCategories,
@@ -94,8 +92,7 @@ export function FinancialCategoriesListView({
     [openDialog, onDeleteCategory, isDeletingCategory],
   );
 
-  const total = data?.total ?? 0;
-  const pagedCategories = financialCategories.slice((page - 1) * PER_PAGE, page * PER_PAGE);
+  const paged = paginateRows(financialCategories, page, PER_PAGE);
 
   const renderContent = () => {
     if (isLoading) {
@@ -119,14 +116,11 @@ export function FinancialCategoriesListView({
     }
     return (
       <>
-        <FinancialCategoryTable
-          financialCategories={pagedCategories}
-          getRowActions={getRowActions}
-        />
+        <FinancialCategoryTable financialCategories={paged.rows} getRowActions={getRowActions} />
         <Pagination
-          page={page}
+          page={paged.page}
           limit={PER_PAGE}
-          total={total}
+          total={paged.total}
           itemLabelPlural="categorias"
           onPageChange={setPage}
         />

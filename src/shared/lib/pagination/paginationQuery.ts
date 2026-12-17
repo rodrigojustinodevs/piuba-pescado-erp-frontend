@@ -1,9 +1,13 @@
 const DEFAULT_PAGE = 1;
 const DEFAULT_LIMIT = 25;
 
+/** Nomes aceitos na chamada do navegador: usar um diferente do da rota não pode cair no padrão em silêncio. */
+const LIMIT_ALIASES = ['perPage', 'per_page', 'limit'];
+
 export interface PaginationOptions {
   pageParam?: string;
-  limitParam?: string;
+  /** Nome que a rota da API lê: `perPage` na maioria, `per_page` em algumas. `limit` é ignorado. */
+  limitParam?: 'perPage' | 'per_page';
   searchParam?: string;
   defaultPage?: number;
   defaultLimit?: number;
@@ -17,13 +21,18 @@ function sanitizePositiveInt(value: string | null, fallback: number): number {
   return fallback;
 }
 
+function readLimit(searchParams: URLSearchParams): string | null {
+  const name = LIMIT_ALIASES.find((alias) => searchParams.has(alias));
+  return name ? searchParams.get(name) : null;
+}
+
 export function buildPaginationQueryString(
   searchParams: URLSearchParams,
   options: PaginationOptions = {},
 ): string {
   const {
     pageParam = 'page',
-    limitParam = 'limit',
+    limitParam = 'perPage',
     searchParam = 'search',
     defaultPage = DEFAULT_PAGE,
     defaultLimit = DEFAULT_LIMIT,
@@ -31,18 +40,14 @@ export function buildPaginationQueryString(
 
   const page = sanitizePositiveInt(searchParams.get(pageParam), defaultPage);
 
-  // O browser manda `limit`, `perPage` ou `per_page`; a API só entende os dois últimos.
-  const requested = [limitParam, 'limit', 'perPage', 'per_page']
-    .map((key) => searchParams.get(key))
-    .find((value) => value !== null);
-  const limit = sanitizePositiveInt(requested ?? null, defaultLimit);
+  const limit = sanitizePositiveInt(readLimit(searchParams), defaultLimit);
 
   const search = searchParams.get(searchParam)?.trim();
 
   const params = new URLSearchParams();
 
   params.set(pageParam, String(page));
-  params.set(limitParam === 'limit' ? 'per_page' : limitParam, String(limit));
+  params.set(limitParam, String(limit));
 
   if (search) {
     params.set(searchParam, search);

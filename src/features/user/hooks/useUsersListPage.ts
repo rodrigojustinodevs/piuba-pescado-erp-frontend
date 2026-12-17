@@ -22,7 +22,7 @@ export function useUsersListPage() {
   const { page, setPage, search, setSearch, filter, setFilter } = listState;
   const [roleFilter, setRoleFilter] = useState<UserRoleFilter>('all');
 
-  const { data, isLoading, error } = useUsers({ page, limit: 10, search });
+  const { data, isLoading, error } = useUsers({ page, limit: 25, search });
   const deleteUser = useDeleteUser();
   const { showError } = useAlertModal();
 
