@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { isUpdatablePurchaseStatus, UPDATABLE_PURCHASE_STATUSES } from '../utils/statusRules';
 import type { Purchase, PurchaseDialogMode, CreatePurchaseData } from '../types';
 import type { CreatePurchaseFormData } from '../schemas';
 import { PurchaseForm } from './PurchaseForm';
@@ -151,14 +152,11 @@ export function PurchaseDialog({
           isSubmitting={isLoading}
           submitLabel="Atualizar compra"
           submittingLabel="Atualizando..."
-          statusOptions={[
-            'draft',
-            'submitted',
-            'approved',
-            'partially_received',
-            'received',
-            'cancelled',
-          ]}
+          statusOptions={
+            isUpdatablePurchaseStatus(purchase.status)
+              ? [...UPDATABLE_PURCHASE_STATUSES]
+              : [purchase.status as CreatePurchaseFormData['status']]
+          }
           inDialog
           received={purchase.status === 'received'}
         />

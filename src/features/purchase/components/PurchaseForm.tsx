@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
+import { isUpdatablePurchaseStatus } from '../utils/statusRules';
 import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import type { Control, Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -52,7 +53,7 @@ type PurchaseFormProps = {
   submittingLabel: string;
   statusOptions?: Array<CreatePurchaseFormData['status']>;
   inDialog?: boolean;
-  /** Compra já recebida: itens e status não mudam (a API recusa ou ignora). */
+  /** Compra já recebida: os itens não mudam (a API recusa). */
   received?: boolean;
 };
 
@@ -128,6 +129,8 @@ export function PurchaseForm({
 }: Readonly<PurchaseFormProps>) {
   const { user, isMaster } = useAuthContext();
   const showCompanySelect = isMaster();
+  // Em recebimento, recebida ou cancelada: o status não muda pela edição.
+  const statusLocked = Boolean(initialValues && !isUpdatablePurchaseStatus(initialValues.status));
 
   const resolverSchema = useMemo(
     () =>
@@ -341,7 +344,7 @@ export function PurchaseForm({
             render={({ field }) => (
               <Select
                 label="Status"
-                disabled={isSubmitting || received}
+                disabled={isSubmitting || statusLocked}
                 options={availableStatusOptions}
                 value={field.value ?? ''}
                 onChange={field.onChange}

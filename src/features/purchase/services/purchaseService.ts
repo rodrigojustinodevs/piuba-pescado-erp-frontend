@@ -1,3 +1,4 @@
+import { isUpdatablePurchaseStatus } from '../utils/statusRules';
 import type {
   CreatePaymentData,
   CreatePurchaseData,
@@ -38,7 +39,9 @@ export const purchaseService = {
   },
 
   async update(data: UpdatePurchaseData): Promise<Purchase> {
-    const { id, ...body } = data;
+    const { id, status, ...rest } = data;
+    // Sem status a API mantém o atual; recebida ou em recebimento não aceita reenviá-lo.
+    const body = isUpdatablePurchaseStatus(status) ? { ...rest, status } : rest;
     return browserHttpClient.put<Purchase>(`/api/company/purchases/${id}`, body);
   },
 

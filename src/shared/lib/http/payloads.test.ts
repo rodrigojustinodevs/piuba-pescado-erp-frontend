@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { feedingService } from '@/features/feeding/services/feedingService';
 import { mortalityService } from '@/features/mortality/services/mortalityService';
 import { canDeletePurchase, canEditPurchase } from '@/features/purchase/utils/statusRules';
+import { purchaseService } from '@/features/purchase/services/purchaseService';
 import { tankService } from '@/features/tank/services/tankService';
 
 function captureFetch() {
@@ -39,5 +40,15 @@ describe('payloads conforme o contrato da API', () => {
   it('compra recebida é editável, mas não excluível', () => {
     expect([canEditPurchase('received'), canDeletePurchase('received')]).toEqual([true, false]);
     expect(canEditPurchase('cancelled')).toBe(false);
+  });
+
+  it.each([
+    ['received', undefined],
+    ['partially_received', undefined],
+    ['approved', 'approved'],
+  ])('edição de compra %s envia status %s', async (status, sent) => {
+    const request = captureFetch();
+    await purchaseService.update({ id: 'p1', status } as never);
+    expect(JSON.parse(request().body as string).status).toBe(sent);
   });
 });
