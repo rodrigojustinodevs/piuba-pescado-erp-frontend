@@ -40,7 +40,7 @@ export const createSupplierFormSchema = z.object({
       return digits.length === 11 || digits.length === 14;
     }, 'CPF/CNPJ inválido'),
   stateRegistration: z.string().optional(),
-  contact: z.string().optional(),
+  contact: z.string().trim().min(1, 'Nome do contato é obrigatório'),
   phone: z.string().min(1, 'Telefone é obrigatório'),
   email: z.email('E-mail inválido'),
   category: z.enum(supplierCategoryValues).optional(),
