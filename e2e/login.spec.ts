@@ -15,7 +15,9 @@ if (hasCredentials) {
   test.describe('login (integrado ao backend)', () => {
     test('credenciais inválidas mostram erro em português', async ({ page }) => {
       await login(page, 'nao-existe@exemplo.com', 'senha-errada');
-      await expect(page.getByRole('alert')).toContainText('Erro de credenciais');
+      await expect(
+        page.getByRole('alert').filter({ hasText: 'Erro de credenciais' }),
+      ).toBeVisible();
       await expect(page).toHaveURL(/\/login$/);
     });
 

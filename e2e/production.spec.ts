@@ -110,7 +110,7 @@ test.describe('alimentação', () => {
     await page.getByLabel('Data e hora da alimentação').fill('2026-11-27T08:00');
     await page.getByLabel('Quantidade fornecida').fill('3');
     await page.getByLabel('Tipo de ração').selectOption({ index: 1 });
-    await page.getByLabel('Estoque').selectOption('s1');
+    await page.getByLabel('Estoque*').selectOption('s1');
     await expect(page.getByText('Saldo em estoque: 40 kg.')).toBeVisible();
     await page.getByLabel('Redução de estoque').fill('3');
     await page
