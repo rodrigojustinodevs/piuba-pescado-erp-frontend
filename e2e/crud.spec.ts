@@ -291,8 +291,7 @@ test.describe('escrita pela tela', () => {
     expect([saved.status, saved.notes]).toEqual(['received', 'Nota após o recebimento']);
   });
 
-  /** Não há tela que registre movimentação; o teste passa pelo BFF, que é onde estava o erro. */
-  test('estoque: movimentação de entrada (BFF)', async ({ page }) => {
+  test('estoque: movimentar pela tela muda o saldo', async ({ page }) => {
     const stock = await call('post', 'stock', {
       companyId,
       code: `E2E-${Date.now()}`,
@@ -318,12 +317,48 @@ test.describe('escrita pela tela', () => {
     });
     cleanup.push(`supply/${supply.id}`);
 
-    const res = await page.request.post(`/api/company/stocks/${stock.id}/movements`, {
-      data: { type: 'entry', supplyId: supply.id, quantity: 7, reason: 'Entrada E2E' },
+    const balance = async (stockId: string = stock.id) => {
+      const balances = await call('get', `stocks/${stockId}/balances`);
+      const rows: Json[] = balances.data ?? balances.balances ?? balances;
+      const row = rows.find((b) => (b.supplyId ?? b.supply?.id) === supply.id);
+      return Number(row?.quantity ?? 0);
+    };
+
+    async function move(type: string, quantity: string, destination?: string) {
+      await page.goto('/company/stocks');
+      await rowAction(page, stock.name ?? `${run} local`, 'Movimentar');
+      const dialog = page.getByRole('dialog');
+      await dialog.getByLabel('Tipo de movimentação').selectOption(type);
+      if (destination) await dialog.getByLabel('Local de destino').selectOption(destination);
+      await dialog.getByLabel('Insumo').selectOption(supply.id);
+      await dialog.getByLabel(type === 'ajuste' ? 'Novo saldo' : 'Quantidade').fill(quantity);
+      await dialog.getByLabel('Motivo').fill(`Movimentação E2E ${type}`);
+      await submit(page, 'POST', /\/movements$/, () =>
+        dialog.getByRole('button', { name: 'Registrar movimentação' }).click(),
+      );
+      await expect(dialog).toHaveCount(0);
+    }
+
+    await move('entrada', '7');
+    expect(await balance()).toBe(7);
+    await move('saida', '2');
+    expect(await balance()).toBe(5);
+    await move('ajuste', '3');
+    expect(await balance()).toBe(3);
+
+    const target = await call('post', 'stock', {
+      companyId,
+      code: `E2E-D-${Date.now()}`,
+      name: `${run} destino`,
+      type: 'warehouse',
+      location: 'Galpão E2E',
+      responsible: 'Responsável E2E',
+      capacity: 100,
+      status: 'active',
     });
-    expect(res.ok(), `${res.status()} ${await res.text()}`).toBeTruthy();
-    const balances = await call('get', `stocks/${stock.id}/balances`);
-    expect(JSON.stringify(balances)).toMatch(/"quantity":"?7(\.0+)?"?[,}]/);
+    cleanup.push(`stock/${target.id}`);
+    await move('transferencia', '1', target.id);
+    expect([await balance(), await balance(target.id)]).toEqual([2, 1]);
   });
 
   test('transação financeira: editar e excluir', async ({ page }) => {
