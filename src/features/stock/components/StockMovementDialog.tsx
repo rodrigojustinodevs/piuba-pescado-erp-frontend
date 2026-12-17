@@ -38,7 +38,7 @@ export function StockMovementDialog({
 }: Readonly<StockMovementDialogProps>) {
   return (
     <Dialog open={stock !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto bg-white sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto overscroll-contain bg-white sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Registrar movimentação</DialogTitle>
           <DialogDescription>{stock ? `${stock.name} (${stock.code})` : ''}</DialogDescription>
@@ -69,11 +69,12 @@ function MovementForm({
       stockId: stock.id,
       destStockId: '',
       supplyId: '',
-      quantity: 0,
       reason: '',
     },
   });
   const type = useWatch({ control, name: 'type' });
+  const destinations = stocks.filter((other) => other.id !== stock.id);
+  const supplyOptions = (supplies?.supplies ?? []).map((s) => ({ value: s.id, label: s.name }));
 
   function onSubmit({ type, destStockId, ...data }: MovementFormData) {
     movement.mutate(
@@ -102,9 +103,10 @@ function MovementForm({
           required
           disabled={movement.isPending}
           placeholder="Selecione o destino…"
-          options={stocks
-            .filter((other) => other.id !== stock.id)
-            .map((other) => ({ value: other.id, label: other.name }))}
+          options={destinations.map((other) => ({ value: other.id, label: other.name }))}
+          helperText={
+            destinations.length === 0 ? 'Cadastre outro local para transferir.' : undefined
+          }
           {...register('destStockId')}
           error={errors.destStockId?.message}
         />
@@ -114,7 +116,12 @@ function MovementForm({
         required
         disabled={movement.isPending || loadingSupplies}
         placeholder={loadingSupplies ? 'Carregando…' : 'Selecione o insumo…'}
-        options={(supplies?.supplies ?? []).map((s) => ({ value: s.id, label: s.name }))}
+        options={supplyOptions}
+        helperText={
+          !loadingSupplies && supplyOptions.length === 0
+            ? 'Nenhum insumo encontrado. Cadastre um em Insumos.'
+            : undefined
+        }
         {...register('supplyId')}
         error={errors.supplyId?.message}
       />

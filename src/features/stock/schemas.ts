@@ -62,7 +62,9 @@ export const movementFormSchema = z
     stockId: z.string().min(1, 'Estoque origem é obrigatório'),
     destStockId: z.string().optional(),
     supplyId: z.string().min(1, 'Insumo é obrigatório'),
-    quantity: z.number().min(0.01, 'Quantidade deve ser maior que zero'),
+    quantity: z
+      .number({ message: 'Informe a quantidade' })
+      .min(0.01, 'Quantidade deve ser maior que zero'),
     reason: z.string().min(1, 'Motivo é obrigatório'),
     notes: z.string().optional(),
   })
@@ -71,7 +73,7 @@ export const movementFormSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['destStockId'],
-        message: 'Estoque destino é obrigatório para transferências',
+        message: 'Escolha o local de destino',
       });
     }
   });
