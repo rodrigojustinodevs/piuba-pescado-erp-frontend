@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useState, useCallback } from 'react';
 import type { Supply, SupplyListResponse, SupplyDialogMode, SupplyCatalogStats } from '../types';
 import { SupplyTable } from './SupplyTable';
@@ -133,10 +134,12 @@ export function SuppliesListView({
             Catálogo unificado de insumos de produção e produtos comercializáveis.
           </p>
         </div>
-        <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
-          <Plus className="h-4 w-4" />
-          Novo Item
-        </Button>
+        <Gate write>
+          <Button className="gap-2 shrink-0" onClick={() => openDialog('create')}>
+            <Plus className="h-4 w-4" />
+            Novo Item
+          </Button>
+        </Gate>
       </div>
 
       {/* Stats */}
@@ -200,9 +203,9 @@ export function SuppliesListView({
             </select>
           </div>
 
-          <main className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <section className="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
             {renderContent()}
-          </main>
+          </section>
         </CardContent>
       </Card>
 
