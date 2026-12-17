@@ -1,16 +1,7 @@
 import { z } from 'zod';
 
-const sensorTypeEnum = z.enum(['ph', 'temperature', 'dissolved_oxygen', 'ammonia', 'etc']);
+const sensorTypeEnum = z.enum(['ph', 'temperature', 'oxygen', 'ammonia']);
 const sensorStatusEnum = z.enum(['online', 'offline', 'maintenance']);
-
-export const createSensorSchema = z.object({
-  sensorType: z.string().min(1, 'Tipo do sensor é obrigatório'),
-  installationDate: z.string().min(1, 'Data de instalação é obrigatória'),
-  status: z.string().min(1, 'Status é obrigatório'),
-  tankId: z.string().min(1, 'Tanque é obrigatório'),
-});
-
-export type CreateSensorFormData = z.infer<typeof createSensorSchema>;
 
 const finiteNumber = (message: string) => z.number().refine((n) => Number.isFinite(n), { message });
 

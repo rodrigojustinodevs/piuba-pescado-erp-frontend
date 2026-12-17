@@ -26,7 +26,6 @@ import {
   Loader2,
   FlaskConical,
   Gauge,
-  Ruler,
   Wind,
   Wrench,
   LucideIcon,
@@ -119,9 +118,7 @@ export function SensorsListView({
     temperature: Thermometer,
     ph: FlaskConical,
     oxygen: Wind,
-    dissolved_oxygen: Wind,
     ammonia: Gauge,
-    etc: Ruler,
   };
   const { isMaster } = useAuthContext();
 
@@ -256,9 +253,8 @@ export function SensorsListView({
                 <SelectItem value="all">Todos Tipos</SelectItem>
                 <SelectItem value="ph">pH</SelectItem>
                 <SelectItem value="temperature">Temperatura</SelectItem>
-                <SelectItem value="dissolved_oxygen">Oxigênio Dissolvido</SelectItem>
+                <SelectItem value="oxygen">Oxigênio Dissolvido</SelectItem>
                 <SelectItem value="ammonia">Amônia</SelectItem>
-                <SelectItem value="etc">Outros</SelectItem>
               </SelectContent>
             </Select>
             <Select

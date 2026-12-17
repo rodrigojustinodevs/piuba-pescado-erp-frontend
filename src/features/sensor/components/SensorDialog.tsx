@@ -58,9 +58,8 @@ interface SensorDialogProps {
 const sensorTypeOptions: Array<{ value: SensorType; label: string }> = [
   { value: 'temperature', label: 'Temperatura' },
   { value: 'ph', label: 'pH' },
-  { value: 'dissolved_oxygen', label: 'Oxigênio Dissolvido' },
+  { value: 'oxygen', label: 'Oxigênio Dissolvido' },
   { value: 'ammonia', label: 'Amônia' },
-  { value: 'etc', label: 'Outros' },
 ];
 
 const sensorStatusOptions: Array<{ value: SensorStatus; label: string }> = [
@@ -223,7 +222,8 @@ export function SensorDialog({
         lastReading: Number(formData.lastReading),
         installationDate: formData.installationDate,
         status: formData.status,
-        notes: formData.notes?.trim() ? formData.notes.trim() : null,
+        // A API recusa `notes: null` na edição; sem texto, o campo não vai.
+        notes: formData.notes?.trim() || undefined,
       };
       updateSensor.mutate(updatePayload, {
         onSuccess: () => {

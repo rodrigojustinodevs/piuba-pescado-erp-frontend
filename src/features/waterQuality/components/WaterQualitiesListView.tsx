@@ -31,7 +31,6 @@ import {
   Gauge,
   Minus,
   Pencil,
-  Ruler,
   Thermometer,
   Trash,
   Wind,
@@ -57,22 +56,14 @@ const idealRanges: Record<
     max: Number.POSITIVE_INFINITY,
     critical: { min: 5, max: Number.POSITIVE_INFINITY },
   },
-  dissolved_oxygen: {
-    min: 5,
-    max: Number.POSITIVE_INFINITY,
-    critical: { min: 5, max: Number.POSITIVE_INFINITY },
-  },
   ammonia: { min: 0, max: 0.1, critical: { min: 0, max: 0.1 } },
-  etc: { min: 0, max: 25, critical: { min: 0, max: 25 } },
 };
 
 const typeIcon: Record<SensorType, typeof Thermometer> = {
   temperature: Thermometer,
   ph: FlaskConical,
   oxygen: Wind,
-  dissolved_oxygen: Wind,
   ammonia: Gauge,
-  etc: Ruler,
 };
 
 function evaluateQuality(sensor?: Sensor): Quality {
