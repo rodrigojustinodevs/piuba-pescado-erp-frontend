@@ -108,9 +108,13 @@ function CompanyIdField({
   );
 }
 
-function userToForm(user: User): CreateUserFormData {
+/** A API só devolve `company.id` para o master; os demais usam a própria empresa. */
+function userToForm(
+  user: User,
+  ownCompanyId: number | string | null | undefined,
+): CreateUserFormData {
   return {
-    companyId: String(user.company?.id ?? ''),
+    companyId: String(user.company?.id ?? ownCompanyId ?? ''),
     name: user.name,
     email: user.email,
     phone: user.phone ?? '',
@@ -154,7 +158,7 @@ export function UserDialog({
     if (!open) return;
 
     if (user) {
-      reset(userToForm(user));
+      reset(userToForm(user, isMasterUser ? undefined : authUser?.companyId));
       return;
     }
 
