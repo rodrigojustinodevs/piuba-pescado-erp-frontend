@@ -31,14 +31,18 @@ export function buildPaginationQueryString(
 
   const page = sanitizePositiveInt(searchParams.get(pageParam), defaultPage);
 
-  const limit = sanitizePositiveInt(searchParams.get(limitParam), defaultLimit);
+  // O browser manda `limit`, `perPage` ou `per_page`; a API só entende os dois últimos.
+  const requested = [limitParam, 'limit', 'perPage', 'per_page']
+    .map((key) => searchParams.get(key))
+    .find((value) => value !== null);
+  const limit = sanitizePositiveInt(requested ?? null, defaultLimit);
 
   const search = searchParams.get(searchParam)?.trim();
 
   const params = new URLSearchParams();
 
   params.set(pageParam, String(page));
-  params.set(limitParam, String(limit));
+  params.set(limitParam === 'limit' ? 'per_page' : limitParam, String(limit));
 
   if (search) {
     params.set(searchParam, search);
