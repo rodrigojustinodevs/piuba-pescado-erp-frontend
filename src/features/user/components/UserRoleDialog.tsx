@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { useUpdateUserRole } from '../hooks/useUpdateUserRole';
 import type { User } from '../types';
 import type { UserRoleType } from '@/shared/types/auth';
@@ -40,6 +41,7 @@ export function UserRoleDialog({
   const [role, setRole] = useState<UserRoleType>('operator');
   const [resetKey, setResetKey] = useState<string | null>(null);
   const updateUserRole = useUpdateUserRole();
+  const { user: authUser } = useAuthContext();
 
   const nextResetKey = open ? (user?.id ?? null) : null;
   if (nextResetKey !== resetKey) {
@@ -52,10 +54,12 @@ export function UserRoleDialog({
   }
 
   function handleConfirm() {
-    if (!user?.id || !user.company?.id) return;
+    if (!user?.id) return;
+    // A API só devolve `company.id` para o master; os demais usam a própria empresa.
+    const companyId = user.company?.id ?? authUser?.companyId ?? undefined;
 
     updateUserRole.mutate(
-      { id: user.id, role, companyId: user.company.id },
+      { id: user.id, role, companyId },
       {
         onSuccess: () => {
           onOpenChange(false);
