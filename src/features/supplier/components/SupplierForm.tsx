@@ -224,6 +224,7 @@ export function SupplierForm({
             disabled={isSubmitting}
             {...register('contact')}
             required
+            requiredIndicator
             error={errors.contact?.message}
           />
           <Input
