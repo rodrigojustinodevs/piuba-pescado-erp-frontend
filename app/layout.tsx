@@ -5,7 +5,6 @@ import { ToastProvider } from '@/shared/contexts/ToastContext';
 import { AlertModalProvider } from '@/shared/components/AlertModal';
 import { AuthProvider } from '@/shared/contexts/AuthContext';
 import { CompanySettingsProvider } from '@/shared/contexts/CompanySettingsContext';
-import { OnboardingWizardModal } from '@/features/onboarding';
 import { AccessBridge } from '@/shared/access/AccessBridge';
 import './globals.css';
 
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                 <AlertModalProvider>
                   {children}
                   <AccessBridge />
-                  <OnboardingWizardModal />
                 </AlertModalProvider>
               </ToastProvider>
             </CompanySettingsProvider>

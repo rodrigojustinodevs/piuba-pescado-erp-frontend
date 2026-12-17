@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fail, ok, signIn } from './mockApi';
 
-/** Fase 2: login, recuperação de senha e onboarding, com o BFF mockado. */
+/** Fase 2: login e recuperação de senha, com o BFF mockado. */
 
 test.describe('login', () => {
   test('5 tentativas: bloqueio com espera e botão desabilitado', async ({ page }) => {
@@ -70,65 +70,5 @@ test.describe('recuperação de senha', () => {
       'href',
       '/forgot-password',
     );
-  });
-});
-
-const progress = {
-  companyId: 'c1',
-  steps: [{ step: 'tanks', status: 'pending', completedAt: null }],
-  dismissedAt: null,
-  updatedAt: '2026-11-27T00:00:00Z',
-};
-
-async function mockOnboarding(page: Page, tanks: number) {
-  await page.route('**/api/company/onboarding', (route) => ok(route, progress));
-  await page.route('**/api/company/onboarding/steps/**', (route) =>
-    ok(route, { ...progress, steps: [{ step: 'tanks', status: 'completed', completedAt: null }] }),
-  );
-  await page.route('**/api/company/tanks?**', (route) =>
-    ok(route, { tanks: [], total: tanks, page: 1, limit: 1 }),
-  );
-}
-
-test.describe('onboarding', () => {
-  test('company_admin sem tanque: concluir desabilitado com o motivo', async ({
-    page,
-    baseURL,
-  }) => {
-    await signIn(page, baseURL!, 'company_admin');
-    await mockOnboarding(page, 0);
-    await page.goto('/dashboard');
-    const dialog = page.getByRole('dialog');
-    await expect(dialog.getByRole('button', { name: 'Concluir' })).toBeDisabled();
-    await expect(dialog).toContainText('Para concluir, cadastre pelo menos um tanque.');
-    await expect(dialog).toContainText('Tanque inativo não ocupa vaga.');
-    await expect(dialog).toContainText('2 de 3');
-  });
-
-  test('company_admin com tanque: concluir liberado', async ({ page, baseURL }) => {
-    await signIn(page, baseURL!, 'company_admin');
-    await mockOnboarding(page, 1);
-    await page.goto('/dashboard');
-    await expect(page.getByRole('dialog').getByRole('button', { name: 'Concluir' })).toBeEnabled();
-  });
-
-  test('operator não vê o onboarding', async ({ page, baseURL }) => {
-    await signIn(page, baseURL!, 'operator');
-    await mockOnboarding(page, 0);
-    await page.goto('/dashboard');
-    await expect(page.getByText('Não foi possível carregar o dashboard')).toBeVisible();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
-  });
-
-  test('somente leitura: onboarding oculto', async ({ page, baseURL }) => {
-    await signIn(page, baseURL!, 'company_admin', {
-      status: 'expired',
-      readOnly: true,
-      daysLeftInTrial: 0,
-    });
-    await mockOnboarding(page, 0);
-    await page.goto('/dashboard');
-    await expect(page.getByRole('alert').filter({ hasText: 'Somente leitura.' })).toBeVisible();
-    await expect(page.getByRole('dialog')).toHaveCount(0);
   });
 });
