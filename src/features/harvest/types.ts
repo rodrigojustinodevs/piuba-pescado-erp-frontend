@@ -4,7 +4,13 @@ import type { ApiListResponse, ApiResponse } from '@/shared/types/api';
 
 export type HarvestType = 'total' | 'partial' | 'selective' | 'emergency';
 export type HarvestStatus = 'completed' | 'scheduled' | 'cancelled';
-export type HarvestDestination = 'wholesale' | 'retail' | 'processing_plant' | 'other';
+export type HarvestDestination =
+  | 'wholesale'
+  | 'retail'
+  | 'processing'
+  | 'restaurant'
+  | 'live_market'
+  | 'internal';
 
 export const HARVEST_TYPE_LABELS: Record<HarvestType, string> = {
   total: 'Total',
@@ -22,8 +28,10 @@ export const HARVEST_STATUS_LABELS: Record<HarvestStatus, string> = {
 export const HARVEST_DESTINATION_LABELS: Record<HarvestDestination, string> = {
   wholesale: 'Atacado',
   retail: 'Varejo',
-  processing_plant: 'Frigorífico',
-  other: 'Outro',
+  processing: 'Processamento',
+  restaurant: 'Restaurante',
+  live_market: 'Peixe vivo',
+  internal: 'Interno',
 };
 
 export interface SizeClassification {
