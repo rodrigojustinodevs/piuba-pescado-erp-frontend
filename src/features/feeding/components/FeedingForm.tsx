@@ -5,7 +5,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { CreateFeedingData } from '../types';
 import { FEED_TYPE_OPTIONS, FEED_TYPE_SELECT_OPTIONS } from '../constants';
-import { createFeedingSchema, type CreateFeedingFormData } from '../schemas';
+import { createFeedingSchema, editFeedingSchema, type CreateFeedingFormData } from '../schemas';
 import { useFeedingStocks } from '../hooks/useFeedingStocks';
 import { BatchSelectField, useBatches } from '@/features/batch';
 import { FormActions, Select } from '@/shared/components/form';
@@ -71,6 +71,8 @@ export function FeedingForm({
     return FEED_TYPE_SELECT_OPTIONS;
   }, [initialValues?.feedType]);
 
+  const isEdit = Boolean(initialValues);
+
   const {
     register,
     handleSubmit,
@@ -78,7 +80,7 @@ export function FeedingForm({
     control,
     reset,
   } = useForm<CreateFeedingFormData>({
-    resolver: zodResolver(createFeedingSchema),
+    resolver: zodResolver(isEdit ? editFeedingSchema : createFeedingSchema),
     mode: 'onChange',
     reValidateMode: 'onChange',
     defaultValues: initialValues ?? {
@@ -158,10 +160,16 @@ export function FeedingForm({
 
       <Select
         label="Estoque"
-        required
+        required={!isEdit}
         disabled={isSubmitting || isLoadingStocks}
         options={stockOptions}
-        placeholder={isLoadingStocks ? 'Carregando estoques...' : 'Selecione um estoque'}
+        placeholder={
+          isLoadingStocks
+            ? 'Carregando estoques...'
+            : isEdit
+              ? 'Manter o estoque atual'
+              : 'Selecione um estoque'
+        }
         {...register('supplyId')}
         error={errors.supplyId?.message}
         helperText={

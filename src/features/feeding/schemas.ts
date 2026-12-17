@@ -9,4 +9,7 @@ export const createFeedingSchema = z.object({
   stockReductionQuantity: z.number().min(0, 'Redução de estoque deve ser maior ou igual a zero'),
 });
 
+/** Na edição, sem insumo a API mantém o estoque atual. */
+export const editFeedingSchema = createFeedingSchema.extend({ supplyId: z.string() });
+
 export type CreateFeedingFormData = z.infer<typeof createFeedingSchema>;
