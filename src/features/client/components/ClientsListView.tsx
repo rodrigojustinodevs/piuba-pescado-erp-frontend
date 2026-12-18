@@ -1,6 +1,7 @@
 'use client';
 
 import { Gate } from '@/shared/access/Gate';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useState, useCallback } from 'react';
 import type { Client, ClientDialogMode, ClientCatalogStats } from '../types';
 import { ClientTable } from './ClientTable';
@@ -64,14 +65,17 @@ export function ClientsListView({
     setDialogOpen(true);
   }, []);
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
     (row: Client) =>
-      createStandardRowActions(
-        () => openDialog('view', row),
-        () => openDialog('edit', row),
-        () => handleDelete(row.id, row.name),
+      guardWrites(
+        createStandardRowActions(
+          () => openDialog('view', row),
+          () => openDialog('edit', row),
+          () => handleDelete(row.id, row.name),
+        ),
       ),
-    [handleDelete, openDialog],
+    [guardWrites, handleDelete, openDialog],
   );
 
   const paged = paginateRows(clients, page, perPage);
