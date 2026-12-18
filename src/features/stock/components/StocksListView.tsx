@@ -170,7 +170,7 @@ export function StocksListView({
                 search={search}
                 setSearch={setSearch}
                 setCurrentPage={setPage}
-                placeholder="Buscar por código, nome, localização..."
+                placeholder="Buscar por código, nome, localização…"
               />
             </div>
             <FilterSelect

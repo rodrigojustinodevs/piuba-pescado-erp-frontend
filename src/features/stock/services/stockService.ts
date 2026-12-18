@@ -4,6 +4,7 @@ import type {
   StockListResponse,
   StockLocation,
   UpdateStockLocationData,
+  StockBalance,
 } from '../types';
 import { browserHttpClient } from '@/shared/lib/http/browserHttpClient';
 import { buildQueryString } from '@/shared/utils/queryString';
@@ -41,6 +42,10 @@ export const stockService = {
 
   async delete(id: string): Promise<void> {
     await browserHttpClient.delete<null>(`/api/company/stocks/${id}`);
+  },
+
+  async getBalances(stockId: string): Promise<StockBalance[]> {
+    return browserHttpClient.get<StockBalance[]>(`/api/company/stocks/${stockId}/balances`);
   },
 
   async registerMovement(data: CreateMovementData): Promise<void> {

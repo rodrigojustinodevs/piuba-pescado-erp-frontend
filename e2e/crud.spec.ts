@@ -245,7 +245,7 @@ test.describe('escrita pela tela', () => {
     const dialog = page.getByRole('dialog');
     await dialog.getByLabel('Fornecedor').selectOption(supplier.id);
     await dialog.getByLabel('Responsável').fill('Responsável E2E');
-    await dialog.getByLabel('Item #1').selectOption(supply.id);
+    await dialog.getByRole('combobox', { name: 'Item #1' }).selectOption(supply.id);
     await dialog.getByLabel('Preço unit.').fill('5');
     const code = await dialog.getByLabel('Código').inputValue();
     await submit(page, 'POST', /\/purchases$/, () =>
@@ -282,7 +282,7 @@ test.describe('escrita pela tela', () => {
     await expect(page.getByRole('menuitem', { name: 'Excluir' })).toHaveCount(0);
 
     await page.getByRole('menuitem', { name: 'Editar' }).click();
-    await expect(dialog.getByLabel('Item #1')).toBeDisabled();
+    await expect(dialog.getByRole('combobox', { name: 'Item #1' })).toBeDisabled();
     await dialog.getByLabel('Observações').fill('Nota após o recebimento');
     await submit(page, 'PUT', /\/purchases\//, () =>
       dialog.getByRole('button', { name: 'Atualizar compra' }).click(),
@@ -333,6 +333,9 @@ test.describe('escrita pela tela', () => {
       await dialog.getByLabel('Insumo').selectOption(supply.id);
       await dialog.getByLabel(type === 'ajuste' ? 'Novo saldo' : 'Quantidade').fill(quantity);
       await dialog.getByLabel('Motivo').fill(`Movimentação E2E ${type}`);
+      // o saldo mostrado é o da API antes da movimentação
+      const before = await balance();
+      await expect(dialog.getByText(`Saldo atual neste local: ${before}`)).toBeVisible();
       await submit(page, 'POST', /\/movements$/, () =>
         dialog.getByRole('button', { name: 'Registrar movimentação' }).click(),
       );

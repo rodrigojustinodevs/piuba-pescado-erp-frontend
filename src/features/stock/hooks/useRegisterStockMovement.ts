@@ -13,7 +13,8 @@ export function useRegisterStockMovement() {
   return useMutation({
     mutationFn: (data: CreateMovementData) => stockService.registerMovement(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['stocks', 'list'] });
+      // lista e saldos
+      queryClient.invalidateQueries({ queryKey: ['stocks'] });
       showSuccess('Movimentação registrada com sucesso!');
     },
     onError: (error: Error) => {

@@ -95,6 +95,12 @@ export interface UpdateStockLocationData extends CreateStockLocationData {
   id: string;
 }
 
+export interface StockBalance {
+  supplyId: string;
+  quantity: number;
+  supply?: { name: string; unit: string | null };
+}
+
 export interface CreateMovementData {
   type: StockMovementType;
   stockId: string;

@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { useSupplies } from '@/features/supply';
+import { useCompanySettings } from '@/shared/contexts/CompanySettingsContext';
 import { FormActions, Select } from '@/shared/components/form';
 import { Input } from '@/shared/components/ui';
 import {
@@ -12,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/Dialog';
+import { useStockBalances } from '../hooks/useStockBalances';
 import { useRegisterStockMovement } from '../hooks/useRegisterStockMovement';
 import { movementFormSchema, movementTypeOptions, type MovementFormData } from '../schemas';
 import type { StockLocation, StockMovementType } from '../types';
@@ -38,7 +40,7 @@ export function StockMovementDialog({
 }: Readonly<StockMovementDialogProps>) {
   return (
     <Dialog open={stock !== null} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] overflow-y-auto overscroll-contain bg-white sm:max-w-lg">
+      <DialogContent className="max-h-[90vh] overflow-y-auto bg-white sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>Registrar movimentação</DialogTitle>
           <DialogDescription>{stock ? `${stock.name} (${stock.code})` : ''}</DialogDescription>
@@ -57,6 +59,7 @@ function MovementForm({
 }: Readonly<{ stock: StockLocation; stocks: StockLocation[]; onClose: () => void }>) {
   const { data: supplies, isLoading: loadingSupplies } = useSupplies({ page: 1, limit: 500 });
   const movement = useRegisterStockMovement();
+  const { formatNumber } = useCompanySettings();
   const {
     register,
     handleSubmit,
@@ -73,6 +76,15 @@ function MovementForm({
     },
   });
   const type = useWatch({ control, name: 'type' });
+  const supplyId = useWatch({ control, name: 'supplyId' });
+  const { data: balances } = useStockBalances(stock.id);
+  const unit = supplies?.supplies.find((s) => s.id === supplyId)?.defaultUnit ?? '';
+  // Sem saldo registrado para o insumo, o local tem zero dele.
+  const current = balances?.find((b) => b.supplyId === supplyId)?.quantity ?? 0;
+  const balanceHint =
+    supplyId && balances
+      ? `Saldo atual neste local: ${formatNumber(current)}${unit ? ` ${unit}` : ''}.`
+      : undefined;
   const destinations = stocks.filter((other) => other.id !== stock.id);
   const supplyOptions = (supplies?.supplies ?? []).map((s) => ({ value: s.id, label: s.name }));
 
@@ -134,7 +146,11 @@ function MovementForm({
         step={0.01}
         autoComplete="off"
         disabled={movement.isPending}
-        helperText={type === 'ajuste' ? 'O saldo do insumo passa a ser este valor.' : undefined}
+        helperText={
+          type === 'ajuste'
+            ? [balanceHint, 'O saldo passa a ser o valor informado.'].filter(Boolean).join(' ')
+            : balanceHint
+        }
         {...register('quantity', { valueAsNumber: true })}
         error={errors.quantity?.message}
       />
