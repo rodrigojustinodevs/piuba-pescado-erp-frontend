@@ -1,0 +1,95 @@
+name: E2E com a API
+
+# Testes de escrita contra a API real, num ambiente descartável.
+# Precisa do secret API_REPO_TOKEN (token com leitura no repositório da API);
+# sem ele o job termina sem rodar os testes.
+# Variável opcional E2E_API_REF: branch, tag ou commit da API.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: e2e-api-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-write:
+    name: Escrita pela tela
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      API_URL: http://localhost:8106
+      E2E_API_URL: http://localhost:8106
+      E2E_STANDALONE: '1'
+      E2E_API_IMAGE: piuba-e2e-api-ci
+    steps:
+      - name: Conferir o token da API
+        id: token
+        env:
+          TOKEN: ${{ secrets.API_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::Secret API_REPO_TOKEN ausente: testes de escrita não rodaram."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.token.outputs.available
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        if: steps.token.outputs.available
+        with:
+          repository: rodrigojustinodevs/piuba-pescados-app
+          ref: ${{ vars.E2E_API_REF || 'feat/api-app-mobile' }}
+          token: ${{ secrets.API_REPO_TOKEN }}
+          path: api-repo
+          persist-credentials: false
+
+      - name: Construir a imagem da API
+        if: steps.token.outputs.available
+        # Fora da pasta do front, para o build do Next não enxergar o código da API.
+        run: |
+          docker build -t "$E2E_API_IMAGE" api-repo
+          rm -rf api-repo
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        if: steps.token.outputs.available
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        if: steps.token.outputs.available
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Instalar e construir o front
+        if: steps.token.outputs.available
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Subir o ambiente e testar
+        if: steps.token.outputs.available
+        env:
+          E2E_WRITE: '1'
+          E2E_EMAIL: company.admin@piuba.com
+          E2E_MASTER_EMAIL: master.admin@piuba.com
+          # senha pública do seeder, válida só neste ambiente descartável
+          E2E_PASSWORD: password123
+        run: |
+          e2e/env.sh up
+          pnpm exec playwright test crud.spec.ts --workers=1
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: playwright-report-api
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

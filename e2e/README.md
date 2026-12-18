@@ -20,3 +20,16 @@ e2e/env.sh down
 `API_URL` é a API que o front usa; `E2E_API_URL`, a que o teste consulta para conferir o
 que foi gravado. As duas precisam apontar para o mesmo ambiente. A senha é a pública do
 seeder, válida só fora de produção.
+
+### Sem os containers locais
+
+`E2E_STANDALONE=1` faz o script criar rede, MySQL e Redis próprios e usar o código que está
+na imagem (`E2E_API_IMAGE`), que você constrói a partir do repositório da API.
+
+### No CI
+
+O workflow `e2e-write.yml` faz isso a cada PR. Ele precisa do secret `API_REPO_TOKEN`
+(leitura no repositório da API). A variável `E2E_API_REF` escolhe a versão da API; o
+padrão é `feat/api-app-mobile`, porque o contrato que os testes usam ainda não está na
+`main` dela.
+
