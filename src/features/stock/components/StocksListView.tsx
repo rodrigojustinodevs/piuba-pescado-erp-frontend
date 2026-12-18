@@ -62,7 +62,7 @@ export function StocksListView({
   const [selectedStock, setSelectedStock] = useState<StockLocation | null>(null);
   const [perPage] = useState(10);
   const [movementStock, setMovementStock] = useState<StockLocation | null>(null);
-  const { guard } = useActionGuard();
+  const { guard, guardWrites } = useActionGuard();
 
   const openDialog = useCallback((mode: StockDialogMode, stock: StockLocation | null = null) => {
     setDialogMode(mode);
@@ -72,10 +72,12 @@ export function StocksListView({
 
   const getRowActions = useCallback(
     (row: StockLocation) => {
-      const [view, ...others] = createStandardRowActions(
-        () => openDialog('view', row),
-        () => openDialog('edit', row),
-        () => handleDelete(row.id, row.name),
+      const [view, ...others] = guardWrites(
+        createStandardRowActions(
+          () => openDialog('view', row),
+          () => openDialog('edit', row),
+          () => handleDelete(row.id, row.name),
+        ),
       );
       const move = guard(
         {
@@ -87,7 +89,7 @@ export function StocksListView({
       );
       return move ? [view, move, ...others] : [view, ...others];
     },
-    [handleDelete, openDialog, guard],
+    [handleDelete, openDialog, guard, guardWrites],
   );
 
   const paged = paginateRows(stocks, page, perPage);

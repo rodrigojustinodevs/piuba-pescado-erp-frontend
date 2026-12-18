@@ -76,6 +76,8 @@ function CompanyDetailsBody({ company }: Readonly<{ company: Company }>) {
   );
 }
 
+const NO_PLAN_GATE = {};
+
 export function CompanyDetailsDialog({
   company,
   open,
@@ -94,6 +96,8 @@ export function CompanyDetailsDialog({
         onClose={() => onOpenChange(false)}
         onEdit={company ? onEdit : undefined}
         editLabel="Editar empresa"
+        // Cadastro da plataforma: não segue a assinatura da empresa ativa.
+        editGate={NO_PLAN_GATE}
       />
     </DetailsDialog>
   );

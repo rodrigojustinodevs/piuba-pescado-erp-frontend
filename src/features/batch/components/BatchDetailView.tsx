@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import Link from 'next/link';
 import type { Batch } from '../types';
 import { BatchStatusBadge } from './BatchStatusBadge';
@@ -58,13 +59,15 @@ export function BatchDetailView({ batch }: Readonly<BatchDetailViewProps>) {
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              href={`/company/batches/${batch.id}/edit`}
-              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
-            >
-              <PencilIcon className="h-4 w-4" />
-              Editar
-            </Link>
+            <Gate write>
+              <Link
+                href={`/company/batches/${batch.id}/edit`}
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
+              >
+                <PencilIcon className="h-4 w-4" />
+                Editar
+              </Link>
+            </Gate>
           </div>
         </div>
 

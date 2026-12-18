@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/Dialog';
+import { Gate, type GateRules } from '@/shared/access/Gate';
 import { Badge } from '@/shared/components/ui/Badge';
 import { Button } from '@/shared/components/ui/Button';
 import { Separator } from '@/shared/components/ui/Separator';
@@ -294,15 +295,20 @@ export type DetailsDialogFooterProps = {
   readonly onClose: () => void;
   readonly onEdit?: () => void;
   readonly editLabel?: string;
+  /** Regra do "Editar" (padrão: bloqueado em somente leitura). */
+  readonly editGate?: GateRules;
   readonly isLoading?: boolean;
   /** Ações extras do domínio, exibidas à direita antes de "Editar". */
   readonly children?: ReactNode;
 };
 
+const WRITE_GATE: GateRules = { write: true };
+
 export function DetailsDialogFooter({
   onClose,
   onEdit,
   editLabel = 'Editar',
+  editGate = WRITE_GATE,
   isLoading = false,
   children,
 }: DetailsDialogFooterProps) {
@@ -315,10 +321,12 @@ export function DetailsDialogFooter({
         <div className="flex flex-col-reverse gap-2 sm:flex-row">
           {children}
           {onEdit && (
-            <Button type="button" onClick={onEdit} disabled={isLoading}>
-              <Pencil className="size-4" aria-hidden="true" />
-              {editLabel}
-            </Button>
+            <Gate {...editGate}>
+              <Button type="button" onClick={onEdit} disabled={isLoading}>
+                <Pencil className="size-4" aria-hidden="true" />
+                {editLabel}
+              </Button>
+            </Gate>
           )}
         </div>
       )}

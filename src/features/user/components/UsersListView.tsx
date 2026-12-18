@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useState } from 'react';
 import type { User, UserListResponse, UserDialogMode } from '../types';
 import type { UserRoleFilter, UserStatusFilter } from '../hooks/useUsersListPage';
@@ -75,36 +76,38 @@ export function UsersListView({
     setRoleDialogOpen(true);
   }, []);
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
-    (user: User) => [
-      {
-        label: 'Ver detalhes',
-        onClick: () => openUserDialog('view', user),
-        icon: <Eye className="h-4 w-4" />,
-      },
-      {
-        label: 'Editar',
-        onClick: () => openUserDialog('edit', user),
-        icon: <Pencil className="h-4 w-4" />,
-      },
-      {
-        label: 'Alterar perfil',
-        onClick: () => openRoleDialog(user),
-        icon: <ShieldCheck className="h-4 w-4" />,
-      },
-      {
-        label: 'Excluir',
-        onClick: () => handleDelete(user.id, user.name),
-        variant: 'danger' as const,
-        disabled: isDeleting,
-        icon: isDeleting ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          <Trash className="h-4 w-4" />
-        ),
-      },
-    ],
-    [handleDelete, openUserDialog, openRoleDialog, isDeleting],
+    (user: User) =>
+      guardWrites([
+        {
+          label: 'Ver detalhes',
+          onClick: () => openUserDialog('view', user),
+          icon: <Eye className="h-4 w-4" />,
+        },
+        {
+          label: 'Editar',
+          onClick: () => openUserDialog('edit', user),
+          icon: <Pencil className="h-4 w-4" />,
+        },
+        {
+          label: 'Alterar perfil',
+          onClick: () => openRoleDialog(user),
+          icon: <ShieldCheck className="h-4 w-4" />,
+        },
+        {
+          label: 'Excluir',
+          onClick: () => handleDelete(user.id, user.name),
+          variant: 'danger' as const,
+          disabled: isDeleting,
+          icon: isDeleting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Trash className="h-4 w-4" />
+          ),
+        },
+      ]),
+    [guardWrites, handleDelete, openUserDialog, openRoleDialog, isDeleting],
   );
 
   const renderContent = () => {

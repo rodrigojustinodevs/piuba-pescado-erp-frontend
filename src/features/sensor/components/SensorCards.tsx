@@ -1,7 +1,7 @@
 'use client';
 
 import { Badge } from '@/shared/components/ui/Badge';
-import type { Sensor, SensorDialogMode, SensorType } from '../types';
+import type { Sensor, SensorType } from '../types';
 import { type DataTableAction } from '@/shared/components/Table';
 import {
   Activity,
@@ -13,9 +13,6 @@ import {
   LucideIcon,
   Wrench,
   MoreHorizontal,
-  Eye,
-  Pencil,
-  Trash2,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import {
@@ -37,15 +34,14 @@ interface SensorCardsProps {
     { label: string; variant: 'default' | 'secondary' | 'destructive'; icon: typeof Activity }
   >;
   typeIcon: Record<SensorType, LucideIcon>;
-  openSensorDialog: (mode: SensorDialogMode, sensor: Sensor | null) => void;
 }
 
 export function SensorCards({
   sensors,
+  rowActions,
   isMaster,
   statusConfig,
   typeIcon,
-  openSensorDialog,
 }: Readonly<SensorCardsProps>) {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -83,15 +79,21 @@ export function SensorCards({
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => openSensorDialog('view', s)}>
-                    <Eye /> Visualizar
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => openSensorDialog('edit', s)}>
-                    <Pencil /> Editar
-                  </DropdownMenuItem>
-                  <DropdownMenuItem className="text-destructive focus:text-destructive">
-                    <Trash2 /> Excluir
-                  </DropdownMenuItem>
+                  {rowActions(s).map((action) => (
+                    <DropdownMenuItem
+                      key={action.label}
+                      disabled={action.disabled}
+                      className={
+                        action.variant === 'danger'
+                          ? 'text-destructive focus:text-destructive'
+                          : undefined
+                      }
+                      onClick={action.onClick}
+                    >
+                      {action.icon}
+                      {action.label}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             </CardHeader>

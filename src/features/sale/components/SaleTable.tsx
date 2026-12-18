@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import type { Sale } from '../types';
 import {
   BanIcon,
@@ -152,6 +153,7 @@ export function SaleTable({
   onCancel,
   isCancelling = false,
 }: Readonly<SaleTableProps>) {
+  const { guardWrites } = useActionGuard();
   const rowActions = (row: Sale): DataTableAction[] => {
     const label = row.clientName || row.batchName || row.id;
     const actions: DataTableAction[] = [];
@@ -200,7 +202,7 @@ export function SaleTable({
       });
     }
 
-    return actions;
+    return guardWrites(actions);
   };
 
   return (

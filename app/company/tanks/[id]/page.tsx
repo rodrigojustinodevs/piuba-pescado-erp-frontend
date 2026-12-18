@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import { useTank, useDeleteTank } from '@/features/tank';
@@ -84,21 +85,25 @@ export default function TankDetailPage() {
             </div>
 
             <div className="flex items-center gap-3">
-              <Link
-                href={`/company/tanks/${tank.id}/edit`}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
-              >
-                <PencilIcon className="h-4 w-4" />
-                Editar
-              </Link>
-              <button
-                onClick={handleDeactivate}
-                disabled={deleteTank.isPending}
-                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#EF4444] hover:bg-red-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <TrashIcon className="h-4 w-4" />
-                Desativar
-              </button>
+              <Gate write>
+                <Link
+                  href={`/company/tanks/${tank.id}/edit`}
+                  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
+                >
+                  <PencilIcon className="h-4 w-4" />
+                  Editar
+                </Link>
+              </Gate>
+              <Gate write>
+                <button
+                  onClick={handleDeactivate}
+                  disabled={deleteTank.isPending}
+                  className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#EF4444] hover:bg-red-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <TrashIcon className="h-4 w-4" />
+                  Desativar
+                </button>
+              </Gate>
             </div>
           </div>
 

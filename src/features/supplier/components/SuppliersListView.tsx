@@ -1,6 +1,7 @@
 'use client';
 
 import { Gate } from '@/shared/access/Gate';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useCallback, useState } from 'react';
 import type { Supplier, SupplierDialogMode } from '../types';
 import { CATEGORY_LABELS } from '../types';
@@ -82,14 +83,17 @@ export function SuppliersListView({
     setDialogOpen(true);
   }, []);
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
     (row: Supplier) =>
-      createStandardRowActions(
-        () => openDialog('view', row),
-        () => openDialog('edit', row),
-        () => handleDelete(row.id, row.name),
+      guardWrites(
+        createStandardRowActions(
+          () => openDialog('view', row),
+          () => openDialog('edit', row),
+          () => handleDelete(row.id, row.name),
+        ),
       ),
-    [handleDelete, openDialog],
+    [guardWrites, handleDelete, openDialog],
   );
 
   const paged = paginateRows(suppliers, page, perPage);

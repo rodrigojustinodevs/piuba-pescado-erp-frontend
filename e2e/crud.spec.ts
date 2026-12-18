@@ -215,6 +215,15 @@ test.describe('escrita pela tela', () => {
     const saved = await call('get', `sensor/${id}`);
     expect(saved.name).toBe(`${name} editado`);
     expect(saved.sensorType ?? saved.sensor_type ?? saved.type).toBe('oxygen');
+
+    await page.getByRole('button', { name: `Ações do sensor ${name} editado` }).click();
+    await page.getByRole('menuitem', { name: 'Excluir' }).click();
+    await submit(page, 'DELETE', /\/sensors\/[^/?]+/, () =>
+      page
+        .getByRole('alertdialog')
+        .getByRole('button', { name: /excluir/i })
+        .click(),
+    );
   });
 
   test('compra: criar sem mexer na forma de pagamento; recebida não exclui', async ({ page }) => {

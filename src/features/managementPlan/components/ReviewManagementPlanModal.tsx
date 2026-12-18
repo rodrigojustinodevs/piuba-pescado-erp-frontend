@@ -8,6 +8,7 @@ import { useAlertModal } from '@/shared/components/AlertModal';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
@@ -53,6 +54,7 @@ export function ReviewManagementPlanModal({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Rejeitar plano de manejo</DialogTitle>
+          <DialogDescription>O motivo fica registrado no plano.</DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <TextArea

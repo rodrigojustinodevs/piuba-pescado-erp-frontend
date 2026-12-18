@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { canEditPurchase, canReceivePurchase } from '../utils/statusRules';
 import type { ReactNode } from 'react';
 import {
@@ -192,33 +193,39 @@ export function PurchaseDetailsDialog({
         editLabel="Editar compra"
       >
         {canCancel && (
-          <Button
-            type="button"
-            variant="outline"
-            className="text-destructive hover:text-destructive"
-            disabled={isCancelling}
-            onClick={() => onCancel?.(purchase.id)}
-          >
-            <XCircle className="size-4" aria-hidden="true" />
-            {isCancelling ? 'Cancelando…' : 'Cancelar compra'}
-          </Button>
+          <Gate write>
+            <Button
+              type="button"
+              variant="outline"
+              className="text-destructive hover:text-destructive"
+              disabled={isCancelling}
+              onClick={() => onCancel?.(purchase.id)}
+            >
+              <XCircle className="size-4" aria-hidden="true" />
+              {isCancelling ? 'Cancelando…' : 'Cancelar compra'}
+            </Button>
+          </Gate>
         )}
         {canRegisterPayment && (
-          <Button type="button" variant="outline" onClick={onOpenPaymentDialog}>
-            <DollarSign className="size-4" aria-hidden="true" />
-            Registrar pagamento
-          </Button>
+          <Gate write>
+            <Button type="button" variant="outline" onClick={onOpenPaymentDialog}>
+              <DollarSign className="size-4" aria-hidden="true" />
+              Registrar pagamento
+            </Button>
+          </Gate>
         )}
         {canReceive && (
-          <Button
-            type="button"
-            variant="outline"
-            disabled={isReceiving}
-            onClick={() => onReceive?.(purchase.id)}
-          >
-            <CheckCircle className="size-4" aria-hidden="true" />
-            {isReceiving ? 'Recebendo…' : 'Receber compra'}
-          </Button>
+          <Gate write>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={isReceiving}
+              onClick={() => onReceive?.(purchase.id)}
+            >
+              <CheckCircle className="size-4" aria-hidden="true" />
+              {isReceiving ? 'Recebendo…' : 'Receber compra'}
+            </Button>
+          </Gate>
         )}
       </DetailsDialogFooter>
     </DetailsDialog>

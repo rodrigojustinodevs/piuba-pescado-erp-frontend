@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import type { Species } from '../types';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { SPECIES_WRITE_ROLES } from '../utils/permissions';
@@ -53,6 +54,7 @@ export function SpeciesTable({
   isDeleting,
 }: Readonly<SpeciesTableProps>) {
   const { canAccess } = useAuthContext();
+  const { guardWrites } = useActionGuard();
   const canWrite = canAccess(SPECIES_WRITE_ROLES);
 
   const rowActions = (row: Species): DataTableAction[] => [
@@ -61,7 +63,7 @@ export function SpeciesTable({
       onClick: () => onView(row),
       icon: <Eye className="h-4 w-4" />,
     },
-    ...(canWrite ? writeActions(row) : []),
+    ...(canWrite ? guardWrites(writeActions(row)) : []),
   ];
 
   const writeActions = (row: Species): DataTableAction[] => [

@@ -24,6 +24,17 @@ test.describe('acesso e plano', () => {
     await expect(banner.getByRole('link')).toHaveCount(0);
   });
 
+  test('somente leitura: cadastro aberto pela URL não envia', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'company_admin', {
+      status: 'expired',
+      readOnly: true,
+      daysLeftInTrial: 0,
+    });
+    await page.goto('/company/clients/create');
+    await expect(page.getByLabel(/O teste gratuito terminou/)).toBeVisible();
+    await expect(page.locator('button[type="submit"]')).toBeDisabled();
+  });
+
   test('teste em D-3: aviso com CTA para admin, dispensável', async ({ page, baseURL }) => {
     await signIn(page, baseURL!, 'admin', {
       status: 'trialing',

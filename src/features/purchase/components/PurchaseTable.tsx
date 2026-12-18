@@ -1,5 +1,6 @@
 'use client';
 
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { canDeletePurchase, canEditPurchase, canReceivePurchase } from '../utils/statusRules';
 import { Progress } from '@/shared/components/ui/Progress';
 import {
@@ -286,25 +287,28 @@ export function PurchaseTable({
   onRegisterPayment,
   isRegisteringPayment = false,
 }: Readonly<PurchaseTableProps>) {
+  const { guardWrites } = useActionGuard();
   return (
     <DataTable
       data={purchases}
       columns={columns}
       getRowId={(row) => row.id}
       rowActions={(row) =>
-        buildRowActions(row, {
-          purchases,
-          onView,
-          onEdit,
-          onDelete,
-          isDeleting,
-          onReceive,
-          isReceiving,
-          onCancel,
-          isCancelling,
-          onRegisterPayment,
-          isRegisteringPayment,
-        })
+        guardWrites(
+          buildRowActions(row, {
+            purchases,
+            onView,
+            onEdit,
+            onDelete,
+            isDeleting,
+            onReceive,
+            isReceiving,
+            onCancel,
+            isCancelling,
+            onRegisterPayment,
+            isRegisteringPayment,
+          }),
+        )
       }
       emptyState={<div className="p-8 text-center text-slate-500">Nenhuma compra encontrada.</div>}
     />
