@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import Link from 'next/link';
 import type { Stocking } from '../types';
 import { formatDatePtBR } from '@/shared/utils/dateFormat';
@@ -76,13 +77,15 @@ export function StockingDetailView({ stocking, batchLabel }: Readonly<StockingDe
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              href={`/company/stockings/${stocking.id}/edit`}
-              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
-            >
-              <PencilIcon className="h-4 w-4" />
-              Editar
-            </Link>
+            <Gate write>
+              <Link
+                href={`/company/stockings/${stocking.id}/edit`}
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
+              >
+                <PencilIcon className="h-4 w-4" />
+                Editar
+              </Link>
+            </Gate>
           </div>
         </div>
 

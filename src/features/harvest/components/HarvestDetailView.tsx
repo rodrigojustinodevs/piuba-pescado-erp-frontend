@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import Link from 'next/link';
 import type { Harvest } from '../types';
 import { HARVEST_DESTINATION_LABELS, HARVEST_STATUS_LABELS, HARVEST_TYPE_LABELS } from '../types';
@@ -75,13 +76,15 @@ export function HarvestDetailView({ harvest, batchLabel }: Readonly<HarvestDetai
             >
               Voltar
             </Link>
-            <Link
-              href={`/company/disposals/${harvest.id}/edit`}
-              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
-            >
-              <PencilIcon className="h-4 w-4" />
-              Editar
-            </Link>
+            <Gate write>
+              <Link
+                href={`/company/disposals/${harvest.id}/edit`}
+                className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
+              >
+                <PencilIcon className="h-4 w-4" />
+                Editar
+              </Link>
+            </Gate>
           </div>
         </div>
 

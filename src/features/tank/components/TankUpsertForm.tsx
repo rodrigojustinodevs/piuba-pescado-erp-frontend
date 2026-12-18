@@ -1,5 +1,6 @@
 'use client';
 
+import { Gate } from '@/shared/access/Gate';
 import { useEffect } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { applyServerFieldErrors } from '@/shared/utils/formErrors';
@@ -200,14 +201,16 @@ export function TankUpsertForm({
         </div>
 
         <div className="flex justify-end">
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isSubmitting && <Spinner />}
-            {isSubmitting ? submittingLabel : submitLabel}
-          </button>
+          <Gate write>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="flex items-center gap-2 rounded-lg bg-[#0EA5A4] px-4 py-2 text-sm font-medium text-white hover:bg-[#0F766E] shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              {isSubmitting && <Spinner />}
+              {isSubmitting ? submittingLabel : submitLabel}
+            </button>
+          </Gate>
         </div>
       </div>
     </form>
