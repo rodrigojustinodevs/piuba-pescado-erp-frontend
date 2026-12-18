@@ -150,7 +150,6 @@ export function SensorsListView({
           isMaster={isMaster()}
           statusConfig={statusConfig}
           typeIcon={typeIcon}
-          openSensorDialog={openSensorDialog}
         />
         {data && (
           <Pagination
