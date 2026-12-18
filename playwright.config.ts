@@ -4,6 +4,11 @@ const PORT = 3100;
 const isCI = !!process.env.CI;
 // Para testar um servidor já em execução (ex.: E2E_BASE_URL=http://localhost:3000).
 const externalBaseUrl = process.env.E2E_BASE_URL;
+// Build de produção por padrão: o `next dev` caía no meio da suíte. E2E_DEV=1 volta ao dev.
+const useDev = !!process.env.E2E_DEV;
+const serve = `pnpm start -p ${PORT}`;
+// No CI o build já é um passo próprio.
+const command = useDev ? `pnpm dev -p ${PORT}` : isCI ? serve : `pnpm build && ${serve}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -21,9 +26,11 @@ export default defineConfig({
   webServer: externalBaseUrl
     ? undefined
     : {
-        command: isCI ? `pnpm start -p ${PORT}` : `pnpm dev -p ${PORT}`,
+        command,
+        env: !isCI && !useDev ? { NEXT_DIST_DIR: '.next-e2e' } : {},
         url: `http://localhost:${PORT}/login`,
-        reuseExistingServer: !isCI,
-        timeout: 120_000,
+        // Na escrita, um servidor antigo poderia apontar para outra API (outro banco).
+        reuseExistingServer: !isCI && !process.env.E2E_WRITE,
+        timeout: 300_000,
       },
 });

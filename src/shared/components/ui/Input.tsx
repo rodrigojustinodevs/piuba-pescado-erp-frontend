@@ -59,7 +59,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         aria-describedby={describedBy}
       />
       {error ? (
-        <p id={messageId} className="mt-1 text-xs text-red-600">
+        <p id={messageId} role="alert" className="mt-1 text-xs text-red-600">
           {error}
         </p>
       ) : null}

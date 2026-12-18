@@ -1,16 +1,33 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
-import { E2E_EMAIL, E2E_PASSWORD, hasCredentials, loginAndWaitForDashboard } from './helpers';
+import {
+  E2E_EMAIL,
+  E2E_PASSWORD,
+  hasCredentials,
+  login,
+  loginAndWaitForDashboard,
+} from './helpers';
 
 /**
  * Edição e ações pela tela, conferindo na API o que foi gravado.
  * Grava dados: só roda com E2E_WRITE=1. E2E_API_URL aponta para a API usada pelo front.
+ * Ambiente descartável e comandos: e2e/README.md. Os testes de master admin pedem
+ * E2E_MASTER_EMAIL (mesma senha).
  */
 const API = process.env.E2E_API_URL ?? 'http://localhost:8005';
+const MASTER_EMAIL = process.env.E2E_MASTER_EMAIL;
 const run = `E2E ${Date.now().toString().slice(-7)}`;
+/** PNG 1×1, o menor anexo que a API aceita. */
+const PIXEL = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+  'base64',
+);
 
 type Json = Record<string, any>;
 
 test.describe('escrita pela tela', () => {
+  // Um login por vez e a mesma empresa: os testes não podem correr em paralelo.
+  test.describe.configure({ mode: 'default' });
+
   test.skip(
     !process.env.E2E_WRITE || !hasCredentials,
     'Defina E2E_WRITE=1, E2E_EMAIL e E2E_PASSWORD',
@@ -66,20 +83,56 @@ test.describe('escrita pela tela', () => {
   });
 
   test.afterAll(async () => {
-    for (const path of cleanup.reverse()) await api.delete(`/api/company/${path}`);
+    const failures: string[] = [];
+    for (const path of cleanup.splice(0).reverse()) {
+      const res = await api.delete(`/api/company/${path}`);
+      // 404: o próprio teste já excluiu.
+      if (!res.ok() && res.status() !== 404) failures.push(`${path}: ${res.status()}`);
+    }
     await api.dispose();
+    expect(failures, 'registros de teste que não foram excluídos').toEqual([]);
   });
 
   test.beforeEach(async ({ page }) => {
     await loginAndWaitForDashboard(page);
   });
 
-  /** Reaproveita um tanque existente: o plano da empresa de teste pode não ter vaga. */
+  /** Reaproveita um tanque: o plano da empresa de teste pode não ter vaga. */
   async function existingTank() {
     const list = await call('get', 'tanks');
-    const tank = (list.data ?? list.tanks ?? list)[0];
-    expect(tank, 'a empresa de teste precisa de ao menos um tanque').toBeTruthy();
+    let tank = (list.data ?? list.tanks ?? list)[0];
+    if (!tank) {
+      const types = await call('get', 'tank-types');
+      tank = await call('post', 'tank', {
+        companyId,
+        tankTypeId: (types.data ?? types.tankTypes ?? types)[0].id,
+        name: 'Tanque E2E base',
+        capacityLiters: 1000,
+        location: 'Galpão E2E',
+        status: 'active',
+      });
+    }
     return (await call('get', `tank/${tank.id}`)) as Json;
+  }
+
+  /** A API permite um só lote ativo por tanque: reaproveita o que houver. */
+  async function activeBatch() {
+    const tank = await existingTank();
+    const list = await call('get', 'batches?per_page=100');
+    const current = (list.data ?? list.batches ?? list).find(
+      (b: Json) => (b.tank?.id ?? b.tankId) === tank.id && b.status === 'active',
+    );
+    if (current) return current as Json;
+    const batch = await call('post', 'batch', {
+      tankId: tank.id,
+      name: `${run} lote`,
+      entryDate: '2026-12-01',
+      initialQuantity: 500,
+      species: 'Tilápia',
+      cultivation: 'growout',
+    });
+    cleanup.push(`batch/${batch.id}`);
+    return batch as Json;
   }
 
   test('tanque: editar o nome grava', async ({ page }) => {
@@ -192,7 +245,7 @@ test.describe('escrita pela tela', () => {
     const dialog = page.getByRole('dialog');
     await dialog.getByLabel('Fornecedor').selectOption(supplier.id);
     await dialog.getByLabel('Responsável').fill('Responsável E2E');
-    await dialog.getByLabel('Item #1').selectOption(supply.id);
+    await dialog.getByRole('combobox', { name: 'Item #1' }).selectOption(supply.id);
     await dialog.getByLabel('Preço unit.').fill('5');
     const code = await dialog.getByLabel('Código').inputValue();
     await submit(page, 'POST', /\/purchases$/, () =>
@@ -227,10 +280,18 @@ test.describe('escrita pela tela', () => {
     // recebida continua editável (menos os itens); excluir não
     await expect(page.getByRole('menuitem', { name: 'Editar' })).toBeVisible();
     await expect(page.getByRole('menuitem', { name: 'Excluir' })).toHaveCount(0);
+
+    await page.getByRole('menuitem', { name: 'Editar' }).click();
+    await expect(dialog.getByRole('combobox', { name: 'Item #1' })).toBeDisabled();
+    await dialog.getByLabel('Observações').fill('Nota após o recebimento');
+    await submit(page, 'PUT', /\/purchases\//, () =>
+      dialog.getByRole('button', { name: 'Atualizar compra' }).click(),
+    );
+    const saved = await call('get', `purchase/${purchase.id}`);
+    expect([saved.status, saved.notes]).toEqual(['received', 'Nota após o recebimento']);
   });
 
-  /** Não há tela que registre movimentação; o teste passa pelo BFF, que é onde estava o erro. */
-  test('estoque: movimentação de entrada (BFF)', async ({ page }) => {
+  test('estoque: movimentar pela tela muda o saldo', async ({ page }) => {
     const stock = await call('post', 'stock', {
       companyId,
       code: `E2E-${Date.now()}`,
@@ -256,12 +317,51 @@ test.describe('escrita pela tela', () => {
     });
     cleanup.push(`supply/${supply.id}`);
 
-    const res = await page.request.post(`/api/company/stocks/${stock.id}/movements`, {
-      data: { type: 'entry', supplyId: supply.id, quantity: 7, reason: 'Entrada E2E' },
+    const balance = async (stockId: string = stock.id) => {
+      const balances = await call('get', `stocks/${stockId}/balances`);
+      const rows: Json[] = balances.data ?? balances.balances ?? balances;
+      const row = rows.find((b) => (b.supplyId ?? b.supply?.id) === supply.id);
+      return Number(row?.quantity ?? 0);
+    };
+
+    async function move(type: string, quantity: string, destination?: string) {
+      await page.goto('/company/stocks');
+      await rowAction(page, stock.name ?? `${run} local`, 'Movimentar');
+      const dialog = page.getByRole('dialog');
+      await dialog.getByLabel('Tipo de movimentação').selectOption(type);
+      if (destination) await dialog.getByLabel('Local de destino').selectOption(destination);
+      await dialog.getByLabel('Insumo').selectOption(supply.id);
+      await dialog.getByLabel(type === 'ajuste' ? 'Novo saldo' : 'Quantidade').fill(quantity);
+      await dialog.getByLabel('Motivo').fill(`Movimentação E2E ${type}`);
+      // o saldo mostrado é o da API antes da movimentação
+      const before = await balance();
+      await expect(dialog.getByText(`Saldo atual neste local: ${before}`)).toBeVisible();
+      await submit(page, 'POST', /\/movements$/, () =>
+        dialog.getByRole('button', { name: 'Registrar movimentação' }).click(),
+      );
+      await expect(dialog).toHaveCount(0);
+    }
+
+    await move('entrada', '7');
+    expect(await balance()).toBe(7);
+    await move('saida', '2');
+    expect(await balance()).toBe(5);
+    await move('ajuste', '3');
+    expect(await balance()).toBe(3);
+
+    const target = await call('post', 'stock', {
+      companyId,
+      code: `E2E-D-${Date.now()}`,
+      name: `${run} destino`,
+      type: 'warehouse',
+      location: 'Galpão E2E',
+      responsible: 'Responsável E2E',
+      capacity: 100,
+      status: 'active',
     });
-    expect(res.ok(), `${res.status()} ${await res.text()}`).toBeTruthy();
-    const balances = await call('get', `stocks/${stock.id}/balances`);
-    expect(JSON.stringify(balances)).toMatch(/"quantity":"?7(\.0+)?"?[,}]/);
+    cleanup.push(`stock/${target.id}`);
+    await move('transferencia', '1', target.id);
+    expect([await balance(), await balance(target.id)]).toEqual([2, 1]);
   });
 
   test('transação financeira: editar e excluir', async ({ page }) => {
@@ -295,5 +395,116 @@ test.describe('escrita pela tela', () => {
       page.getByRole('button', { name: 'Sim, excluir' }).click(),
     );
     expect((await api.get(`/api/company/financial-transaction/${tx.id}`)).status()).toBe(404);
+  });
+
+  test('perfil de acesso: company_admin altera', async ({ page }) => {
+    const email = `e2e.papel.${Date.now()}@example.com`;
+    const user = await call('post', 'user', {
+      name: `${run} papel`,
+      email,
+      role: 'operator',
+      status: 'active',
+      companyId,
+    });
+    cleanup.push(`user/${user.id}`);
+    await page.goto('/dashboard/usuarios');
+    await page.getByPlaceholder(/Buscar por nome/).fill(email);
+    await rowAction(page, email, 'Alterar perfil');
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel('Perfil de acesso').click();
+    await page.getByRole('option', { name: 'Gerente' }).click();
+    await submit(page, 'PATCH', /\/role$/, () =>
+      dialog.getByRole('button', { name: 'Confirmar' }).click(),
+    );
+    expect((await call('get', `user/${user.id}`)).role).toBe('manager');
+  });
+
+  test('alimentação: editar sem insumo vinculado grava', async ({ page }) => {
+    const batch = await activeBatch();
+    const feeding = await call('post', 'feeding', {
+      batchId: batch.id,
+      feedingDate: '2026-12-10',
+      quantityProvided: 3,
+      feedType: 'Ração E2E',
+      stockReductionQuantity: 0,
+    });
+    cleanup.push(`feeding/${feeding.id}`);
+
+    await page.goto('/company/feedings');
+    await rowAction(page, batch.name, 'Editar');
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel('Quantidade fornecida').fill('4');
+    await submit(page, 'PUT', /\/feedings\//, () =>
+      dialog.getByRole('button', { name: 'Atualizar alimentação' }).click(),
+    );
+    expect(Number((await call('get', `feeding/${feeding.id}`)).quantityProvided)).toBe(4);
+  });
+
+  test('mortalidade: a foto do cadastro chega à API', async ({ page }) => {
+    const batch = await activeBatch();
+    await page.goto('/company/mortalities');
+    await page.getByRole('button', { name: 'Registrar Mortalidade' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel('Lote').selectOption(batch.id);
+    await dialog.getByLabel('Data da mortalidade').fill('2026-12-10');
+    await dialog.getByLabel('Quantidade').fill('2');
+    await dialog
+      .getByLabel('Fotos')
+      .setInputFiles({ name: 'peixe.png', mimeType: 'image/png', buffer: PIXEL });
+    const uploaded = page.waitForResponse(/\/mortalities\/[^/]+\/photos$/);
+    await dialog.getByRole('button', { name: 'Criar mortalidade' }).click();
+    const response = await uploaded;
+    expect(response.ok(), `${response.status()} ${await response.text()}`).toBeTruthy();
+
+    const id = response.url().split('/mortalities/')[1].split('/')[0];
+    cleanup.push(`mortality/${id}`);
+    expect((await call('get', `mortality/${id}`)).photos).toHaveLength(1);
+  });
+
+  test.describe('master admin', () => {
+    test.skip(!MASTER_EMAIL, 'Defina E2E_MASTER_EMAIL');
+    // O beforeEach de fora entra como company_admin; aqui a sessão é trocada.
+    test.beforeEach(async ({ page }) => {
+      await page.context().clearCookies();
+      await login(page, MASTER_EMAIL!);
+      await expect(page).toHaveURL(/\/dashboard$/);
+    });
+
+    test('edita tanque sem trocar a empresa dele', async ({ page }) => {
+      const tank = await existingTank();
+      const edited = `${run} tanque master`;
+      try {
+        await page.goto('/company/tanks');
+        await page
+          .getByRole('button', { name: `Ações do tanque ${tank.name}`, exact: true })
+          .click();
+        await page.getByRole('menuitem', { name: 'Editar' }).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByLabel('Nome *').fill(edited);
+        await submit(page, 'PUT', /\/tanks\//, () =>
+          dialog.getByRole('button', { name: /salvar|atualizar/i }).click(),
+        );
+        // a leitura é da empresa do company_admin: o tanque continua nela
+        expect((await call('get', `tank/${tank.id}`)).name).toBe(edited);
+      } finally {
+        await api.put(`/api/company/tank/${tank.id}`, {
+          data: {
+            tankTypeId: tank.tankType.id,
+            name: tank.name,
+            capacityLiters: tank.capacityLiters,
+            location: tank.location,
+            status: tank.status,
+          },
+        });
+      }
+    });
+
+    test('troca de empresa pelo menu', async ({ page }) => {
+      await page.getByRole('button', { name: /^Empresa ativa:/ }).click();
+      const other = page.getByRole('menuitem').last();
+      const name = (await other.innerText()).trim();
+      await submit(page, 'POST', /switch-company$/, () => other.click());
+      await expect(page.getByRole('button', { name: `Empresa ativa: ${name}` })).toBeVisible();
+    });
   });
 });

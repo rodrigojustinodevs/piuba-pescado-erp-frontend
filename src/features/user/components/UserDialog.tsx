@@ -103,7 +103,11 @@ function CompanyIdField({
           </Select>
         )}
       />
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -242,8 +246,17 @@ export function UserDialog({
 
               <div className="space-y-2">
                 <Label htmlFor="name">Nome *</Label>
-                <Input id="name" placeholder="Nome completo" {...register('name')} />
-                {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
+                <Input
+                  id="name"
+                  placeholder="Nome completo"
+                  autoComplete="off"
+                  {...register('name')}
+                />
+                {errors.name && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.name.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -251,16 +264,32 @@ export function UserDialog({
                 <Input
                   id="email"
                   type="email"
+                  autoComplete="off"
+                  spellCheck={false}
                   placeholder="email@empresa.com"
                   {...register('email')}
                 />
-                {errors.email && <p className="text-xs text-destructive">{errors.email.message}</p>}
+                {errors.email && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.email.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="phone">Telefone</Label>
-                <Input id="phone" placeholder="(00) 00000-0000" {...register('phone')} />
-                {errors.phone && <p className="text-xs text-destructive">{errors.phone.message}</p>}
+                <Input
+                  id="phone"
+                  type="tel"
+                  autoComplete="off"
+                  placeholder="(00) 00000-0000"
+                  {...register('phone')}
+                />
+                {errors.phone && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.phone.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -284,7 +313,9 @@ export function UserDialog({
                   )}
                 />
                 {errors.position && (
-                  <p className="text-xs text-destructive">{errors.position.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.position.message}
+                  </p>
                 )}
               </div>
 
@@ -320,7 +351,11 @@ export function UserDialog({
                       </Select>
                     )}
                   />
-                  {errors.role && <p className="text-xs text-destructive">{errors.role.message}</p>}
+                  {errors.role && (
+                    <p role="alert" className="text-xs text-destructive">
+                      {errors.role.message}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -343,7 +378,9 @@ export function UserDialog({
                   )}
                 />
                 {errors.status && (
-                  <p className="text-xs text-destructive">{errors.status.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.status.message}
+                  </p>
                 )}
               </div>
             </div>

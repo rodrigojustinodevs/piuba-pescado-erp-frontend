@@ -65,7 +65,9 @@ function filterPurchases(
 function computeStats(purchases: Purchase[]): PurchaseCatalogStats {
   return {
     totalPurchases: purchases.length,
-    pendingCount: purchases.filter((p) => p.status === 'draft' || p.status === 'confirmed').length,
+    // aguardando recebimento: tudo o que ainda não foi recebido nem cancelado
+    pendingCount: purchases.filter((p) => p.status !== 'received' && p.status !== 'cancelled')
+      .length,
     totalValue: purchases.reduce((sum, p) => sum + (p.totalPrice || 0), 0),
     receivedCount: purchases.filter((p) => p.status === 'received').length,
   };

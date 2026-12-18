@@ -5,10 +5,12 @@ import { useState, useCallback } from 'react';
 import type { StockLocation, StockDialogMode, StockCatalogStats } from '../types';
 import { StockTable } from './StockTable';
 import { StockDialog } from './StockDialog';
+import { StockMovementDialog } from './StockMovementDialog';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { StockCatalogStatsCards } from './StockCatalogStats';
 import { Button } from '@/shared/components/ui/Button';
 import { Tabs, TabsList, TabsTrigger } from '@/shared/components/ui/Tabs';
-import { Plus } from 'lucide-react';
+import { ArrowLeftRight, Plus } from 'lucide-react';
 import { FilterSelect, SearchField } from '@/shared/components/list';
 import { Pagination } from '@/shared/components/list/Pagination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
@@ -59,6 +61,8 @@ export function StocksListView({
   const [dialogMode, setDialogMode] = useState<StockDialogMode>('create');
   const [selectedStock, setSelectedStock] = useState<StockLocation | null>(null);
   const [perPage] = useState(10);
+  const [movementStock, setMovementStock] = useState<StockLocation | null>(null);
+  const { guard } = useActionGuard();
 
   const openDialog = useCallback((mode: StockDialogMode, stock: StockLocation | null = null) => {
     setDialogMode(mode);
@@ -67,13 +71,23 @@ export function StocksListView({
   }, []);
 
   const getRowActions = useCallback(
-    (row: StockLocation) =>
-      createStandardRowActions(
+    (row: StockLocation) => {
+      const [view, ...others] = createStandardRowActions(
         () => openDialog('view', row),
         () => openDialog('edit', row),
         () => handleDelete(row.id, row.name),
-      ),
-    [handleDelete, openDialog],
+      );
+      const move = guard(
+        {
+          label: 'Movimentar',
+          onClick: () => setMovementStock(row),
+          icon: <ArrowLeftRight className="h-4 w-4" />,
+        },
+        { permission: 'update-stock', write: true },
+      );
+      return move ? [view, move, ...others] : [view, ...others];
+    },
+    [handleDelete, openDialog, guard],
   );
 
   const paged = paginateRows(stocks, page, perPage);
@@ -156,7 +170,7 @@ export function StocksListView({
                 search={search}
                 setSearch={setSearch}
                 setCurrentPage={setPage}
-                placeholder="Buscar por código, nome, localização..."
+                placeholder="Buscar por código, nome, localização…"
               />
             </div>
             <FilterSelect
@@ -180,6 +194,12 @@ export function StocksListView({
           </section>
         </CardContent>
       </Card>
+
+      <StockMovementDialog
+        stock={movementStock}
+        stocks={stocks}
+        onClose={() => setMovementStock(null)}
+      />
 
       <StockDialog
         open={dialogOpen}

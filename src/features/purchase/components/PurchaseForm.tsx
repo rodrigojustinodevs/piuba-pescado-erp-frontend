@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
+import { isUpdatablePurchaseStatus } from '../utils/statusRules';
 import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import type { Control, Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -52,7 +53,7 @@ type PurchaseFormProps = {
   submittingLabel: string;
   statusOptions?: Array<CreatePurchaseFormData['status']>;
   inDialog?: boolean;
-  /** Compra já recebida: itens e status não mudam (a API recusa ou ignora). */
+  /** Compra já recebida: os itens não mudam (a API recusa). */
   received?: boolean;
 };
 
@@ -128,6 +129,8 @@ export function PurchaseForm({
 }: Readonly<PurchaseFormProps>) {
   const { user, isMaster } = useAuthContext();
   const showCompanySelect = isMaster();
+  // Em recebimento, recebida ou cancelada: o status não muda pela edição.
+  const statusLocked = Boolean(initialValues && !isUpdatablePurchaseStatus(initialValues.status));
 
   const resolverSchema = useMemo(
     () =>
@@ -229,7 +232,7 @@ export function PurchaseForm({
   if (!user) {
     return (
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-sm text-slate-700">
-        Carregando sessão...
+        Carregando sessão…
       </div>
     );
   }
@@ -283,7 +286,7 @@ export function PurchaseForm({
               required
               disabled={isSubmitting || loadingCompanies}
               options={companyOptions}
-              placeholder={loadingCompanies ? 'Carregando empresas...' : 'Selecione a empresa'}
+              placeholder={loadingCompanies ? 'Carregando empresas…' : 'Selecione a empresa'}
               value={field.value ?? ''}
               onChange={field.onChange}
               onBlur={field.onBlur}
@@ -312,7 +315,7 @@ export function PurchaseForm({
                   required
                   disabled={isSubmitting || loadingSuppliers}
                   options={supplierSelectOptions}
-                  placeholder={loadingSuppliers ? 'Carregando...' : 'Selecione o fornecedor'}
+                  placeholder={loadingSuppliers ? 'Carregando…' : 'Selecione o fornecedor'}
                   value={field.value ?? ''}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -341,7 +344,7 @@ export function PurchaseForm({
             render={({ field }) => (
               <Select
                 label="Status"
-                disabled={isSubmitting || received}
+                disabled={isSubmitting || statusLocked}
                 options={availableStatusOptions}
                 value={field.value ?? ''}
                 onChange={field.onChange}
@@ -418,7 +421,7 @@ export function PurchaseForm({
                         label={`Item #${idx + 1}`}
                         disabled={isSubmitting || loadingSupplies || received}
                         options={supplySelectOptions}
-                        placeholder={loadingSupplies ? 'Carregando...' : 'Selecione o insumo'}
+                        placeholder={loadingSupplies ? 'Carregando…' : 'Selecione o insumo'}
                         value={f.value ?? ''}
                         onChange={f.onChange}
                         onBlur={f.onBlur}
@@ -467,6 +470,7 @@ export function PurchaseForm({
                     type="button"
                     variant="ghost"
                     size="icon"
+                    aria-label={`Remover item #${idx + 1}`}
                     onClick={() => remove(idx)}
                     disabled={received || fields.length === 1}
                   >
