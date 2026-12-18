@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { Gate } from '@/shared/access/Gate';
 import { BanIcon, SpinnerIcon } from '@/shared/components/Table';
 import { PencilIcon, TrashIcon } from '@/shared/components/icons/AppIcons';
 
@@ -43,43 +44,49 @@ export function DetailPageHero({
       <div className="flex items-center gap-3">
         {extraActions}
         {onCancelClick ? (
-          <button
-            type="button"
-            onClick={onCancelClick}
-            disabled={isCancelling}
-            className="flex items-center gap-2 rounded-lg border border-amber-200 bg-white px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isCancelling ? (
-              <SpinnerIcon className="h-4 w-4 animate-spin" />
-            ) : (
-              <BanIcon className="h-4 w-4" />
-            )}
-            Cancelar venda
-          </button>
+          <Gate write>
+            <button
+              type="button"
+              onClick={onCancelClick}
+              disabled={isCancelling}
+              className="flex items-center gap-2 rounded-lg border border-amber-200 bg-white px-4 py-2 text-sm font-medium text-amber-800 hover:bg-amber-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isCancelling ? (
+                <SpinnerIcon className="h-4 w-4 animate-spin" />
+              ) : (
+                <BanIcon className="h-4 w-4" />
+              )}
+              Cancelar venda
+            </button>
+          </Gate>
         ) : null}
         {onDeleteClick ? (
-          <button
-            type="button"
-            onClick={onDeleteClick}
-            disabled={isDeleting}
-            className="flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isDeleting ? (
-              <SpinnerIcon className="h-4 w-4 animate-spin" />
-            ) : (
-              <TrashIcon className="h-4 w-4" />
-            )}
-            Excluir
-          </button>
+          <Gate write>
+            <button
+              type="button"
+              onClick={onDeleteClick}
+              disabled={isDeleting}
+              className="flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {isDeleting ? (
+                <SpinnerIcon className="h-4 w-4 animate-spin" />
+              ) : (
+                <TrashIcon className="h-4 w-4" />
+              )}
+              Excluir
+            </button>
+          </Gate>
         ) : null}
         {editHref ? (
-          <Link
-            href={editHref}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
-          >
-            <PencilIcon className="h-4 w-4" />
-            Editar
-          </Link>
+          <Gate write>
+            <Link
+              href={editHref}
+              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 transition"
+            >
+              <PencilIcon className="h-4 w-4" />
+              Editar
+            </Link>
+          </Gate>
         ) : null}
       </div>
     </div>

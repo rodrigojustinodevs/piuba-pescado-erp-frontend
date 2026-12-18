@@ -8,6 +8,8 @@ import type { GateRules } from './Gate';
 import { hasPermission, isAtLeast } from './roles';
 import { useEntitlements } from './useEntitlements';
 
+const VIEW_LABEL = 'Ver detalhes';
+
 /**
  * Aplica as regras de acesso às ações de linha das tabelas (`DataTableAction[]`):
  *  - papel/permissão insuficiente → a ação some;
@@ -53,5 +55,15 @@ export function useActionGuard() {
     [guard],
   );
 
-  return { guard, guardAll, guardByLabel };
+  /** Menu em que só "Ver detalhes" é leitura: bloqueia as demais em somente leitura. */
+  const guardWrites = useCallback(
+    (actions: DataTableAction[]): DataTableAction[] =>
+      actions.flatMap((action) => {
+        const result = action.label === VIEW_LABEL ? action : guard(action, { write: true });
+        return result ? [result] : [];
+      }),
+    [guard],
+  );
+
+  return { guard, guardAll, guardByLabel, guardWrites };
 }
