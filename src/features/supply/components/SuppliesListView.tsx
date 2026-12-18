@@ -1,6 +1,7 @@
 'use client';
 
 import { Gate } from '@/shared/access/Gate';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useState, useCallback } from 'react';
 import type { Supply, SupplyDialogMode, SupplyCatalogStats } from '../types';
 import { SupplyTable } from './SupplyTable';
@@ -65,25 +66,27 @@ export function SuppliesListView({
     setDialogOpen(true);
   }, []);
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
-    (row: Supply) => [
-      {
-        label: 'Ver detalhes',
-        onClick: () => openDialog('view', row),
-        icon: <Eye className="h-4 w-4" />,
-      },
-      {
-        label: 'Editar',
-        onClick: () => openDialog('edit', row),
-        icon: <Pencil className="h-4 w-4" />,
-      },
-      {
-        label: 'Excluir',
-        onClick: () => handleDelete(row.id),
-        icon: <Trash className="h-4 w-4" />,
-      },
-    ],
-    [handleDelete, openDialog],
+    (row: Supply) =>
+      guardWrites([
+        {
+          label: 'Ver detalhes',
+          onClick: () => openDialog('view', row),
+          icon: <Eye className="h-4 w-4" />,
+        },
+        {
+          label: 'Editar',
+          onClick: () => openDialog('edit', row),
+          icon: <Pencil className="h-4 w-4" />,
+        },
+        {
+          label: 'Excluir',
+          onClick: () => handleDelete(row.id),
+          icon: <Trash className="h-4 w-4" />,
+        },
+      ]),
+    [guardWrites, handleDelete, openDialog],
   );
 
   const paged = paginateRows(supplies, page, perPage);
