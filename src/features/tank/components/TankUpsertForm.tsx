@@ -148,7 +148,7 @@ export function TankUpsertForm({
                 <Select
                   label="Tipo de tanque"
                   required
-                  placeholder={isLoadingTypes ? 'Carregando tipos...' : 'Selecione um tipo'}
+                  placeholder={isLoadingTypes ? 'Carregando tipos…' : 'Selecione um tipo'}
                   options={tankTypes.map((type) => ({
                     value: String(type.id),
                     label: type.name,

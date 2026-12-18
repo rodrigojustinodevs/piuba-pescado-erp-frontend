@@ -179,7 +179,9 @@ export function TankDialog({
                     )}
                   />
                   {errors.companyId && (
-                    <p className="text-xs text-destructive">{errors.companyId.message}</p>
+                    <p role="alert" className="text-xs text-destructive">
+                      {errors.companyId.message}
+                    </p>
                   )}
                 </div>
               ) : (
@@ -189,7 +191,11 @@ export function TankDialog({
               <div className="space-y-2">
                 <Label htmlFor="name">Nome *</Label>
                 <Input id="name" placeholder="Nome do tanque" {...register('name')} />
-                {errors.name && <p className="text-xs text-destructive">{errors.name.message}</p>}
+                {errors.name && (
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.name.message}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-2">
@@ -205,7 +211,7 @@ export function TankDialog({
                     >
                       <SelectTrigger id="tankTypeId">
                         <SelectValue
-                          placeholder={isLoadingTypes ? 'Carregando tipos...' : 'Selecione um tipo'}
+                          placeholder={isLoadingTypes ? 'Carregando tipos…' : 'Selecione um tipo'}
                         />
                       </SelectTrigger>
                       <SelectContent>
@@ -219,7 +225,9 @@ export function TankDialog({
                   )}
                 />
                 {errors.tankTypeId && (
-                  <p className="text-xs text-destructive">{errors.tankTypeId.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.tankTypeId.message}
+                  </p>
                 )}
               </div>
 
@@ -233,7 +241,9 @@ export function TankDialog({
                   {...register('capacityLiters', { valueAsNumber: true })}
                 />
                 {errors.capacityLiters && (
-                  <p className="text-xs text-destructive">{errors.capacityLiters.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.capacityLiters.message}
+                  </p>
                 )}
               </div>
 
@@ -261,7 +271,9 @@ export function TankDialog({
                   )}
                 />
                 {errors.status && (
-                  <p className="text-xs text-destructive">{errors.status.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.status.message}
+                  </p>
                 )}
               </div>
 
@@ -273,7 +285,9 @@ export function TankDialog({
                   {...register('location')}
                 />
                 {errors.location && (
-                  <p className="text-xs text-destructive">{errors.location.message}</p>
+                  <p role="alert" className="text-xs text-destructive">
+                    {errors.location.message}
+                  </p>
                 )}
               </div>
             </div>

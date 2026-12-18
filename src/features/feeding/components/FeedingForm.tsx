@@ -165,7 +165,7 @@ export function FeedingForm({
         options={stockOptions}
         placeholder={
           isLoadingStocks
-            ? 'Carregando estoques...'
+            ? 'Carregando estoques…'
             : isEdit
               ? 'Manter o estoque atual'
               : 'Selecione um estoque'

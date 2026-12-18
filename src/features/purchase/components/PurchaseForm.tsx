@@ -232,7 +232,7 @@ export function PurchaseForm({
   if (!user) {
     return (
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-sm text-slate-700">
-        Carregando sessão...
+        Carregando sessão…
       </div>
     );
   }
@@ -286,7 +286,7 @@ export function PurchaseForm({
               required
               disabled={isSubmitting || loadingCompanies}
               options={companyOptions}
-              placeholder={loadingCompanies ? 'Carregando empresas...' : 'Selecione a empresa'}
+              placeholder={loadingCompanies ? 'Carregando empresas…' : 'Selecione a empresa'}
               value={field.value ?? ''}
               onChange={field.onChange}
               onBlur={field.onBlur}
@@ -315,7 +315,7 @@ export function PurchaseForm({
                   required
                   disabled={isSubmitting || loadingSuppliers}
                   options={supplierSelectOptions}
-                  placeholder={loadingSuppliers ? 'Carregando...' : 'Selecione o fornecedor'}
+                  placeholder={loadingSuppliers ? 'Carregando…' : 'Selecione o fornecedor'}
                   value={field.value ?? ''}
                   onChange={field.onChange}
                   onBlur={field.onBlur}
@@ -421,7 +421,7 @@ export function PurchaseForm({
                         label={`Item #${idx + 1}`}
                         disabled={isSubmitting || loadingSupplies || received}
                         options={supplySelectOptions}
-                        placeholder={loadingSupplies ? 'Carregando...' : 'Selecione o insumo'}
+                        placeholder={loadingSupplies ? 'Carregando…' : 'Selecione o insumo'}
                         value={f.value ?? ''}
                         onChange={f.onChange}
                         onBlur={f.onBlur}
@@ -470,6 +470,7 @@ export function PurchaseForm({
                     type="button"
                     variant="ghost"
                     size="icon"
+                    aria-label={`Remover item #${idx + 1}`}
                     onClick={() => remove(idx)}
                     disabled={received || fields.length === 1}
                   >
