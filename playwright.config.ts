@@ -27,6 +27,7 @@ export default defineConfig({
     ? undefined
     : {
         command,
+        env: !isCI && !useDev ? { NEXT_DIST_DIR: '.next-e2e' } : {},
         url: `http://localhost:${PORT}/login`,
         // Na escrita, um servidor antigo poderia apontar para outra API (outro banco).
         reuseExistingServer: !isCI && !process.env.E2E_WRITE,

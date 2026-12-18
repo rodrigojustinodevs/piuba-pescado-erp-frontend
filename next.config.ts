@@ -30,6 +30,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // O E2E usa outra pasta para o build não derrubar um `pnpm start` em execução.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   poweredByHeader: false,
   redirects() {
     // URL antiga (com erro de digitação) mantida para favoritos e links já compartilhados.
