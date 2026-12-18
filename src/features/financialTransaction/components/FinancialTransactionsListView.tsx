@@ -1,6 +1,7 @@
 'use client';
 
 import { Gate } from '@/shared/access/Gate';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useState, useCallback } from 'react';
 import type {
   FinancialTransaction,
@@ -83,27 +84,29 @@ export function FinancialTransactionsListView({
     [],
   );
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
-    (row: FinancialTransaction) => [
-      {
-        label: 'Ver detalhes',
-        onClick: () => openDialog('view', row),
-        icon: <Eye className="h-4 w-4" />,
-      },
-      {
-        label: 'Editar',
-        onClick: () => openDialog('edit', row),
-        icon: <Pencil className="h-4 w-4" />,
-      },
-      {
-        label: 'Excluir',
-        onClick: () => handleDelete(row.id, row.description || row.typeLabel),
-        icon: <Trash className="h-4 w-4" />,
-        variant: 'danger' as const,
-        disabled: isDeleting,
-      },
-    ],
-    [openDialog, handleDelete, isDeleting],
+    (row: FinancialTransaction) =>
+      guardWrites([
+        {
+          label: 'Ver detalhes',
+          onClick: () => openDialog('view', row),
+          icon: <Eye className="h-4 w-4" />,
+        },
+        {
+          label: 'Editar',
+          onClick: () => openDialog('edit', row),
+          icon: <Pencil className="h-4 w-4" />,
+        },
+        {
+          label: 'Excluir',
+          onClick: () => handleDelete(row.id, row.description || row.typeLabel),
+          icon: <Trash className="h-4 w-4" />,
+          variant: 'danger' as const,
+          disabled: isDeleting,
+        },
+      ]),
+    [guardWrites, openDialog, handleDelete, isDeleting],
   );
 
   const total = data?.total ?? 0;

@@ -1,6 +1,7 @@
 'use client';
 
 import { Gate } from '@/shared/access/Gate';
+import { useActionGuard } from '@/shared/access/useActionGuard';
 import { useState, useCallback } from 'react';
 import type {
   FinancialCategory,
@@ -69,27 +70,29 @@ export function FinancialCategoriesListView({
     [],
   );
 
+  const { guardWrites } = useActionGuard();
   const getRowActions = useCallback(
-    (row: FinancialCategory) => [
-      {
-        label: 'Ver detalhes',
-        onClick: () => openDialog('view', row),
-        icon: <Eye className="h-4 w-4" />,
-      },
-      {
-        label: 'Editar',
-        onClick: () => openDialog('edit', row),
-        icon: <Pencil className="h-4 w-4" />,
-      },
-      {
-        label: 'Excluir',
-        onClick: () => onDeleteCategory?.(row.id, row.name),
-        icon: <Trash className="h-4 w-4" />,
-        variant: 'danger' as const,
-        disabled: isDeletingCategory,
-      },
-    ],
-    [openDialog, onDeleteCategory, isDeletingCategory],
+    (row: FinancialCategory) =>
+      guardWrites([
+        {
+          label: 'Ver detalhes',
+          onClick: () => openDialog('view', row),
+          icon: <Eye className="h-4 w-4" />,
+        },
+        {
+          label: 'Editar',
+          onClick: () => openDialog('edit', row),
+          icon: <Pencil className="h-4 w-4" />,
+        },
+        {
+          label: 'Excluir',
+          onClick: () => onDeleteCategory?.(row.id, row.name),
+          icon: <Trash className="h-4 w-4" />,
+          variant: 'danger' as const,
+          disabled: isDeletingCategory,
+        },
+      ]),
+    [guardWrites, openDialog, onDeleteCategory, isDeletingCategory],
   );
 
   const paged = paginateRows(financialCategories, page, PER_PAGE);
