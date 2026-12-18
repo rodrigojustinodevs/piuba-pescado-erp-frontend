@@ -33,6 +33,9 @@ function useChart() {
   return context;
 }
 
+// Tamanho até o contêiner ser medido; sem ele o Recharts começa em -1 e avisa no console.
+const INITIAL_DIMENSION = { width: 320, height: 200 };
+
 const ChartContainer = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<'div'> & {
@@ -57,7 +60,9 @@ const ChartContainer = React.forwardRef<
         {...props}
       >
         <ChartStyle id={chartId} config={config} />
-        <RechartsPrimitive.ResponsiveContainer>{children}</RechartsPrimitive.ResponsiveContainer>
+        <RechartsPrimitive.ResponsiveContainer initialDimension={INITIAL_DIMENSION}>
+          {children}
+        </RechartsPrimitive.ResponsiveContainer>
       </div>
     </ChartContext.Provider>
   );
