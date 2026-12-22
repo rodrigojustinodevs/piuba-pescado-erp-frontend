@@ -43,19 +43,9 @@ const CAUSE_OPTIONS = (
   ] as const satisfies readonly MortalityCause[]
 ).map((value) => ({ value, label: CAUSE_LABELS[value] }));
 
-function toMortalityDateString(value: string): string {
-  if (!value) return '';
-  const d = new Date(value);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
+/** Dia de calendário (YYYY-MM-DD) sem passar por `Date`, que leria a data em UTC e recuaria um dia. */
 export function toDateInputValue(value: string | null): string {
-  if (!value) return '';
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  return /^\d{4}-\d{2}-\d{2}/.exec(value ?? '')?.[0] ?? '';
 }
 
 export function MortalityForm({
@@ -115,7 +105,7 @@ export function MortalityForm({
       className="space-y-6"
       onSubmit={handleSubmit((data) => {
         if (exceeds) return;
-        onSubmit({ ...data, mortalityDate: toMortalityDateString(data.mortalityDate) }, photos);
+        onSubmit(data, photos);
       })}
     >
       <div className="mb-2">
