@@ -17,6 +17,10 @@ describe('createBatchSchema', () => {
     expect(createBatchSchema.safeParse(valid).success).toBe(true);
   });
 
+  it('aceita lote sem descrição', () => {
+    expect(createBatchSchema.safeParse({ ...valid, description: '' }).success).toBe(true);
+  });
+
   it('exige quantidade inicial maior que zero e campos obrigatórios', () => {
     const r = createBatchSchema.safeParse({ ...valid, initialQuantity: 0, name: '' });
     const messages = r.success ? [] : r.error.issues.map((i) => i.message);

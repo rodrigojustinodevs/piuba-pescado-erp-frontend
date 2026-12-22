@@ -16,7 +16,7 @@ import type { Batch, BatchCultivation } from '../types';
 import { Tank, useTanksWithoutBatches } from '@/features/tank';
 import { useSuppliers } from '@/features/supplier';
 import { FormActions } from '@/shared/components/form';
-import { toast } from 'sonner';
+import { useToast } from '@/shared/contexts/ToastContext';
 import { Label } from '@/shared/components/ui/Label';
 import { Button } from '@/shared/components/ui/Button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/components/ui/Tabs';
@@ -122,6 +122,7 @@ export function BatchForm({
 
   const [tab, setTab] = useState<'simple' | 'distributed'>('simple');
   const [submitting, setSubmitting] = useState(false);
+  const { showError } = useToast();
   // ─── Data fetching ──────────────────────────────────────────────────────────
 
   const { data: tanksData, isLoading: isLoadingTanks } = useTanksWithoutBatches({
@@ -215,9 +216,6 @@ export function BatchForm({
       } else {
         (onSubmit as (data: CreateBatchFormData | BatchDistributionFormData) => void)(data);
       }
-      toast.success(isEdit ? 'Lote atualizado com sucesso!' : 'Lote criado com sucesso!');
-    } catch {
-      toast.error(isEdit ? 'Erro ao atualizar lote.' : 'Erro ao criar lote.');
     } finally {
       setSubmitting(false);
     }
@@ -227,9 +225,6 @@ export function BatchForm({
     setSubmitting(true);
     try {
       (onSubmit as (data: CreateBatchFormData | BatchDistributionFormData) => void)(data);
-      toast.success(`Lote distribuído em ${data.distribution.length} viveiro(s) criado!`);
-    } catch {
-      toast.error('Erro ao criar lote distribuído.');
     } finally {
       setSubmitting(false);
     }
@@ -241,7 +236,7 @@ export function BatchForm({
     if (isEdit || tab === 'simple') {
       await handleSubmit(submitSimple, (errors) => {
         const message = Object.values(errors)[0]?.message;
-        if (message) toast.error(String(message));
+        if (message) showError(String(message));
       })();
       return;
     }
@@ -255,7 +250,7 @@ export function BatchForm({
         rowError?.averageWeight?.message ??
         Object.values(errors)[0]?.message;
 
-      if (message) toast.error(String(message));
+      if (message) showError(String(message));
     })();
   }
 
