@@ -2,16 +2,7 @@
 
 import type { Biometry } from '../types';
 import { DataTable, type DataTableAction, type DataTableColumn } from '@/shared/components/Table';
-
-function formatDate(value: string): string {
-  if (!value) return '—';
-  try {
-    const d = new Date(value);
-    return d.toLocaleDateString('pt-BR');
-  } catch {
-    return value;
-  }
-}
+import { formatNullableDatePtBR } from '@/shared/utils/dateFormat';
 
 function formatNumber(value: number): string {
   return Number.isFinite(value) ? String(value) : '—';
@@ -35,7 +26,7 @@ const COLUMNS: Array<DataTableColumn<Biometry>> = [
     id: 'biometryDate',
     header: 'Data',
     cell: (row) => {
-      return formatDate(row.biometryDate);
+      return formatNullableDatePtBR(row.biometryDate);
     },
   },
   {
