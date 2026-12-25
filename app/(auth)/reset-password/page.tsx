@@ -8,7 +8,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Lock } from 'lucide-react';
 import { z } from 'zod';
 import { resetPasswordSchema, useResetPassword, type ResetPasswordFormData } from '@/features/auth';
-import { AuthCard } from '@/features/auth/components/AuthCard';
+import { AuthField } from '@/features/auth/components/AuthField';
+import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { PasswordChecklist } from '@/features/auth/components/PasswordChecklist';
 import { DEFAULT_PASSWORD_POLICY } from '@/features/auth/utils/passwordPolicy';
 import { PasswordInput } from '@/shared/components/form';
@@ -79,7 +80,7 @@ function ResetPasswordForm() {
         <output className="block rounded-md border border-green-100 bg-green-50 p-3 text-sm text-green-700">
           Senha redefinida com sucesso.
         </output>
-        <Link href="/login" className={cn(buttonVariants(), 'mt-6 w-full')}>
+        <Link href="/login" className={cn(buttonVariants(), 'mt-6 h-12 w-full text-base')}>
           Ir para o login
         </Link>
       </>
@@ -93,50 +94,33 @@ function ResetPasswordForm() {
       noValidate
     >
       <div>
-        <label htmlFor="password" className="mb-1 block text-sm font-medium text-gray-700">
-          Nova senha
-        </label>
-        <div className="relative">
-          <Lock
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-            aria-hidden="true"
-          />
+        <AuthField htmlFor="password" label="Nova senha" icon={Lock}>
           <PasswordInput
             id="password"
             autoComplete="new-password"
-            inputClassName="pl-10"
+            size="lg"
+            inputClassName="pl-11"
             {...register('password')}
             error={errors.password?.message}
             aria-describedby="password-rules"
           />
-        </div>
+        </AuthField>
         <PasswordChecklist
           id="password-rules"
           password={password}
           policy={DEFAULT_PASSWORD_POLICY}
         />
       </div>
-      <div>
-        <label
-          htmlFor="password_confirmation"
-          className="mb-1 block text-sm font-medium text-gray-700"
-        >
-          Confirmar nova senha
-        </label>
-        <div className="relative">
-          <Lock
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-            aria-hidden="true"
-          />
-          <PasswordInput
-            id="password_confirmation"
-            autoComplete="new-password"
-            inputClassName="pl-10"
-            {...register('password_confirmation')}
-            error={errors.password_confirmation?.message}
-          />
-        </div>
-      </div>
+      <AuthField htmlFor="password_confirmation" label="Confirmar nova senha" icon={Lock}>
+        <PasswordInput
+          id="password_confirmation"
+          autoComplete="new-password"
+          size="lg"
+          inputClassName="pl-11"
+          {...register('password_confirmation')}
+          error={errors.password_confirmation?.message}
+        />
+      </AuthField>
       {isError && (
         <div
           role="alert"
@@ -156,7 +140,11 @@ function ResetPasswordForm() {
           ) : null}
         </div>
       )}
-      <Button type="submit" disabled={isPending} className="w-full">
+      <Button
+        type="submit"
+        disabled={isPending}
+        className="h-12 w-full text-base focus-visible:ring-2 focus-visible:ring-offset-2"
+      >
         {isPending ? 'Salvando…' : 'Redefinir senha'}
       </Button>
     </form>
@@ -165,13 +153,14 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <AuthCard
-      title="Definir nova senha"
-      description="Escolha uma nova senha para acessar sua conta."
-    >
+    <>
+      <AuthHeader
+        title="Definir nova senha"
+        description="Escolha uma nova senha para acessar sua conta."
+      />
       <Suspense fallback={null}>
         <ResetPasswordForm />
       </Suspense>
-    </AuthCard>
+    </>
   );
 }

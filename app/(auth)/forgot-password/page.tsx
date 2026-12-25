@@ -9,7 +9,8 @@ import {
   useForgotPassword,
   type ForgotPasswordFormData,
 } from '@/features/auth';
-import { AuthCard } from '@/features/auth/components/AuthCard';
+import { AuthField } from '@/features/auth/components/AuthField';
+import { AuthHeader } from '@/features/auth/components/AuthHeader';
 import { EmailInput } from '@/shared/components/form';
 import { Button } from '@/shared/components/ui/Button';
 
@@ -22,36 +23,29 @@ export default function ForgotPasswordPage() {
   } = useForm<ForgotPasswordFormData>({ resolver: zodResolver(forgotPasswordSchema) });
 
   return (
-    <AuthCard
-      title="Recuperar senha"
-      description="Informe seu e-mail e enviaremos as instruções para redefinir a senha."
-    >
+    <>
+      <AuthHeader
+        title="Recuperar senha"
+        description="Informe seu e-mail e enviaremos as instruções para redefinir a senha."
+      />
       {isSuccess ? (
         <output className="block rounded-md border border-green-100 bg-green-50 p-3 text-sm text-green-700">
           Se o e-mail estiver cadastrado, enviaremos as instruções para redefinir a senha.
         </output>
       ) : (
         <form onSubmit={handleSubmit((d) => mutate(d.email))} className="space-y-5" noValidate>
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-gray-700">
-              E-mail
-            </label>
-            <div className="relative">
-              <Mail
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-                aria-hidden="true"
-              />
-              <EmailInput
-                id="email"
-                placeholder="seu@email.com"
-                autoComplete="email"
-                spellCheck={false}
-                inputClassName="pl-10"
-                {...register('email')}
-                error={errors.email?.message}
-              />
-            </div>
-          </div>
+          <AuthField htmlFor="email" label="E-mail" icon={Mail}>
+            <EmailInput
+              id="email"
+              placeholder="seu@email.com"
+              autoComplete="email"
+              spellCheck={false}
+              size="lg"
+              inputClassName="pl-11"
+              {...register('email')}
+              error={errors.email?.message}
+            />
+          </AuthField>
           {isError && (
             <div
               role="alert"
@@ -60,7 +54,11 @@ export default function ForgotPasswordPage() {
               {error.message}
             </div>
           )}
-          <Button type="submit" disabled={isPending} className="w-full">
+          <Button
+            type="submit"
+            disabled={isPending}
+            className="h-12 w-full text-base focus-visible:ring-2 focus-visible:ring-offset-2"
+          >
             {isPending ? 'Enviando…' : 'Enviar instruções'}
           </Button>
         </form>
@@ -73,6 +71,6 @@ export default function ForgotPasswordPage() {
           Voltar para o login
         </Link>
       </p>
-    </AuthCard>
+    </>
   );
 }
