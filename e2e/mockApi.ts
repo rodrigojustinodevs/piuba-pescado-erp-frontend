@@ -1,4 +1,5 @@
 import type { Page, Route } from '@playwright/test';
+import type { ApiManagementPlan } from '../src/features/managementPlan/types';
 
 /** Mocks do BFF para os testes de fluxo (sem API real). */
 
@@ -95,4 +96,26 @@ export async function signIn(
   await page.route('**/api/subscription', (route) => ok(route, snapshot(sub)));
   // Configurações: sem dados (o provider cai no fallback sem quebrar a tela).
   await page.route('**/api/company/settings', (route) => fail(route, 404, 'Sem configurações.'));
+}
+
+/** Planos de manejo do lote: lista (sem conteúdo, como na API) e detalhe. `set` troca o estado. */
+export async function mockManagementPlans(page: Page, initial: ApiManagementPlan[]) {
+  let plans = initial;
+  await page.route('**/api/company/management-plans?**', (route) =>
+    ok(route, {
+      managementPlans: plans.map((plan) => ({ ...plan, content: null, calculatedDraft: null })),
+      total: plans.length,
+      page: 1,
+      limit: 10,
+    }),
+  );
+  await page.route(/\/api\/company\/management-plan\/[^/]+$/, (route) => {
+    const plan = plans.find(({ id }) => route.request().url().endsWith(`/${id}`));
+    return plan ? ok(route, plan) : fail(route, 404, 'Não encontrado.');
+  });
+  return {
+    set: (next: ApiManagementPlan[]) => {
+      plans = next;
+    },
+  };
 }
