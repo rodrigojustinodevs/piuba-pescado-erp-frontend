@@ -2,6 +2,7 @@
 
 import { Gate } from '@/shared/access/Gate';
 import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type { Batch } from '../types';
 import { BatchStatusBadge } from './BatchStatusBadge';
 import {
@@ -13,8 +14,14 @@ import {
 } from '../utils/format';
 import { PencilIcon } from '@/shared/components/icons/AppIcons';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
-import { ManagementPlanSection, MANAGEMENT_PLAN_VIEW_ROLES } from '@/features/managementPlan';
+import {
+  MANAGEMENT_PLAN_TAB,
+  MANAGEMENT_PLAN_VIEW_ROLES,
+  ManagementPlanSection,
+} from '@/features/managementPlan';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/components/ui/Tabs';
+
+const DETAILS_TAB = 'detalhes';
 
 export type BatchDetailViewProps = {
   batch: Batch;
@@ -25,8 +32,22 @@ export function BatchDetailView({ batch }: Readonly<BatchDetailViewProps>) {
   const { canAccess } = useAuthContext();
   const canViewManagementPlan = canAccess(MANAGEMENT_PLAN_VIEW_ROLES);
 
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeTab =
+    canViewManagementPlan && searchParams.get('aba') === MANAGEMENT_PLAN_TAB
+      ? MANAGEMENT_PLAN_TAB
+      : DETAILS_TAB;
+
+  function handleTabChange(tab: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('aba', tab);
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+  }
+
   return (
-    <div className="-m-4 lg:-m-8 bg-[#F8FAFC] px-8 py-6 min-h-full">
+    <div className="-m-4 lg:-m-8 bg-[#F8FAFC] px-4 py-6 sm:px-8 min-h-full">
       <p className="text-sm text-slate-600 mb-4">Dashboard / Lotes / {titleLabel}</p>
 
       <div className="rounded-2xl border border-slate-200 shadow-sm">
@@ -95,15 +116,15 @@ export function BatchDetailView({ batch }: Readonly<BatchDetailViewProps>) {
           </div>
         </div>
 
-        <Tabs defaultValue="detalhes" className="mx-8 mb-8">
+        <Tabs value={activeTab} onValueChange={handleTabChange} className="mx-4 mb-8 sm:mx-8">
           <TabsList>
-            <TabsTrigger value="detalhes">Detalhes</TabsTrigger>
+            <TabsTrigger value={DETAILS_TAB}>Detalhes</TabsTrigger>
             {canViewManagementPlan && (
-              <TabsTrigger value="plano-manejo">Plano de Manejo (IA)</TabsTrigger>
+              <TabsTrigger value={MANAGEMENT_PLAN_TAB}>Plano de Manejo (IA)</TabsTrigger>
             )}
           </TabsList>
 
-          <TabsContent value="detalhes">
+          <TabsContent value={DETAILS_TAB}>
             {/* Informações do Lote */}
             <div className="mb-8 mt-6 p-8 bg-white rounded-xl border border-slate-200 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
@@ -189,9 +210,9 @@ export function BatchDetailView({ batch }: Readonly<BatchDetailViewProps>) {
           </TabsContent>
 
           {canViewManagementPlan && (
-            <TabsContent value="plano-manejo">
-              <div className="mt-6 p-8 bg-white rounded-xl border border-slate-200 shadow-sm">
-                <ManagementPlanSection batchId={batch.id} />
+            <TabsContent value={MANAGEMENT_PLAN_TAB}>
+              <div className="mt-6 p-4 sm:p-8 bg-white rounded-xl border border-slate-200 shadow-sm">
+                <ManagementPlanSection batchId={batch.id} hasSpecies={!!batch.species} />
               </div>
             </TabsContent>
           )}

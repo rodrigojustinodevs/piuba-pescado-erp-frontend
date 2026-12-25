@@ -1,0 +1,173 @@
+import type { ApiManagementPlan, ManagementPlanContent, ManagementPlanDraft } from '../types';
+
+/** Dados de exemplo dos testes (Vitest e Playwright). */
+
+export const draftFixture: ManagementPlanDraft = {
+  current: {
+    alive: 950,
+    averageWeightG: 120.5,
+    biomassKg: 114.5,
+    survivalPct: 95,
+    observedDailyGainG: null,
+    dailyFeedKg: 3.4,
+  },
+  projection: {
+    durationDays: 120,
+    harvestDate: '2027-04-17',
+    harvestWeightG: 800,
+    aliveAtHarvest: 920,
+    harvestBiomassKg: 736,
+    totalFeedKg: 930.2,
+    coveredFeedKg: 930.2,
+    feedConversion: 1.5,
+    referenceFcr: 1.6,
+    feedPricePerKg: 3.2,
+    estimatedFeedCost: 2976.64,
+    fastingHours: 24,
+  },
+  density: {
+    cultureSystem: 'earthen_pond',
+    tankVolumeM3: 500,
+    limitKgM3: 1.2,
+    limitSource: 'species',
+    currentKgM3: 0.23,
+    projectedKgM3: 1.47,
+    exceedsLimit: true,
+    maxAnimalsAtTarget: 750,
+  },
+  phases: [
+    {
+      key: 'growout',
+      name: 'Engorda',
+      startDay: 0,
+      endDay: 120,
+      startDate: '2026-12-18',
+      endDate: '2027-04-17',
+      startWeightG: 120.5,
+      targetWeightG: 800,
+      dailyGainG: 5.66,
+    },
+  ],
+  feedingProgram: [
+    {
+      weightRangeG: '100-300',
+      feedRatePctBiomass: 3,
+      mealsPerDay: 3,
+      pelletSizeMm: '4-6',
+      crudeProteinPct: 32,
+      startDay: 0,
+      endDay: 40,
+      dailyFeedKgStart: 3.4,
+      dailyFeedKgEnd: 7.9,
+      totalFeedKg: 226,
+    },
+  ],
+  weeklyProjection: [
+    { day: 0, date: '2026-12-18', weightG: 120.5, alive: 950, biomassKg: 114.5, dailyFeedKg: 3.4 },
+    { day: 60, date: '2027-02-16', weightG: 460, alive: 935, biomassKg: 430, dailyFeedKg: 8.6 },
+    { day: 120, date: '2027-04-17', weightG: 800, alive: 920, biomassKg: 736, dailyFeedKg: null },
+  ],
+  waterAlerts: [
+    {
+      parameter: 'dissolved_oxygen',
+      value: 3.2,
+      unit: 'mg/L',
+      level: 'critical',
+      idealMin: 5,
+      idealMax: null,
+    },
+  ],
+  warnings: [{ code: 'density_exceeded', message: 'A densidade prevista passa do limite.' }],
+};
+
+export const contentFixture: ManagementPlanContent = {
+  summary: 'Lote em bom ritmo, com oxigênio abaixo do ideal.',
+  diagnosis: {
+    structure: 'Viveiro adequado.',
+    stocking: 'Povoamento acima do recomendado para a meta.',
+    waterQuality: 'Oxigênio baixo.',
+    overallStatus: 'attention',
+  },
+  phases: [
+    {
+      name: 'Engorda',
+      startDay: 0,
+      endDay: 120,
+      targetWeightG: 800,
+      objectives: ['Chegar a 800 g'],
+      managementActions: ['Fazer despesca parcial no dia 60'],
+    },
+  ],
+  feedingProgram: [
+    {
+      weightRangeG: '100-300',
+      feedRatePctBiomass: 3,
+      mealsPerDay: 3,
+      pelletSizeMm: '4-6',
+      crudeProteinPct: 32,
+      notes: 'Reduza o trato em dias nublados.',
+    },
+  ],
+  waterQualityMonitoring: [
+    {
+      parameter: 'dissolved_oxygen',
+      unit: 'mg/L',
+      frequency: '2 vezes ao dia',
+      idealMin: 5,
+      idealMax: null,
+      criticalThreshold: 'Abaixo de 3 mg/L',
+      correctiveAction: 'Ligue os aeradores e suspenda o trato.',
+    },
+  ],
+  biometryPlan: {
+    frequencyDays: 15,
+    sampleSize: '5% do lote',
+    procedure: 'Use rede e balança.',
+    feedAdjustmentRule: 'Recalcule a ração após cada biometria.',
+  },
+  healthBiosecurity: {
+    pondPreparation: [],
+    acclimation: '',
+    prophylaxis: ['Desinfete os utensílios'],
+    warningSigns: ['Natação errática'],
+    mortalityProtocol: 'Retire e registre os animais mortos.',
+  },
+  harvestPlan: {
+    estimatedDate: '2027-04-17',
+    fastingHours: 24,
+    procedure: ['Baixe o nível do viveiro'],
+    postHarvest: ['Faça a secagem'],
+  },
+  kpis: [{ name: 'Sobrevivência', target: '≥ 90%', alertCondition: 'Abaixo de 85%' }],
+  risks: [
+    { description: 'Furto', severity: 'low', action: 'Faça rondas.' },
+    { description: 'Queda de oxigênio', severity: 'critical', action: 'Monitore à noite.' },
+  ],
+  assumptions: ['Temperatura média de 28 °C'],
+  technicalWarnings: ['A densidade prevista passa do limite.'],
+  disclaimer: 'Este plano não substitui um responsável técnico.',
+};
+
+export const apiPlanFixture: ApiManagementPlan = {
+  id: 'plan-1',
+  version: 2,
+  status: 'draft',
+  isInProgress: false,
+  requiresAttention: false,
+  failureReason: null,
+  generatedBy: 'ai',
+  aiModelVersion: 'modelo-x',
+  promptVersion: 'v3',
+  requestedBy: 'u1',
+  reviewedBy: null,
+  reviewedAt: null,
+  rejectionReason: null,
+  createdAt: '2026-12-18 12:00:00',
+  updatedAt: '2026-12-18 12:01:00',
+  batch: { id: 'b1', name: 'Lote 01' },
+  tank: { id: 't1', name: 'Tanque 01' },
+  species: { id: 's1', name: 'Tilápia' },
+  items: [],
+  content: contentFixture,
+  calculatedDraft: draftFixture,
+};

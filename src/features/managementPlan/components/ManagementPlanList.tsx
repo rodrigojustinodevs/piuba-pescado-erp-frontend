@@ -1,52 +1,69 @@
 'use client';
 
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import type { ManagementPlan } from '../types';
-import { ManagementPlanStatusBadge } from './ManagementPlanStatusBadge';
+import { fmtServerDateTime, versionLabel } from '../utils/planFormat';
 import { ManagementPlanDetailPanel } from './ManagementPlanDetailPanel';
-import { formatDateTime } from '@/features/batch/utils/format';
+import { ManagementPlanStatusBadge } from './ManagementPlanStatusBadge';
 
-export function ManagementPlanList({ plans }: Readonly<{ plans: ManagementPlan[] }>) {
-  const [expandedId, setExpandedId] = useState<string | null>(plans[0]?.id ?? null);
+type ManagementPlanListProps = {
+  plans: ManagementPlan[];
+  openId: string | null;
+  onOpenChange: (id: string | null) => void;
+  regenerateAction?: ReactNode;
+};
 
+export function ManagementPlanList({
+  plans,
+  openId,
+  onOpenChange,
+  regenerateAction,
+}: Readonly<ManagementPlanListProps>) {
   if (plans.length === 0) {
     return (
       <p className="text-sm text-slate-500">Nenhum plano de manejo gerado para este lote ainda.</p>
     );
   }
 
+  const activePlan = plans.find((plan) => plan.status === 'approved');
+
   return (
-    <div className="space-y-3">
+    <ul className="space-y-3">
       {plans.map((plan) => {
-        const isExpanded = expandedId === plan.id;
+        const isOpen = openId === plan.id;
+        const panelId = `management-plan-${plan.id}`;
         return (
-          <div
-            key={plan.id}
-            className="rounded-xl border border-slate-200 bg-white overflow-hidden"
-          >
+          <li key={plan.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <button
               type="button"
-              onClick={() => setExpandedId(isExpanded ? null : plan.id)}
-              className="flex w-full items-center justify-between gap-4 p-4 text-left hover:bg-slate-50 transition"
+              aria-expanded={isOpen}
+              aria-controls={isOpen ? panelId : undefined}
+              onClick={() => onOpenChange(isOpen ? null : plan.id)}
+              className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-2 p-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             >
-              <div className="flex items-center gap-3">
+              <span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-sm font-semibold text-[#0F172A]">{versionLabel(plan)}</span>
                 <ManagementPlanStatusBadge status={plan.status} />
-                <span className="text-sm text-slate-600">
-                  Gerado em {formatDateTime(plan.createdAt)}
+                <span className="text-sm tabular-nums text-slate-600">
+                  {fmtServerDateTime(plan.createdAt)}
                 </span>
-              </div>
-              <span className="text-sm font-medium text-[#0EA5A4]">
-                {isExpanded ? 'Ocultar detalhes' : 'Ver detalhes'}
+              </span>
+              <span className="text-sm font-medium text-teal-700">
+                {isOpen ? 'Ocultar detalhes' : 'Ver detalhes'}
               </span>
             </button>
-            {isExpanded && (
-              <div className="border-t border-slate-200 p-4">
-                <ManagementPlanDetailPanel plan={plan} />
+            {isOpen ? (
+              <div id={panelId} className="border-t border-slate-200 p-4">
+                <ManagementPlanDetailPanel
+                  plan={plan}
+                  activePlan={activePlan}
+                  regenerateAction={regenerateAction}
+                />
               </div>
-            )}
-          </div>
+            ) : null}
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }

@@ -13,7 +13,7 @@ export function ManagementPlanItemsTable({ items }: Readonly<{ items: Management
       {groups.map((group) => (
         <div key={group.category}>
           <h3 className="text-sm font-semibold text-[#0F172A] mb-2">{group.label}</h3>
-          <div className="overflow-hidden rounded-lg border border-slate-200">
+          <div className="overflow-x-auto rounded-lg border border-slate-200">
             <table className="w-full text-sm">
               <thead className="bg-slate-50">
                 <tr>

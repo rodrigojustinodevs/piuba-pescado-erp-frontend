@@ -1,4 +1,5 @@
 import type {
+  GenerateManagementPlanInput,
   ManagementPlan,
   ManagementPlanListParams,
   ManagementPlanListResponse,
@@ -29,10 +30,10 @@ export const managementPlanService = {
     return browserHttpClient.get<ManagementPlan>(`/api/company/management-plan/${id}`);
   },
 
-  async generate(batchId: string): Promise<ManagementPlan> {
+  async generate(batchId: string, input: GenerateManagementPlanInput): Promise<ManagementPlan> {
     return browserHttpClient.post<ManagementPlan>(
       `/api/company/batches/${batchId}/management-plan/generate`,
-      {},
+      input,
     );
   },
 

@@ -68,7 +68,7 @@ export interface TextInputProps
   /**
    * Tipo do input (text, email, password, etc.)
    */
-  type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'search';
+  type?: 'text' | 'email' | 'password' | 'tel' | 'url' | 'search' | 'date';
 }
 
 /** Atributos nativos de input controlados pelos componentes do design system. */

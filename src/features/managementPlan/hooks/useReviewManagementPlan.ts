@@ -13,8 +13,8 @@ export function useReviewManagementPlan() {
   return useMutation({
     mutationFn: (data: ReviewManagementPlanData) => managementPlanService.review(data),
     onSuccess: (_plan, variables) => {
-      queryClient.invalidateQueries({ queryKey: ['managementPlans', 'list'] });
-      queryClient.invalidateQueries({ queryKey: ['managementPlans', 'detail', variables.id] });
+      // Tudo, e não só este plano: aprovar um muda o que estava em vigor para `superseded`.
+      void queryClient.invalidateQueries({ queryKey: ['managementPlans'] });
       showSuccess(
         variables.decision === 'approved' ? 'Plano aprovado com sucesso!' : 'Plano rejeitado.',
       );

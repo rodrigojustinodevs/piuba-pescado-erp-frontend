@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { reviewManagementPlanSchema, type ReviewManagementPlanFormData } from '../schemas';
 import { useReviewManagementPlan } from '../hooks/useReviewManagementPlan';
+import type { ManagementPlan } from '../types';
 import { useAlertModal } from '@/shared/components/AlertModal';
 import {
   Dialog,
@@ -88,16 +89,22 @@ export function ReviewManagementPlanModal({
   );
 }
 
-export function useApproveManagementPlan(planId: string) {
+/** `activePlan`: plano em vigor, que a aprovação substitui. */
+export function useApproveManagementPlan(planId: string, activePlan?: ManagementPlan) {
   const reviewManagementPlan = useReviewManagementPlan();
   const { showSuccess: showConfirm } = useAlertModal();
 
   return {
     isPending: reviewManagementPlan.isPending,
     approve: () => {
+      const replaced =
+        activePlan &&
+        (activePlan.version === null
+          ? ' O plano em vigor deixará de valer.'
+          : ` A versão ${activePlan.version} deixará de valer.`);
       showConfirm(
         'Aprovar plano de manejo',
-        'Tem certeza que deseja aprovar este plano de manejo?',
+        `Tem certeza que deseja aprovar este plano de manejo?${replaced ?? ''}`,
         'Sim, Aprovar',
         () => reviewManagementPlan.mutate({ id: planId, decision: 'approved' }),
       );

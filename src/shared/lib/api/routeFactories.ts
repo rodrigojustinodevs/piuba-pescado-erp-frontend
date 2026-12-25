@@ -143,35 +143,6 @@ export function createDetailDeleteJsonHandler<
   );
 }
 
-export type DetailPostConfig<TApi, TParams extends Record<string, string>> = {
-  backendPathBuilder: (params: TParams) => string;
-  context: string;
-  mapResponse?: (data: TApi) => unknown;
-};
-
-/** POST sem corpo útil (ex.: cancelar recurso) com path dinâmico por `params`. */
-export function createDetailPostHandler<
-  TApi,
-  TParams extends Record<string, string> = Record<string, string>,
->(config: DetailPostConfig<TApi, TParams>) {
-  const handler = withErrorHandling(async function POST(
-    _req: Request,
-    routeContext: ParamsContext<TParams>,
-  ) {
-    const params = await routeContext.params;
-    const data = await serverHttpClient.request<TApi>(config.backendPathBuilder(params), {
-      method: 'POST',
-      body: JSON.stringify({}),
-    });
-    const responseData = config.mapResponse ? config.mapResponse(data) : data;
-    return successResponse(responseData, 200);
-  }, config.context);
-
-  return withAuthGuard(async (_auth, req: Request, routeContext: ParamsContext<TParams>) =>
-    handler(req, routeContext),
-  );
-}
-
 export type UpsertMethod = 'POST' | 'PUT';
 
 export type UpsertConfig<TApi, TBody> = {
