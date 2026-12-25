@@ -1,0 +1,139 @@
+1
+00:00:00,500 --> 00:00:03,439
+Produzir bem é metade do trabalho.
+
+2
+00:00:03,489 --> 00:00:06,955
+A outra metade é saber se a conta fecha.
+
+3
+00:00:07,005 --> 00:00:12,142
+No financeiro, você registra
+o que entra, o que sai e o que
+
+4
+00:00:12,192 --> 00:00:14,164
+ainda está para vencer.
+
+5
+00:00:17,214 --> 00:00:19,251
+Tudo começa pelas categorias.
+
+6
+00:00:19,301 --> 00:00:24,575
+Elas separam receitas, despesas e
+investimentos, e é por elas que você vai
+
+7
+00:00:24,625 --> 00:00:27,021
+entender para onde vai o dinheiro.
+
+8
+00:00:32,071 --> 00:00:37,444
+Clique em Nova Categoria. O tipo é
+Despesa e o nome é Energia elétrica.
+
+9
+00:00:37,494 --> 00:00:39,736
+Clique em Cadastrar categoria.
+
+10
+00:00:49,786 --> 00:00:51,895
+Agora, Transações financeiras.
+
+11
+00:00:51,945 --> 00:00:56,141
+No alto estão os valores a
+receber, a pagar e os atrasados.
+
+12
+00:00:56,191 --> 00:00:59,164
+As abas separam os lançamentos por status.
+
+13
+00:01:04,214 --> 00:01:06,017
+Clique em Nova Transação.
+
+14
+00:01:06,067 --> 00:01:11,353
+O tipo é Despesa e o status é Pendente,
+porque a conta ainda vai vencer.
+
+15
+00:01:11,403 --> 00:01:16,690
+Escolha a categoria Energia elétrica,
+informe mil oitocentos e cinquenta
+
+16
+00:01:16,740 --> 00:01:18,839
+reais e a data de vencimento.
+
+17
+00:01:18,889 --> 00:01:21,655
+Na descrição, escreva do que se trata.
+
+18
+00:01:21,705 --> 00:01:23,879
+Clique em Cadastrar transação.
+
+19
+00:01:41,929 --> 00:01:45,187
+Quando pagar, abra o lançamento em Editar.
+
+20
+00:01:45,237 --> 00:01:50,072
+Mude o status para Pago, informe
+a forma e a data de pagamento
+
+21
+00:01:50,122 --> 00:01:52,593
+e clique em Atualizar transação.
+
+22
+00:02:04,643 --> 00:02:07,643
+Lembra da compra de ração? Lance também:
+
+23
+00:02:07,693 --> 00:02:12,370
+despesa, categoria Compra de
+ração, oito mil e duzentos reais,
+
+24
+00:02:12,420 --> 00:02:17,021
+já paga por PIX. Assim o custo
+entra no resultado da fazenda.
+
+25
+00:02:32,071 --> 00:02:35,970
+Cada lançamento precisa de
+uma categoria do mesmo tipo:
+
+26
+00:02:36,020 --> 00:02:38,913
+despesa com despesa, receita com receita.
+
+27
+00:02:38,963 --> 00:02:40,636
+E as vendas ajudam você:
+
+28
+00:02:40,686 --> 00:02:44,370
+quando uma venda tem categoria
+financeira, a conta a
+
+29
+00:02:44,420 --> 00:02:46,164
+receber é criada sozinha.
+
+30
+00:02:51,214 --> 00:02:56,310
+Você organizou as categorias, lançou
+despesas e registrou um pagamento.
+
+31
+00:02:56,360 --> 00:02:59,282
+No próximo vídeo, vamos ver o outro lado:
+
+32
+00:02:59,332 --> 00:03:01,021
+os clientes e as vendas.

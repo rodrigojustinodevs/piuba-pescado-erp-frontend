@@ -1,0 +1,145 @@
+1
+00:00:00,500 --> 00:00:05,909
+Ficar sem ração no meio do ciclo
+é um problema que dá para evitar.
+
+2
+00:00:05,959 --> 00:00:12,029
+Com os insumos cadastrados e as
+movimentações registradas, você sabe o que
+
+3
+00:00:12,079 --> 00:00:14,593
+tem, onde está e para onde foi.
+
+4
+00:00:17,643 --> 00:00:21,021
+Em Insumos e Estoque,
+abra Insumos e Produtos.
+
+5
+00:00:21,071 --> 00:00:26,239
+Aqui ficam as rações, os probióticos,
+os medicamentos, as embalagens e
+
+6
+00:00:26,289 --> 00:00:31,307
+também o que você vende. Dá para
+filtrar por categoria e por status.
+
+7
+00:00:37,357 --> 00:00:43,139
+Clique em Novo Item. O código é PRO-01
+e o nome é Probiótico para água.
+
+8
+00:00:43,189 --> 00:00:47,164
+Escolha a categoria
+Probiótico e a unidade quilo.
+
+9
+00:01:00,214 --> 00:01:04,133
+Informe o custo, o estoque
+atual e o estoque mínimo.
+
+10
+00:01:04,183 --> 00:01:09,170
+O mínimo ajuda a enxergar, na
+lista, os itens que pedem reposição.
+
+11
+00:01:09,220 --> 00:01:11,307
+Clique em Cadastrar produto.
+
+12
+00:01:21,357 --> 00:01:25,729
+Em Estoques, você cadastra os
+lugares onde guarda as coisas:
+
+13
+00:01:25,779 --> 00:01:29,118
+armazém, câmara fria,
+silo, depósito ou campo.
+
+14
+00:01:29,168 --> 00:01:34,572
+Clique em Novo Local, preencha o código,
+o nome, o tipo, a localização e o
+
+15
+00:01:34,622 --> 00:01:37,593
+responsável, e clique em Cadastrar local.
+
+16
+00:01:53,643 --> 00:01:59,349
+Para lançar o que entrou, abra o
+menu do local e clique em Movimentar.
+
+17
+00:01:59,399 --> 00:02:05,433
+O tipo é Entrada, o insumo é o probiótico,
+a quantidade é quarenta quilos.
+
+18
+00:02:05,483 --> 00:02:07,736
+Escreva o motivo e registre.
+
+19
+00:02:20,786 --> 00:02:24,874
+Agora uma saída: cinco quilos
+aplicados no Viveiro 02.
+
+20
+00:02:24,924 --> 00:02:30,161
+Repare que o sistema mostra o saldo
+do local antes de você confirmar.
+
+21
+00:02:30,211 --> 00:02:32,307
+Ficam trinta e cinco quilos.
+
+22
+00:02:43,357 --> 00:02:48,312
+Em Movimentações de estoque está o
+histórico das compras recebidas e da
+
+23
+00:02:48,362 --> 00:02:50,215
+ração usada na alimentação.
+
+24
+00:02:50,265 --> 00:02:54,021
+A coluna Referência mostra
+de onde veio cada registro.
+
+25
+00:03:01,071 --> 00:03:06,662
+Guarde esta ideia: quando você recebe
+uma compra, o insumo entra no estoque.
+
+26
+00:03:06,712 --> 00:03:09,704
+Quando registra uma alimentação, ele sai.
+
+27
+00:03:09,754 --> 00:03:13,341
+O saldo desse fluxo está
+no Relatório de Estoque.
+
+28
+00:03:13,391 --> 00:03:18,164
+Já o botão Movimentar controla o
+que está guardado em cada local.
+
+29
+00:03:22,214 --> 00:03:26,651
+Você cadastrou um insumo, criou um
+local e registrou movimentações.
+
+30
+00:03:26,701 --> 00:03:29,196
+No próximo vídeo, vamos comprar ração:
+
+31
+00:03:29,246 --> 00:03:30,736
+do pedido ao pagamento.

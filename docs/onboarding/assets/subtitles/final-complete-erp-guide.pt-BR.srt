@@ -1,0 +1,462 @@
+1
+00:00:00,500 --> 00:00:03,682
+Toda fazenda de peixes conta uma história.
+
+2
+00:00:03,732 --> 00:00:08,300
+Ela começa com um tanque vazio
+e termina com o peixe vendido
+
+3
+00:00:08,350 --> 00:00:13,457
+e as contas fechadas. No meio do
+caminho, são centenas de decisões.
+
+4
+00:00:13,507 --> 00:00:18,998
+Hoje você vai acompanhar um ciclo
+completo na Fazenda Modelo Piuba e ver
+
+5
+00:00:19,048 --> 00:00:22,307
+como cada registro
+ajuda no passo seguinte.
+
+6
+00:00:26,357 --> 00:00:31,085
+Para contar cinco meses em
+poucos minutos, vamos usar quatro
+
+7
+00:00:31,135 --> 00:00:33,155
+lotes em fases diferentes:
+
+8
+00:00:33,205 --> 00:00:39,047
+um que está começando, um que sai do
+berçário, um no meio do crescimento e
+
+9
+00:00:39,097 --> 00:00:40,879
+um pronto para a venda.
+
+10
+00:00:45,929 --> 00:00:48,321
+Tudo começa com a casa em ordem.
+
+11
+00:00:48,371 --> 00:00:52,290
+Em Configurações, a empresa
+tem os dados conferidos.
+
+12
+00:00:52,340 --> 00:00:55,495
+Em Usuários, cada pessoa tem o seu perfil.
+
+13
+00:00:55,545 --> 00:00:59,082
+Lia Fontes, que trabalha
+no campo, é Operadora:
+
+14
+00:00:59,132 --> 00:01:02,593
+registra a rotina, mas
+não mexe no financeiro.
+
+15
+00:01:11,643 --> 00:01:14,449
+Com a equipe pronta, vem a estrutura.
+
+16
+00:01:14,499 --> 00:01:18,925
+Cadastramos o Viveiro 05, um
+tanque de terra com um milhão
+
+17
+00:01:18,975 --> 00:01:20,778
+e oitocentos mil litros.
+
+18
+00:01:20,828 --> 00:01:26,258
+Essa capacidade vai servir, mais
+adiante, para o sistema calcular se há
+
+19
+00:01:26,308 --> 00:01:27,879
+peixe demais na água.
+
+20
+00:01:40,929 --> 00:01:43,284
+O tanque está livre e pronto.
+
+21
+00:01:43,334 --> 00:01:46,602
+Agora criamos o lote que vai morar nele:
+
+22
+00:01:46,652 --> 00:01:49,837
+TIL-04, oito mil tilápias para engorda.
+
+23
+00:01:49,887 --> 00:01:54,648
+A partir daqui, a ração, as
+pesagens e as perdas vão ficar
+
+24
+00:01:54,698 --> 00:01:56,307
+ligadas a esse nome.
+
+25
+00:02:10,357 --> 00:02:15,093
+Os alevinos chegaram. No povoamento,
+registramos a entrada na água:
+
+26
+00:02:15,143 --> 00:02:17,950
+oito mil peixes, com trinta gramas cada.
+
+27
+00:02:18,000 --> 00:02:21,593
+São duzentos e quarenta
+quilos de biomassa inicial.
+
+28
+00:02:21,643 --> 00:02:24,879
+É o ponto de partida
+para medir o crescimento.
+
+29
+00:02:36,929 --> 00:02:38,505
+Vamos avançar no tempo.
+
+30
+00:02:38,555 --> 00:02:43,738
+Este é o TIL-02, que passou pelas
+mesmas etapas há quase três meses e está
+
+31
+00:02:43,788 --> 00:02:48,405
+em pleno crescimento. A rotina
+dele tem três registros principais:
+
+32
+00:02:48,455 --> 00:02:51,021
+alimentação, biometria e mortalidade.
+
+33
+00:02:58,071 --> 00:03:02,559
+Todo dia tem ração. Lia registra
+setenta quilos para o lote.
+
+34
+00:03:02,609 --> 00:03:08,307
+O sistema mostra a quantidade recomendada
+e, ao salvar, dá baixa no estoque.
+
+35
+00:03:08,357 --> 00:03:12,164
+Uma única tela atende à
+produção e ao almoxarifado.
+
+36
+00:03:26,214 --> 00:03:28,183
+Essa ração está virando peso?
+
+37
+00:03:28,233 --> 00:03:33,057
+A biometria responde. Trinta peixes
+pesaram dez mil e duzentos gramas:
+
+38
+00:03:33,107 --> 00:03:35,563
+trezentos e quarenta gramas cada um.
+
+39
+00:03:35,613 --> 00:03:40,716
+O sistema cruza esse resultado com a
+ração do período, calcula a conversão
+
+40
+00:03:40,766 --> 00:03:45,450
+alimentar e atualiza a quantidade
+recomendada para os próximos dias.
+
+41
+00:03:59,500 --> 00:04:03,382
+Depois da pesagem, vinte
+e cinco peixes morreram.
+
+42
+00:04:03,432 --> 00:04:08,035
+Ninguém gosta de fazer esse
+registro, mas ele é essencial.
+
+43
+00:04:08,085 --> 00:04:13,892
+O lote passa a ter sete mil oitocentos
+e vinte e cinco peixes vivos, e as
+
+44
+00:04:13,942 --> 00:04:17,021
+próximas contas já usam o número certo.
+
+45
+00:04:29,071 --> 00:04:33,405
+No mesmo viveiro, a medição
+da água mostra um problema.
+
+46
+00:04:33,455 --> 00:04:37,948
+O oxigênio está em três vírgula
+oito, e o mínimo é cinco.
+
+47
+00:04:37,998 --> 00:04:43,766
+O sistema abre um alerta crítico, que
+aparece no sino para toda a equipe.
+
+48
+00:04:43,816 --> 00:04:49,584
+Os aeradores são ligados, uma nova
+medição mostra cinco vírgula nove, e o
+
+49
+00:04:49,634 --> 00:04:51,736
+alerta é encerrado sozinho.
+
+50
+00:05:07,786 --> 00:05:12,107
+Com tanto peixe crescendo,
+a ração vai embora depressa.
+
+51
+00:05:12,157 --> 00:05:17,828
+O Relatório de Estoque mostra o saldo
+e por quantos dias ele ainda dura.
+
+52
+00:05:17,878 --> 00:05:19,736
+Está na hora de comprar.
+
+53
+00:05:28,786 --> 00:05:34,398
+O pedido é de dois mil quilos, por
+oito mil e duzentos reais com o frete.
+
+54
+00:05:34,448 --> 00:05:40,294
+A entrega acontece em duas viagens, e
+cada recebimento soma no mesmo estoque
+
+55
+00:05:40,344 --> 00:05:45,879
+que a alimentação consome. O pagamento
+também fica registrado na compra.
+
+56
+00:06:03,929 --> 00:06:07,014
+Enquanto isso, o berçário ficou pequeno.
+
+57
+00:06:07,064 --> 00:06:10,934
+Metade do lote BER-03
+cresceu e precisa de espaço.
+
+58
+00:06:10,984 --> 00:06:14,541
+Transferimos dez mil
+peixes para o Viveiro 03.
+
+59
+00:06:14,591 --> 00:06:20,499
+A lista de lotes passa a mostrar as
+duas partes, e a
+
+60
+00:06:20,549 --> 00:06:23,164
+origem fica guardada no histórico.
+
+61
+00:06:37,214 --> 00:06:38,997
+Chegamos ao fim do ciclo.
+
+62
+00:06:39,047 --> 00:06:44,348
+O lote TIL-01 completou cinco meses,
+com peixes de oitocentos e cinquenta
+
+63
+00:06:44,398 --> 00:06:45,521
+gramas em média.
+
+64
+00:06:45,571 --> 00:06:50,433
+Registramos uma despesca parcial
+de quatro mil peixes, separados em
+
+65
+00:06:50,483 --> 00:06:55,052
+pequenos, médios e grandes. São
+três mil e quatrocentos quilos.
+
+66
+00:06:55,102 --> 00:06:59,450
+O resumo já mostra a receita
+estimada e o lucro da operação.
+
+67
+00:07:19,500 --> 00:07:21,769
+Esse peixe tem destino certo.
+
+68
+00:07:21,819 --> 00:07:27,686
+A Peixaria Mar do Sertão comprou os
+três mil e quatrocentos quilos, a nove
+
+69
+00:07:27,736 --> 00:07:33,602
+reais e cinquenta o quilo. A venda
+aponta para o lote e para o povoamento.
+
+70
+00:07:33,652 --> 00:07:39,040
+Assim, você sabe de qual viveiro
+saiu o peixe que o cliente recebeu.
+
+71
+00:07:39,090 --> 00:07:40,879
+Isso é rastreabilidade.
+
+72
+00:07:58,929 --> 00:08:04,311
+Quando o restante também estiver vendido,
+a despesca total encerra o ciclo.
+
+73
+00:08:04,361 --> 00:08:09,164
+O lote fica como Finalizado, e o
+viveiro está livre para recomeçar.
+
+74
+00:08:17,214 --> 00:08:21,336
+No Financeiro, a venda já
+criou a conta a receber:
+
+75
+00:08:21,386 --> 00:08:24,340
+trinta e dois mil e trezentos reais.
+
+76
+00:08:24,390 --> 00:08:29,513
+As despesas, como a ração e a
+energia, são lançadas aqui, cada
+
+77
+00:08:29,563 --> 00:08:31,265
+uma na sua categoria.
+
+78
+00:08:31,315 --> 00:08:36,021
+Quando o cliente paga, basta
+atualizar o status e a data.
+
+79
+00:08:49,071 --> 00:08:51,742
+E agora, a pergunta que importa:
+
+80
+00:08:51,792 --> 00:08:52,847
+valeu a pena?
+
+81
+00:08:52,897 --> 00:08:59,307
+O Relatório de Produção junta o que foi
+registrado e mostra a sobrevivência,
+
+82
+00:08:59,357 --> 00:09:03,982
+a conversão alimentar e o
+custo por quilo de cada lote.
+
+83
+00:09:04,032 --> 00:09:09,593
+É aqui que você compara um ciclo
+com o outro e decide o que mudar.
+
+84
+00:09:21,643 --> 00:09:26,304
+O Relatório Financeiro mostra
+o que entrou, o que saiu e o
+
+85
+00:09:26,354 --> 00:09:28,254
+que ainda está previsto.
+
+86
+00:09:28,304 --> 00:09:34,021
+E o de Viveiros aponta os tanques
+ociosos, prontos para o próximo lote.
+
+87
+00:09:46,071 --> 00:09:49,069
+Repare no caminho que a informação fez.
+
+88
+00:09:49,119 --> 00:09:53,837
+O tanque recebeu o lote. O
+povoamento deu o ponto de partida.
+
+89
+00:09:53,887 --> 00:09:57,666
+A alimentação baixou o
+estoque, e a compra repôs.
+
+90
+00:09:57,716 --> 00:09:59,854
+A biometria ajustou a ração.
+
+91
+00:09:59,904 --> 00:10:02,589
+A mortalidade corrigiu a população.
+
+92
+00:10:02,639 --> 00:10:05,090
+A venda gerou a conta a receber.
+
+93
+00:10:05,140 --> 00:10:07,747
+E tudo isso chegou aos relatórios.
+
+94
+00:10:07,797 --> 00:10:12,593
+Cada dado foi registrado uma
+vez, no momento em que aconteceu.
+
+95
+00:10:22,643 --> 00:10:24,258
+Este é o Piuba Pescados:
+
+96
+00:10:24,308 --> 00:10:28,005
+uma plataforma integrada
+para a gestão da sua fazenda.
+
+97
+00:10:28,055 --> 00:10:33,209
+Controle do que acontece em cada viveiro,
+rastreabilidade do berçário até o
+
+98
+00:10:33,259 --> 00:10:36,748
+cliente e informação
+confiável para tomar decisões.
+
+99
+00:10:36,798 --> 00:10:41,397
+Para aprender cada etapa com calma,
+assista aos vídeos dos módulos.
+
+100
+00:10:41,447 --> 00:10:44,450
+Comece pelo primeiro
+tanque, e bom trabalho.

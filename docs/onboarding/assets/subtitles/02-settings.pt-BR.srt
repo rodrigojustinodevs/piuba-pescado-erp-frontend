@@ -1,0 +1,165 @@
+1
+00:00:00,500 --> 00:00:04,248
+Antes de lançar a produção,
+vale arrumar a casa.
+
+2
+00:00:04,298 --> 00:00:09,707
+Com os dados da empresa corretos e
+cada pessoa com o acesso certo, os
+
+3
+00:00:09,757 --> 00:00:13,584
+registros ficam organizados
+desde o primeiro dia.
+
+4
+00:00:13,634 --> 00:00:15,879
+É isso que vamos fazer agora.
+
+5
+00:00:18,929 --> 00:00:22,236
+No menu Administração,
+clique em Configurações.
+
+6
+00:00:22,286 --> 00:00:26,950
+A aba Geral reúne os dados da
+organização e as unidades de medida.
+
+7
+00:00:27,000 --> 00:00:29,593
+A aba Notificações trata dos alertas.
+
+8
+00:00:34,643 --> 00:00:38,958
+Confira o nome fantasia, o
+CNPJ, o e-mail e o telefone.
+
+9
+00:00:39,008 --> 00:00:42,767
+Esses dados aparecem em
+relatórios e documentos.
+
+10
+00:00:42,817 --> 00:00:47,450
+Veja também o fuso horário, o
+formato de data e o endereço.
+
+11
+00:00:57,500 --> 00:01:00,927
+Em Unidades de medida,
+você escolhe como quer ver
+
+12
+00:01:00,977 --> 00:01:04,900
+peso, volume e temperatura.
+Isso muda apenas a exibição.
+
+13
+00:01:04,950 --> 00:01:08,164
+Os valores já registrados
+continuam os mesmos.
+
+14
+00:01:14,214 --> 00:01:17,160
+Quando terminar, clique
+em Salvar alterações.
+
+15
+00:01:17,210 --> 00:01:21,021
+O botão só fica disponível
+quando existe algo para salvar.
+
+16
+00:01:26,071 --> 00:01:29,696
+Na aba Notificações, cada
+linha é um tipo de alerta:
+
+17
+00:01:29,746 --> 00:01:33,371
+oxigênio, amônia, mortalidade,
+alimentação e outros.
+
+18
+00:01:33,421 --> 00:01:36,904
+Deixe ativo o que a sua
+equipe precisa acompanhar.
+
+19
+00:01:36,954 --> 00:01:39,307
+Um tipo desligado não gera alerta.
+
+20
+00:01:46,357 --> 00:01:50,164
+Agora, a equipe. Em Usuários,
+clique em Novo Usuário.
+
+21
+00:01:55,214 --> 00:01:59,450
+Vamos cadastrar Lia Fontes, que
+faz os lançamentos no campo.
+
+22
+00:01:59,500 --> 00:02:01,593
+Preencha nome, e-mail e cargo.
+
+23
+00:02:01,643 --> 00:02:04,307
+Em Perfil de acesso, escolha Operador.
+
+24
+00:02:04,357 --> 00:02:07,593
+Confirme o status Ativo
+e clique em Cadastrar.
+
+25
+00:02:21,643 --> 00:02:23,977
+A pessoa já aparece na lista.
+
+26
+00:02:24,027 --> 00:02:29,898
+Para o primeiro acesso, ela entra na
+tela de login, clica em "Esqueceu a
+
+27
+00:02:29,948 --> 00:02:32,611
+senha?" e define a própria senha.
+
+28
+00:02:32,661 --> 00:02:35,736
+Se a função mudar, use Alterar perfil.
+
+29
+00:02:40,786 --> 00:02:43,106
+O Operador registra o dia a dia.
+
+30
+00:02:43,156 --> 00:02:47,551
+O Gerente também corrige
+lançamentos e acompanha relatórios.
+
+31
+00:02:47,601 --> 00:02:51,254
+O Administrador cuida de
+usuários e do financeiro.
+
+32
+00:02:51,304 --> 00:02:55,180
+E o Administrador da empresa
+altera as configurações.
+
+33
+00:02:55,230 --> 00:02:58,736
+Dê a cada pessoa só o
+acesso de que ela precisa.
+
+34
+00:03:02,786 --> 00:03:06,224
+Empresa conferida, alertas
+escolhidos e equipe cadastrada.
+
+35
+00:03:06,274 --> 00:03:09,593
+No próximo vídeo, vamos
+cadastrar os tanques da fazenda.

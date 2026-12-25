@@ -1,0 +1,118 @@
+1
+00:00:00,500 --> 00:00:04,383
+Ninguém consegue olhar todos
+os viveiros o tempo todo.
+
+2
+00:00:04,433 --> 00:00:07,806
+Os alertas fazem parte
+desse trabalho por você:
+
+3
+00:00:07,856 --> 00:00:11,593
+quando um registro sai do
+esperado, o sistema avisa.
+
+4
+00:00:14,643 --> 00:00:18,731
+O número no sino mostra quantos
+alertas estão pendentes.
+
+5
+00:00:18,781 --> 00:00:21,021
+Clique nele para abrir a lista.
+
+6
+00:00:26,071 --> 00:00:31,646
+Cada linha traz a severidade, que pode
+ser Atenção ou Crítico, a categoria,
+
+7
+00:00:31,696 --> 00:00:35,021
+a mensagem e quantas
+vezes aquilo se repetiu.
+
+8
+00:00:41,071 --> 00:00:45,994
+Este é o alerta que abrimos no
+vídeo sobre qualidade da água:
+
+9
+00:00:46,044 --> 00:00:50,723
+o oxigênio do Viveiro 02 está
+em três vírgula oito, abaixo
+
+10
+00:00:50,773 --> 00:00:56,021
+do limite de cinco. É crítico,
+então a ação precisa ser imediata.
+
+11
+00:01:01,071 --> 00:01:04,459
+A equipe ligou os
+aeradores e mediu de novo.
+
+12
+00:01:04,509 --> 00:01:09,381
+Em Qualidade da água, clique em
+Nova medição, escolha o Viveiro
+
+13
+00:01:09,431 --> 00:01:14,537
+02 e informe os valores. O oxigênio
+subiu para cinco vírgula nove.
+
+14
+00:01:14,587 --> 00:01:16,021
+Registre a medição.
+
+15
+00:01:34,071 --> 00:01:38,704
+De volta aos alertas, ele não
+está mais entre os pendentes.
+
+16
+00:01:38,754 --> 00:01:44,736
+O sistema percebeu que o valor voltou
+ao normal e encerrou o alerta sozinho.
+
+17
+00:01:51,786 --> 00:01:57,430
+Quem tem perfil de gerente também
+pode marcar um alerta como resolvido.
+
+18
+00:01:57,480 --> 00:02:00,157
+Mas isso só tira o aviso da lista.
+
+19
+00:02:00,207 --> 00:02:05,450
+Se o problema continuar, o próximo
+registro abre o alerta de novo.
+
+20
+00:02:10,500 --> 00:02:12,846
+O sistema avisa em cinco situações:
+
+21
+00:02:12,896 --> 00:02:17,776
+água fora da faixa, mortalidade alta,
+conversão alimentar acima de dois,
+
+22
+00:02:17,826 --> 00:02:22,021
+peixe demais no tanque e ração
+muito diferente da recomendada.
+
+23
+00:02:28,071 --> 00:02:31,391
+Olhe o sino no começo e no fim do dia.
+
+24
+00:02:31,441 --> 00:02:34,317
+Você já conhece todos os módulos.
+
+25
+00:02:34,367 --> 00:02:40,879
+No vídeo final, vamos juntar tudo e
+acompanhar a fazenda de ponta a ponta.

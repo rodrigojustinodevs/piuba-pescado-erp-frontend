@@ -1,0 +1,120 @@
+1
+00:00:00,500 --> 00:00:03,291
+Peixe cresce, e o tanque fica pequeno.
+
+2
+00:00:03,341 --> 00:00:08,747
+Transferir na hora certa reduz a
+lotação e ajuda o lote a se desenvolver.
+
+3
+00:00:08,797 --> 00:00:13,307
+Registrar a transferência mantém
+a história do lote completa.
+
+4
+00:00:16,357 --> 00:00:21,450
+Em Transferências, a lista mostra
+de onde o lote saiu, para onde foi,
+
+5
+00:00:21,500 --> 00:00:24,879
+quantos peixes e quantos
+quilos foram movidos.
+
+6
+00:00:29,929 --> 00:00:35,431
+Clique em Nova Transferência e escolha
+o lote BER-03, que está no berçário.
+
+7
+00:00:35,481 --> 00:00:38,021
+O tanque de origem aparece sozinho.
+
+8
+00:00:46,071 --> 00:00:48,593
+No destino, escolha o Viveiro 03.
+
+9
+00:00:48,643 --> 00:00:52,021
+A lista traz somente
+tanques sem lote ativo.
+
+10
+00:00:58,071 --> 00:01:01,822
+O campo Quantidade vem
+com o total do lote.
+
+11
+00:01:01,872 --> 00:01:06,330
+Como vamos mover só uma
+parte, troque para dez mil.
+
+12
+00:01:06,380 --> 00:01:12,164
+O peso médio é de vinte gramas, o
+que dá duzentos quilos de peixe.
+
+13
+00:01:21,214 --> 00:01:23,150
+Escolha o motivo Crescimento.
+
+14
+00:01:23,200 --> 00:01:27,737
+Em Status, Concluída quer dizer
+que os peixes já mudaram de tanque.
+
+15
+00:01:27,787 --> 00:01:32,736
+Informe quem foi responsável e escreva
+uma observação, que é obrigatória.
+
+16
+00:01:44,786 --> 00:01:48,593
+Clique em Registrar. A
+movimentação já está no histórico.
+
+17
+00:01:54,643 --> 00:01:56,972
+Agora veja a lista de lotes.
+
+18
+00:01:57,022 --> 00:01:59,351
+O BER-03 aparece duas vezes:
+
+19
+00:01:59,401 --> 00:02:04,450
+uma parte continua no berçário
+e a outra está no Viveiro 03.
+
+20
+00:02:11,500 --> 00:02:15,677
+Se a mudança ainda vai
+acontecer, use o status Agendada.
+
+21
+00:02:15,727 --> 00:02:17,489
+Ela não mexe nos peixes.
+
+22
+00:02:17,539 --> 00:02:22,849
+Depois de concluída, a transferência
+não permite mais trocar o lote, os
+
+23
+00:02:22,899 --> 00:02:24,736
+tanques nem a quantidade.
+
+24
+00:02:27,786 --> 00:02:32,917
+Você moveu parte de um lote e
+conferiu o resultado nos dois tanques.
+
+25
+00:02:32,967 --> 00:02:36,955
+No próximo vídeo, a tarefa
+mais frequente da fazenda:
+
+26
+00:02:37,005 --> 00:02:38,021
+a alimentação.
