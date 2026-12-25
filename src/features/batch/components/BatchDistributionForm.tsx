@@ -52,7 +52,7 @@ export function BatchDistributionForm({
       species: '',
       cultivation: '',
       notes: '',
-      distribution: [{ tankId: '', quantity: 1, averageWeight: 0.02 }],
+      distribution: [{ tankId: '', quantity: 1, averageWeight: 20 }],
     },
   });
 
@@ -173,7 +173,7 @@ export function BatchDistributionForm({
           <button
             type="button"
             disabled={isLoading}
-            onClick={() => append({ tankId: '', quantity: 1, averageWeight: 0.02 })}
+            onClick={() => append({ tankId: '', quantity: 1, averageWeight: 20 })}
             className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#0F172A] hover:bg-slate-50 disabled:opacity-50"
           >
             Adicionar tanque
@@ -231,7 +231,7 @@ export function BatchDistributionForm({
               </div>
               <div className="md:col-span-3">
                 <Input
-                  label="Peso médio (kg)"
+                  label="Peso médio (g)"
                   requiredIndicator
                   type="number"
                   step="0.001"

@@ -604,12 +604,12 @@ function DistributionRow({
       </div>
 
       <div className="space-y-1.5">
-        <Label className="text-xs">Peso médio (kg) *</Label>
+        <Label className="text-xs">Peso médio (g) *</Label>
         <Input
           type="number"
           min={0}
           step="0.001"
-          placeholder="0,025"
+          placeholder="25"
           disabled={isView}
           {...register(`distribution.${idx}.averageWeight`, { valueAsNumber: true })}
         />
