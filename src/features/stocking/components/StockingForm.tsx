@@ -122,7 +122,7 @@ export function StockingForm({
           />
 
           <Input
-            label="Peso médio (kg)"
+            label="Peso médio (g)"
             requiredIndicator
             type="number"
             step={0.01}

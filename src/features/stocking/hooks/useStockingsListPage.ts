@@ -3,6 +3,7 @@
 import { useCallback, useMemo } from 'react';
 import { useStockings, type UseStockingsParams } from './useStockings';
 import { useDeleteStocking } from './useDeleteStocking';
+import { stockingBiomassKg } from '../utils/biomass';
 import { useListPageState } from '@/shared/hooks/useListPageState';
 import { useAlertModal } from '@/shared/components/AlertModal';
 
@@ -35,18 +36,12 @@ export function useStockingsListPage() {
 
   const stats = useMemo(() => {
     const totalQuantity = stockings.reduce((acc, s) => acc + s.quantity, 0);
-    const totalCost = stockings.reduce((acc, s) => acc + s.quantity * s.averageWeight, 0);
-    const averageWeight =
-      stockings.length > 0
-        ? stockings.reduce((acc, s) => acc + s.averageWeight, 0) / stockings.length
-        : 0;
-    const totalBiomass = totalQuantity * averageWeight;
+    const totalBiomass = stockings.reduce((acc, s) => acc + stockingBiomassKg(s), 0);
 
     return {
       total,
       active: total,
       totalQuantity,
-      totalCost,
       totalBiomass,
     };
   }, [stockings, total]);
