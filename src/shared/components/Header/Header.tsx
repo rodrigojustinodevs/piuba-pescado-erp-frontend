@@ -13,6 +13,7 @@ import {
 } from '@/shared/components/DropdownMenu/dropdown-menu';
 import { Badge } from '@/shared/components/ui/Badge';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
+import { canSeeSettings } from '@/features/companySettings/utils/permissions';
 import Link from 'next/link';
 import { useUnreadAlertsCount } from '@/features/alert/hooks/useAlerts';
 
@@ -51,8 +52,11 @@ export function AppHeader({ onMenuClick }: HeaderProps = {}) {
       <SidebarTrigger className="-ml-1" onClick={onMenuClick} />
 
       <div className="relative ml-auto flex-1 max-w-sm">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-        <InputHeader type="search" placeholder="Buscar..." className="pl-8 h-9" />
+        <Search
+          className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <InputHeader type="search" aria-label="Buscar" placeholder="Buscar…" className="pl-8 h-9" />
       </div>
 
       <div className="flex items-center gap-2">
@@ -73,7 +77,11 @@ export function AppHeader({ onMenuClick }: HeaderProps = {}) {
             <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Perfil</DropdownMenuItem>
-            <DropdownMenuItem>Configurações</DropdownMenuItem>
+            {canSeeSettings(user?.role) ? (
+              <DropdownMenuItem asChild>
+                <Link href="/dashboard/configuracoes">Configurações</Link>
+              </DropdownMenuItem>
+            ) : null}
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => void logout()}>Sair</DropdownMenuItem>
           </DropdownMenuContent>

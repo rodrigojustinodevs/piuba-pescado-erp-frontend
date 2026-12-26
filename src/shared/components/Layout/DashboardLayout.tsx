@@ -152,7 +152,7 @@ export function DashboardLayout({
           <Header {...headerProps} />
           <BillingStatusBanner />
 
-          <div className="min-h-0 flex-1 overflow-y-auto bg-[#f9fafb]">
+          <div className="min-h-0 flex-1 overflow-y-auto bg-background">
             <div className="w-full p-4 lg:p-8">
               {companyDenied ? <CompanyAccessDenied /> : children}
             </div>
