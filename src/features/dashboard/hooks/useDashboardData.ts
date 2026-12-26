@@ -15,6 +15,7 @@ import {
   summarizeReadings,
   totalFeed,
 } from '../utils/aggregate';
+import { dailyRoutine } from '../utils/routine';
 
 /** Tamanho da amostra buscada em cada módulo (não há endpoint agregado no backend). */
 const SAMPLE_SIZE = 100;
@@ -34,8 +35,12 @@ export function useDashboardData() {
   const water = useWaterQualities({ limit: SAMPLE_SIZE });
   const feedings = useFeedings({ limit: SAMPLE_SIZE });
 
+  // O "hoje" acompanha a última busca: atualizar depois da meia-noite reinicia a rotina,
+  // mesmo que a API devolva os mesmos registros.
+  const updatedAt = Math.max(water.dataUpdatedAt, feedings.dataUpdatedAt);
+
   const data = useMemo(() => {
-    const now = new Date();
+    const now = new Date(updatedAt);
     const tankList = tanks.data?.tanks ?? [];
     const batchList = batches.data?.batches ?? [];
     const readingList = water.data?.waterQualities ?? [];
@@ -54,6 +59,7 @@ export function useDashboardData() {
       activeTanks: tankList.filter((t) => t.status === 'active').length,
       batchTotal: batches.data?.total ?? batchList.length,
       activeBatches: batchList.filter((b) => b.status === 'active').length,
+      routine: dailyRoutine(batchList, readingList, feedings.data?.feedings ?? [], now),
       ponds: pondStatuses(tankList, readingList),
       averages: summarizeReadings(readings),
       trends: {
@@ -65,7 +71,7 @@ export function useDashboardData() {
       feedTotal: totalFeed(recentFeedings),
       truncated: sampled.some(([total, loaded]) => (total ?? 0) > (loaded ?? 0)),
     };
-  }, [tanks.data, batches.data, water.data, feedings.data]);
+  }, [tanks.data, batches.data, water.data, feedings.data, updatedAt]);
 
   const queries = [tanks, batches, water, feedings];
 
@@ -74,6 +80,7 @@ export function useDashboardData() {
     status: {
       tanks: statusOf([tanks]),
       batches: statusOf([batches]),
+      routine: statusOf([batches, water, feedings], data.routine.length === 0),
       ponds: statusOf([tanks, water], data.ponds.length === 0),
       averages: statusOf([water]),
       trends: statusOf([water], data.averages.readings === 0),

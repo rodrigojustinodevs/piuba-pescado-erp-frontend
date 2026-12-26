@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Container, Fish, Plus, RefreshCw, Thermometer, Wind } from 'lucide-react';
 import { rangeLabel } from '@/features/waterQuality/utils/thresholds';
 import { Gate } from '@/shared/access/Gate';
-import { usePermission } from '@/shared/access/useRole';
+import { usePermission, useRole } from '@/shared/access/useRole';
 import {
   Metric,
   MetricStrip,
@@ -21,6 +21,7 @@ import { AlertsPanel } from './AlertsPanel';
 import { FeedPanel } from './FeedPanel';
 import { LatestReadingsPanel } from './LatestReadingsPanel';
 import { PondsPanel } from './PondsPanel';
+import { RoutinePanel } from './RoutinePanel';
 import { WaterTrendPanel } from './WaterTrendPanel';
 
 /** Valor e nota do indicador; falha do módulo não vira zero. */
@@ -37,6 +38,7 @@ function metric(status: PanelStatus, value: number | null, note: string, unit?: 
 
 export function DashboardView() {
   const { user } = useAuthContext();
+  const { role } = useRole();
   const canViewAlerts = usePermission('view-alert');
   const { data, status, isOffline, isRefreshing, refetch } = useDashboardData();
 
@@ -77,6 +79,10 @@ export function DashboardView() {
         </>
       }
     >
+      {role === 'operator' ? (
+        <RoutinePanel routine={data.routine} status={status.routine} onRetry={refetch} />
+      ) : null}
+
       <MetricStrip label="Indicadores">
         <Metric
           label="Viveiros ativos"

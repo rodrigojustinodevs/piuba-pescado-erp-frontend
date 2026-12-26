@@ -42,7 +42,13 @@ const waterQualities = [
   ),
 ];
 
-const batch = (n: number, status: string) => ({ id: `b${n}`, name: `Lote ${n}`, status });
+const batch = (n: number, status: string) => ({
+  id: `b${n}`,
+  name: `Lote ${n}`,
+  status,
+  species: 'Tilápia',
+  tank: { id: `t${n}`, name: `Viveiro ${String(n).padStart(2, '0')}` },
+});
 const feeding = (n: number, name: string, quantityProvided: number) => ({
   id: `f${n}`,
   batch: { id: `b${n}`, name },
