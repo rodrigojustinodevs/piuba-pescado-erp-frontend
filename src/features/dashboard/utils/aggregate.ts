@@ -1,5 +1,5 @@
-import type { Batch } from '@/features/batch/types';
 import type { Feeding } from '@/features/feeding/types';
+import type { Tank } from '@/features/tank/types';
 import type { Quality, WaterQuality } from '@/features/waterQuality/types';
 
 export const DASHBOARD_WINDOW_DAYS = 7;
@@ -57,36 +57,36 @@ export function summarizeReadings(readings: WaterQuality[]): ReadingsSummary {
   return { avgTemperature: average(temps), avgOxygen: average(oxygen), readings: readings.length };
 }
 
-export type DailyTemperature = { day: string; temp: number };
+export type TrendParam = 'temperature' | 'dissolvedOxygen';
+export type DailyAverage = { day: string; value: number | null };
 
 const WEEKDAY = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: '2-digit' });
 
-/** Média diária de temperatura; dias sem leitura ficam de fora (linha não inventa dados). */
-export function dailyTemperature(
+/** Média diária do parâmetro; dia sem leitura vem `null` (a linha quebra, não inventa dados). */
+export function dailyAverages(
   readings: WaterQuality[],
+  param: TrendParam,
   now: Date,
   days = DASHBOARD_WINDOW_DAYS,
-): DailyTemperature[] {
+): DailyAverage[] {
+  const dayKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
   const buckets = new Map<string, number[]>();
   for (const reading of readings) {
     const date = parseApiDate(reading.measuredAt);
-    const temp = toNumber(reading.temperature);
-    if (!date || temp === null) continue;
-    const key = `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-    buckets.set(key, [...(buckets.get(key) ?? []), temp]);
+    const value = toNumber(reading[param]);
+    if (!date || value === null) continue;
+    const bucket = buckets.get(dayKey(date));
+    if (bucket) bucket.push(value);
+    else buckets.set(dayKey(date), [value]);
   }
 
-  const series: DailyTemperature[] = [];
   const cursor = startOfWindow(now, days);
-  for (let i = 0; i < days; i += 1) {
-    const key = `${cursor.getFullYear()}-${cursor.getMonth()}-${cursor.getDate()}`;
-    const avg = average(buckets.get(key) ?? []);
-    if (avg !== null) {
-      series.push({ day: WEEKDAY.format(cursor).replace('.', ''), temp: Number(avg.toFixed(1)) });
-    }
+  return Array.from({ length: days }, () => {
+    const avg = average(buckets.get(dayKey(cursor)) ?? []);
+    const day = WEEKDAY.format(cursor).replace('.', '');
     cursor.setDate(cursor.getDate() + 1);
-  }
-  return series;
+    return { day, value: avg === null ? null : Number(avg.toFixed(1)) };
+  });
 }
 
 export type FeedByBatch = { batch: string; quantity: number };
@@ -103,12 +103,8 @@ export function feedByBatch(feedings: Feeding[], limit = 6): FeedByBatch[] {
     .slice(0, limit);
 }
 
-export type BatchStatusCount = { status: Batch['status']; count: number };
-
-export function countBatchesByStatus(batches: Batch[]): BatchStatusCount[] {
-  const counts = new Map<Batch['status'], number>();
-  for (const batch of batches) counts.set(batch.status, (counts.get(batch.status) ?? 0) + 1);
-  return [...counts.entries()].map(([status, count]) => ({ status, count }));
+export function totalFeed(feedings: Feeding[]): number {
+  return feedings.reduce((sum, f) => sum + (toNumber(f.quantityProvided) ?? 0), 0);
 }
 
 export function latestReadings(readings: WaterQuality[], limit = 5): WaterQuality[] {
@@ -120,15 +116,41 @@ export function latestReadings(readings: WaterQuality[], limit = 5): WaterQualit
     .slice(0, limit);
 }
 
-export const QUALITY_LABEL: Record<Quality, string> = {
-  excellent: 'Excelente',
-  good: 'Boa',
-  warning: 'Atenção',
-  critical: 'Crítica',
-  unknown: 'Sem classificação',
+export type PondStatus = {
+  tank: Pick<Tank, 'id' | 'name'>;
+  quality: Quality;
+  /** Leitura mais recente do viveiro; `null` quando não há nenhuma na amostra. */
+  reading: WaterQuality | null;
 };
 
-export const BATCH_STATUS_LABEL: Record<Batch['status'], string> = {
-  active: 'Ativo',
-  finished: 'Finalizado',
+/** Do que exige ação primeiro ao que está bem. */
+const QUALITY_PRIORITY: Record<Quality, number> = {
+  critical: 0,
+  warning: 1,
+  unknown: 2,
+  good: 3,
+  excellent: 4,
 };
+
+const byName = new Intl.Collator('pt-BR', { numeric: true });
+
+/** Situação de cada viveiro ativo pela última leitura, com os problemas na frente. */
+export function pondStatuses(tanks: Tank[], readings: WaterQuality[]): PondStatus[] {
+  const latest = new Map<string, WaterQuality>();
+  for (const reading of latestReadings(readings, readings.length)) {
+    const tankId = reading.tank?.id;
+    if (tankId && !latest.has(tankId)) latest.set(tankId, reading);
+  }
+  return tanks
+    .filter((tank) => tank.status === 'active')
+    .map((tank) => {
+      const reading = latest.get(tank.id) ?? null;
+      const quality = reading && reading.quality in QUALITY_PRIORITY ? reading.quality : 'unknown';
+      return { tank: { id: tank.id, name: tank.name }, quality, reading };
+    })
+    .sort(
+      (a, b) =>
+        QUALITY_PRIORITY[a.quality] - QUALITY_PRIORITY[b.quality] ||
+        byName.compare(a.tank.name, b.tank.name),
+    );
+}

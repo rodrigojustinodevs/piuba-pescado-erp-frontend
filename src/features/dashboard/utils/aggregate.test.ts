@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
-  countBatchesByStatus,
-  dailyTemperature,
+  dailyAverages,
   feedByBatch,
   filterByWindow,
   latestReadings,
   parseApiDate,
+  pondStatuses,
   summarizeReadings,
   toNumber,
+  totalFeed,
 } from './aggregate';
 
 const now = new Date('2026-11-10T15:00:00');
@@ -59,19 +60,20 @@ describe('janela, resumo e série', () => {
     expect(s.readings).toBe(3);
   });
 
-  it('retorna nulos e série vazia sem dados', () => {
+  it('retorna nulos sem dados', () => {
     expect(summarizeReadings([])).toEqual({ avgTemperature: null, avgOxygen: null, readings: 0 });
-    expect(dailyTemperature([], now)).toEqual([]);
+    expect(dailyAverages([], 'temperature', now).every((p) => p.value === null)).toBe(true);
   });
 
-  it('agrupa por dia e omite dias sem leitura', () => {
-    const series = dailyTemperature(readings.slice(0, 3), now);
-    expect(series).toHaveLength(2);
-    expect(series.map((p) => p.temp)).toEqual([26, 28]);
+  it('agrupa por dia e deixa nulo o dia sem leitura', () => {
+    const series = dailyAverages(readings.slice(0, 3), 'temperature', now);
+    expect(series.map((p) => p.value)).toEqual([null, null, null, null, 26, null, 28]);
+    const oxygen = dailyAverages(readings.slice(0, 3), 'dissolvedOxygen', now);
+    expect(oxygen.at(-1)?.value).toBe(6.9);
   });
 });
 
-describe('ração, lotes e leituras recentes', () => {
+describe('ração e leituras recentes', () => {
   it('soma ração por lote e ordena por quantidade', () => {
     const feedings = [
       { batch: { name: 'L1' }, quantityProvided: 10 },
@@ -82,19 +84,7 @@ describe('ração, lotes e leituras recentes', () => {
       { batch: 'L2', quantity: 20 },
       { batch: 'L1', quantity: 15 },
     ]);
-  });
-
-  it('conta lotes por status', () => {
-    expect(
-      countBatchesByStatus([
-        { status: 'active' },
-        { status: 'active' },
-        { status: 'finished' },
-      ] as never),
-    ).toEqual([
-      { status: 'active', count: 2 },
-      { status: 'finished', count: 1 },
-    ]);
+    expect(totalFeed(feedings)).toBe(35);
   });
 
   it('ordena leituras da mais recente para a mais antiga', () => {
@@ -103,5 +93,34 @@ describe('ração, lotes e leituras recentes', () => {
       reading('b', '2026-11-09T10:00:00', '1'),
     ];
     expect(latestReadings(list, 1).map((r) => r.id)).toEqual(['b']);
+  });
+});
+
+describe('situação dos viveiros', () => {
+  const tank = (id: string, status = 'active') => ({ id, name: `Viveiro ${id}`, status });
+  const at = (tankId: string, measuredAt: string, quality: string) => ({
+    ...reading(`${tankId}-${measuredAt}`, measuredAt, '27'),
+    quality,
+    tank: { id: tankId, name: `Viveiro ${tankId}` },
+  });
+
+  it('usa a última leitura, põe os problemas na frente e ignora inativos', () => {
+    const result = pondStatuses(
+      [tank('10'), tank('2'), tank('3'), tank('4'), tank('5', 'inactive')] as never,
+      [
+        at('2', '2026-11-09T08:00:00', 'critical'),
+        at('2', '2026-11-10T08:00:00', 'good'),
+        at('3', '2026-11-10T08:00:00', 'critical'),
+        at('10', '2026-11-10T08:00:00', 'good'),
+        at('5', '2026-11-10T08:00:00', 'critical'),
+      ] as never,
+    );
+    expect(result.map((p) => [p.tank.id, p.quality])).toEqual([
+      ['3', 'critical'],
+      ['4', 'unknown'],
+      ['2', 'good'],
+      ['10', 'good'],
+    ]);
+    expect(result[1].reading).toBeNull();
   });
 });

@@ -5,64 +5,84 @@ import { useBatches } from '@/features/batch/hooks/useBatches';
 import { useFeedings } from '@/features/feeding/hooks/useFeedings';
 import { useTanks } from '@/features/tank/hooks/useTanks';
 import { useWaterQualities } from '@/features/waterQuality/hooks/useWaterQualities';
+import type { PanelStatus } from '@/shared/components/pageTemplate';
 import {
-  countBatchesByStatus,
-  dailyTemperature,
+  dailyAverages,
   feedByBatch,
   filterByWindow,
   latestReadings,
+  pondStatuses,
   summarizeReadings,
+  totalFeed,
 } from '../utils/aggregate';
 
 /** Tamanho da amostra buscada em cada módulo (não há endpoint agregado no backend). */
 const SAMPLE_SIZE = 100;
 
+type QueryState = { isLoading: boolean; isError: boolean };
+
+/** Estado de um painel a partir das consultas de que ele depende. */
+function statusOf(queries: QueryState[], isEmpty = false): PanelStatus {
+  if (queries.some((q) => q.isError)) return 'error';
+  if (queries.some((q) => q.isLoading)) return 'loading';
+  return isEmpty ? 'empty' : 'ready';
+}
+
 export function useDashboardData() {
   const tanks = useTanks({ limit: SAMPLE_SIZE });
   const batches = useBatches({ limit: SAMPLE_SIZE });
-  const waterQualities = useWaterQualities({ limit: SAMPLE_SIZE });
+  const water = useWaterQualities({ limit: SAMPLE_SIZE });
   const feedings = useFeedings({ limit: SAMPLE_SIZE });
-
-  const queries = [tanks, batches, waterQualities, feedings];
-  const isLoading = queries.some((q) => q.isLoading);
-  const isError = queries.some((q) => q.isError);
 
   const data = useMemo(() => {
     const now = new Date();
     const tankList = tanks.data?.tanks ?? [];
-    const batchList = batches.batches;
-    const readings = filterByWindow(
-      waterQualities.data?.waterQualities ?? [],
-      (r) => r.measuredAt,
-      now,
-    );
+    const batchList = batches.data?.batches ?? [];
+    const readingList = water.data?.waterQualities ?? [];
+    const readings = filterByWindow(readingList, (r) => r.measuredAt, now);
     const recentFeedings = filterByWindow(feedings.data?.feedings ?? [], (f) => f.feedingDate, now);
 
     const sampled = [
       [tanks.data?.total, tankList.length],
-      [batches.pagination?.total, batchList.length],
-      [waterQualities.data?.total, waterQualities.data?.waterQualities.length],
+      [batches.data?.total, batchList.length],
+      [water.data?.total, readingList.length],
       [feedings.data?.total, feedings.data?.feedings.length],
     ];
 
     return {
       tankTotal: tanks.data?.total ?? tankList.length,
       activeTanks: tankList.filter((t) => t.status === 'active').length,
-      batchTotal: batches.pagination?.total ?? batchList.length,
+      batchTotal: batches.data?.total ?? batchList.length,
       activeBatches: batchList.filter((b) => b.status === 'active').length,
-      batchStatus: countBatchesByStatus(batchList),
-      readings: summarizeReadings(readings),
-      temperatureSeries: dailyTemperature(readings, now),
-      latestReadings: latestReadings(waterQualities.data?.waterQualities ?? []),
+      ponds: pondStatuses(tankList, readingList),
+      averages: summarizeReadings(readings),
+      trends: {
+        temperature: dailyAverages(readings, 'temperature', now),
+        dissolvedOxygen: dailyAverages(readings, 'dissolvedOxygen', now),
+      },
+      latestReadings: latestReadings(readingList),
       feedByBatch: feedByBatch(recentFeedings),
+      feedTotal: totalFeed(recentFeedings),
       truncated: sampled.some(([total, loaded]) => (total ?? 0) > (loaded ?? 0)),
     };
-  }, [tanks.data, batches.batches, batches.pagination, waterQualities.data, feedings.data]);
+  }, [tanks.data, batches.data, water.data, feedings.data]);
+
+  const queries = [tanks, batches, water, feedings];
 
   return {
     data,
-    isLoading,
-    isError,
-    refetch: () => Promise.all(queries.map((q) => q.refetch())),
+    status: {
+      tanks: statusOf([tanks]),
+      batches: statusOf([batches]),
+      ponds: statusOf([tanks, water], data.ponds.length === 0),
+      averages: statusOf([water]),
+      trends: statusOf([water], data.averages.readings === 0),
+      latestReadings: statusOf([water], data.latestReadings.length === 0),
+      feed: statusOf([feedings], data.feedByBatch.length === 0),
+    },
+    /** Nenhum módulo respondeu: provável queda da conexão ou da API. */
+    isOffline: queries.every((q) => q.isError),
+    isRefreshing: queries.some((q) => q.isFetching && !q.isLoading),
+    refetch: () => void Promise.all(queries.map((q) => q.refetch())),
   };
 }
