@@ -1,0 +1,149 @@
+1
+00:00:00,500 --> 00:00:03,946
+O peixe sente a água
+antes de você perceber.
+
+2
+00:00:03,996 --> 00:00:09,111
+Uma queda de oxigênio pode custar
+o lote inteiro em poucas horas.
+
+3
+00:00:09,161 --> 00:00:14,593
+Por isso, medir e registrar a água
+é tão importante quanto alimentar.
+
+4
+00:00:17,643 --> 00:00:19,521
+Em Viveiros, abra Sensores.
+
+5
+00:00:19,571 --> 00:00:23,450
+A tela mostra quais estão
+online, quais estão offline e
+
+6
+00:00:23,500 --> 00:00:25,307
+quais precisam de bateria.
+
+7
+00:00:30,357 --> 00:00:35,052
+Clique em Novo Sensor. Escolha
+o tanque, Viveiro 02, e o tipo.
+
+8
+00:00:35,102 --> 00:00:39,414
+Há quatro: temperatura, pH,
+oxigênio dissolvido e amônia.
+
+9
+00:00:39,464 --> 00:00:43,164
+O nosso é de oxigênio.
+Informe o número de série.
+
+10
+00:00:55,214 --> 00:00:59,762
+Complete a unidade, a data de
+instalação, o nome, a bateria
+
+11
+00:00:59,812 --> 00:01:02,879
+e a última leitura. Clique em Cadastrar.
+
+12
+00:01:15,929 --> 00:01:20,333
+Em Monitoramento fica o histórico
+de leituras dos sensores.
+
+13
+00:01:20,383 --> 00:01:25,769
+Para lançar uma leitura à mão, clique
+em Nova leitura, escolha o sensor,
+
+14
+00:01:25,819 --> 00:01:30,450
+informe o valor, a unidade e o
+horário, e clique em Cadastrar.
+
+15
+00:01:42,500 --> 00:01:48,153
+Já em Qualidade da água, você registra
+a análise completa do viveiro.
+
+16
+00:01:48,203 --> 00:01:54,021
+Clique em Nova medição, escolha o
+Viveiro 02 e confira a data e a hora.
+
+17
+00:02:02,071 --> 00:02:06,110
+O pH está em sete vírgula
+quatro, dentro da faixa.
+
+18
+00:02:06,160 --> 00:02:10,198
+No oxigênio, o valor medido
+foi três vírgula oito.
+
+19
+00:02:10,248 --> 00:02:14,450
+Veja o aviso: está crítico,
+porque o mínimo é cinco.
+
+20
+00:02:23,500 --> 00:02:28,125
+Complete a temperatura, a amônia,
+a salinidade e a turbidez,
+
+21
+00:02:28,175 --> 00:02:30,463
+e clique em Registrar medição.
+
+22
+00:02:30,513 --> 00:02:34,593
+O sistema aceita o valor,
+mas abre um alerta na hora.
+
+23
+00:02:47,643 --> 00:02:53,089
+No alto da tela, o índice de qualidade
+resume a situação das medições.
+
+24
+00:02:53,139 --> 00:02:57,879
+Na aba Por Viveiro, você vê
+rapidamente onde está o problema.
+
+25
+00:03:04,929 --> 00:03:09,437
+Guarde estas faixas: pH entre
+seis e meio e oito e meio.
+
+26
+00:03:09,487 --> 00:03:13,345
+Oxigênio a partir de cinco
+miligramas por litro.
+
+27
+00:03:13,395 --> 00:03:17,089
+Temperatura entre vinte
+e trinta e dois graus.
+
+28
+00:03:17,139 --> 00:03:19,450
+E amônia até zero vírgula um.
+
+29
+00:03:24,500 --> 00:03:29,273
+Depois de corrigir o problema no
+viveiro, faça uma nova medição.
+
+30
+00:03:29,323 --> 00:03:33,869
+Se o oxigênio voltar ao normal,
+o alerta é encerrado sozinho.
+
+31
+00:03:33,919 --> 00:03:38,164
+No próximo vídeo, vamos
+organizar os insumos e o estoque.

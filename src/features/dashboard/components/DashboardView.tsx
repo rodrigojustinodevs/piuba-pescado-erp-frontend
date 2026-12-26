@@ -21,7 +21,12 @@ import {
 import { formatNullableDatePtBR } from '@/shared/utils/dateFormat';
 import { formatNumber } from '@/shared/utils/numberFormat';
 import { useDashboardData } from '../hooks/useDashboardData';
-import { BATCH_STATUS_LABEL, DASHBOARD_WINDOW_DAYS, QUALITY_LABEL } from '../utils/aggregate';
+import {
+  BATCH_STATUS_LABEL,
+  DASHBOARD_WINDOW_DAYS,
+  QUALITY_LABEL,
+  toNumber,
+} from '../utils/aggregate';
 
 const TemperatureChart = dynamic(() => import('./TemperatureChart'), {
   ssr: false,
@@ -252,7 +257,9 @@ export function DashboardView() {
                           {QUALITY_LABEL[reading.quality] ?? QUALITY_LABEL.unknown}
                         </span>
                       </TableCell>
-                      <TableCell className="tabular-nums">{reading.temperature}\u00A0°C</TableCell>
+                      <TableCell className="tabular-nums">
+                        {formatMetric(toNumber(reading.temperature), '°C')}
+                      </TableCell>
                       <TableCell className="tabular-nums text-muted-foreground">
                         {formatNullableDatePtBR(reading.measuredAt, true)}
                       </TableCell>

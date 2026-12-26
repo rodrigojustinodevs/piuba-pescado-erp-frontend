@@ -1,0 +1,140 @@
+1
+00:00:00,500 --> 00:00:04,372
+O tanque é o ponto de partida da produção.
+
+2
+00:00:04,422 --> 00:00:09,881
+É nele que o lote vive, e é a
+capacidade dele que mostra se
+
+3
+00:00:09,931 --> 00:00:12,122
+há peixe demais na água.
+
+4
+00:00:12,172 --> 00:00:17,164
+Um cadastro bem feito aqui
+evita erro em todo o resto.
+
+5
+00:00:20,214 --> 00:00:21,997
+No menu, abra Viveiros.
+
+6
+00:00:22,047 --> 00:00:27,494
+No alto da tela aparecem o total de
+tanques, os ativos e os inativos.
+
+7
+00:00:27,544 --> 00:00:32,593
+A barra acima mostra quantos
+tanques ativos o seu plano permite.
+
+8
+00:00:37,643 --> 00:00:42,557
+Você pode buscar por nome, tipo
+ou localização, e filtrar por
+
+9
+00:00:42,607 --> 00:00:44,021
+tipo e por status.
+
+10
+00:00:49,071 --> 00:00:50,967
+Clique em Novo Tanque.
+
+11
+00:00:51,017 --> 00:00:57,600
+Dê um nome fácil de reconhecer no campo,
+como Viveiro 05, e escolha o tipo.
+
+12
+00:00:57,650 --> 00:01:00,164
+O nosso é um tanque de terra.
+
+13
+00:01:08,214 --> 00:01:11,776
+Atenção à capacidade: ela
+é informada em litros.
+
+14
+00:01:11,826 --> 00:01:16,216
+Um viveiro de mil e oitocentos
+metros cúbicos tem um milhão
+
+15
+00:01:16,266 --> 00:01:18,021
+e oitocentos mil litros.
+
+16
+00:01:25,071 --> 00:01:30,784
+Informe a localização, que também é
+obrigatória, deixe o status como Ativo e
+
+17
+00:01:30,834 --> 00:01:32,907
+clique em Cadastrar. Pronto:
+
+18
+00:01:32,957 --> 00:01:34,879
+o tanque já está na lista.
+
+19
+00:01:41,929 --> 00:01:46,512
+Para conferir, abra o menu do
+cartão e clique em Visualizar.
+
+20
+00:01:46,562 --> 00:01:50,450
+A capacidade aparece em
+litros e em metros cúbicos.
+
+21
+00:01:57,500 --> 00:02:00,625
+Para mudar qualquer
+informação, use Editar.
+
+22
+00:02:00,675 --> 00:02:03,578
+O Viveiro 04 estava inativo, em preparo.
+
+23
+00:02:03,628 --> 00:02:05,940
+Agora ele volta para a produção:
+
+24
+00:02:05,990 --> 00:02:08,377
+status Ativo e Salvar alterações.
+
+25
+00:02:08,427 --> 00:02:13,545
+Para tirar um tanque de uso sem
+apagar o histórico, faça o contrário e
+
+26
+00:02:13,595 --> 00:02:15,021
+marque como Inativo.
+
+27
+00:02:24,071 --> 00:02:27,379
+Cada tanque recebe um lote ativo por vez.
+
+28
+00:02:27,429 --> 00:02:33,112
+Quando está ocupado, ele deixa de
+aparecer nas opções de um novo lote.
+
+29
+00:02:33,162 --> 00:02:36,879
+E tanque inativo não
+conta no limite do plano.
+
+30
+00:02:39,929 --> 00:02:44,882
+Agora você sabe cadastrar, consultar,
+editar e desativar um tanque.
+
+31
+00:02:44,932 --> 00:02:49,736
+No próximo vídeo, vamos criar o
+lote que vai ocupar o Viveiro 05.

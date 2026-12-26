@@ -3,6 +3,7 @@
 import { Gate } from '@/shared/access/Gate';
 import Link from 'next/link';
 import type { Stocking } from '../types';
+import { stockingBiomassKg } from '../utils/biomass';
 import { formatDatePtBR } from '@/shared/utils/dateFormat';
 import { CircleIcon, PencilIcon } from '@/shared/components/icons/AppIcons';
 
@@ -54,7 +55,7 @@ export type StockingDetailViewProps = {
 
 export function StockingDetailView({ stocking, batchLabel }: Readonly<StockingDetailViewProps>) {
   const stockingIdLabel = trunc8(stocking.id);
-  const totalWeightKg = stocking.quantity * stocking.averageWeight;
+  const totalWeightKg = stockingBiomassKg(stocking);
 
   return (
     <div className="-m-4 lg:-m-8 bg-[#F8FAFC] px-8 py-6 min-h-full">
@@ -92,7 +93,7 @@ export function StockingDetailView({ stocking, batchLabel }: Readonly<StockingDe
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-8">
           <MetricCard label="Data do Povoamento" value={formatDatePtBR(stocking.stockingDate)} />
           <MetricCard label="Quantidade" value={stocking.quantity} />
-          <MetricCard label="Peso médio (kg)" value={formatNumberPtBR(stocking.averageWeight)} />
+          <MetricCard label="Peso médio (g)" value={formatNumberPtBR(stocking.averageWeight)} />
           <MetricCard label="Peso total (kg)" value={formatNumberPtBR(totalWeightKg)} />
         </div>
 
@@ -115,7 +116,7 @@ export function StockingDetailView({ stocking, batchLabel }: Readonly<StockingDe
             </div>
 
             <div className="space-y-4">
-              <InfoCard label="PESO MÉDIO (KG)" value={formatNumberPtBR(stocking.averageWeight)} />
+              <InfoCard label="PESO MÉDIO (G)" value={formatNumberPtBR(stocking.averageWeight)} />
               <div className="grid grid-cols-2 gap-4">
                 <InfoCard label="PESO TOTAL (KG)" value={formatNumberPtBR(totalWeightKg)} />
                 <InfoCard label="CRIADO EM" value={formatDatePtBR(stocking.createdAt)} />

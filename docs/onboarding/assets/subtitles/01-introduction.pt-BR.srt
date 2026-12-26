@@ -1,0 +1,161 @@
+1
+00:00:00,500 --> 00:00:02,654
+Boas-vindas ao Piuba Pescados.
+
+2
+00:00:02,704 --> 00:00:08,091
+Quem cuida de uma fazenda de peixes
+precisa saber, todo dia, como estão os
+
+3
+00:00:08,141 --> 00:00:11,177
+viveiros, os lotes, o estoque e as contas.
+
+4
+00:00:11,227 --> 00:00:16,172
+Quando cada informação fica num
+caderno diferente, a decisão atrasa.
+
+5
+00:00:16,222 --> 00:00:21,021
+Neste vídeo, você vai entrar no
+sistema e aprender a se localizar.
+
+6
+00:00:24,071 --> 00:00:30,055
+Na tela de acesso, digite o seu e-mail
+e a sua senha e clique em Entrar.
+
+7
+00:00:30,105 --> 00:00:34,412
+Se esquecer a senha, use o
+link "Esqueceu a senha?".
+
+8
+00:00:34,462 --> 00:00:39,021
+O sistema envia as instruções
+para o e-mail cadastrado.
+
+9
+00:00:47,071 --> 00:00:50,959
+No topo do menu fica o
+nome da empresa ativa.
+
+10
+00:00:51,009 --> 00:00:55,422
+Tudo o que você consulta
+e registra pertence a ela.
+
+11
+00:00:55,472 --> 00:01:01,023
+Se você trabalha em mais de uma
+empresa, é aqui que faz a troca.
+
+12
+00:01:01,073 --> 00:01:03,736
+Confira sempre antes de lançar.
+
+13
+00:01:06,786 --> 00:01:08,339
+Esta é a visão geral.
+
+14
+00:01:08,389 --> 00:01:14,142
+Os quatro indicadores mostram quantos
+viveiros você tem, quantos lotes estão
+
+15
+00:01:14,192 --> 00:01:18,342
+ativos e as médias de
+temperatura e de oxigênio da água
+
+16
+00:01:18,392 --> 00:01:20,021
+nos últimos sete dias.
+
+17
+00:01:25,071 --> 00:01:29,463
+Logo abaixo, o gráfico acompanha
+a temperatura dia a dia.
+
+18
+00:01:29,513 --> 00:01:32,892
+Ao lado, aparece a ração
+fornecida por lote.
+
+19
+00:01:32,942 --> 00:01:38,736
+Mais abaixo, o status dos lotes e as
+últimas leituras de qualidade da água.
+
+20
+00:01:44,786 --> 00:01:47,093
+O menu segue a rotina da fazenda.
+
+21
+00:01:47,143 --> 00:01:51,664
+Em Viveiros estão os tanques, os
+sensores e a qualidade da água.
+
+22
+00:01:51,714 --> 00:01:55,450
+Em Produção, os lotes e tudo
+o que acontece com eles:
+
+23
+00:01:55,500 --> 00:02:00,736
+povoamento, alimentação, biometria,
+mortalidade, transferência e despesca.
+
+24
+00:02:00,786 --> 00:02:05,307
+Em Insumos e Estoque, os produtos,
+as compras e os fornecedores.
+
+25
+00:02:13,357 --> 00:02:18,437
+Na parte de gestão ficam o Financeiro,
+o Comercial, com clientes e vendas,
+
+26
+00:02:18,487 --> 00:02:22,736
+os Relatórios e a Administração,
+com usuários e configurações.
+
+27
+00:02:29,786 --> 00:02:34,723
+O sino, no alto da tela, mostra
+quantos alertas estão pendentes.
+
+28
+00:02:34,773 --> 00:02:37,450
+Um clique leva direto para a lista.
+
+29
+00:02:42,500 --> 00:02:48,118
+Um detalhe importante: cada pessoa
+vê o menu de acordo com o seu perfil.
+
+30
+00:02:48,168 --> 00:02:51,739
+Um operador, por exemplo,
+não vê o Financeiro.
+
+31
+00:02:51,789 --> 00:02:56,226
+Se faltar alguma tela para
+você, fale com quem administra
+
+32
+00:02:56,276 --> 00:02:57,879
+a empresa no sistema.
+
+33
+00:02:59,929 --> 00:03:05,731
+Você já sabe entrar, conferir a empresa,
+ler a visão geral e usar o menu.
+
+34
+00:03:05,781 --> 00:03:11,021
+No próximo vídeo, vamos configurar
+a empresa e cadastrar a equipe.

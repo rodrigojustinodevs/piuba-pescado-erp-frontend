@@ -3,9 +3,12 @@
 import { Gate } from '@/shared/access/Gate';
 import { usePermission } from '@/shared/access/useRole';
 import { FeatureKey } from '@/shared/access/types';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   CalendarDays,
+  ClipboardList,
   Droplets,
   FileText,
   Fish,
@@ -19,6 +22,7 @@ import { formatDate, formatQuantity, getCultivationLabel } from '../utils/format
 import {
   GenerateManagementPlanDialog,
   MANAGEMENT_PLAN_VIEW_ROLES,
+  managementPlanTabHref,
 } from '@/features/managementPlan';
 import { useAuthContext } from '@/shared/contexts/AuthContext';
 import { Button } from '@/shared/components/ui/Button';
@@ -48,7 +52,7 @@ const BATCH_STATUS: Record<BatchStatus, { label: string; tone: DetailTone }> = {
   finished: { label: 'Finalizado', tone: 'neutral' },
 };
 
-function BatchDetailsBody({ batch }: Readonly<{ batch: Batch }>) {
+function BatchDetailsBody({ batch, children }: Readonly<{ batch: Batch; children?: ReactNode }>) {
   const status = BATCH_STATUS[batch.status] ?? { label: batch.status, tone: 'neutral' as const };
   const title = batch.name?.trim() || batch.species;
 
@@ -80,12 +84,15 @@ function BatchDetailsBody({ batch }: Readonly<{ batch: Batch }>) {
         </DetailsTile>
       </DetailsGrid>
 
+      {children}
+
       <DetailsTimestamps createdAt={batch.createdAt} updatedAt={batch.updatedAt} />
     </DetailsDialogBody>
   );
 }
 
 export function BatchDetailsDialog({ batch, open, onOpenChange, onEdit }: BatchDetailsDialogProps) {
+  const router = useRouter();
   const { canAccess } = useAuthContext();
   const canViewManagementPlan = canAccess(MANAGEMENT_PLAN_VIEW_ROLES);
   // Gerar plano: a partir de operator. Editar lote: `update-batch` (manager+).
@@ -100,7 +107,21 @@ export function BatchDetailsDialog({ batch, open, onOpenChange, onEdit }: BatchD
         title={batch ? `Detalhes do lote ${batch.name ?? batch.species}` : 'Detalhes do lote'}
         description="Informações do lote de cultivo."
       >
-        {batch ? <BatchDetailsBody batch={batch} /> : <DetailsDialogSkeleton />}
+        {batch ? (
+          <BatchDetailsBody batch={batch}>
+            {/* Consulta: fora do Gate, continua disponível em somente leitura e sem cota. */}
+            {canViewManagementPlan && (
+              <Button variant="outline" className="w-full" asChild>
+                <Link href={managementPlanTabHref(batch.id)}>
+                  <ClipboardList className="size-4" aria-hidden="true" />
+                  Ver planos de manejo
+                </Link>
+              </Button>
+            )}
+          </BatchDetailsBody>
+        ) : (
+          <DetailsDialogSkeleton />
+        )}
         <DetailsDialogFooter
           onClose={() => onOpenChange(false)}
           onEdit={batch && canEdit ? onEdit : undefined}
@@ -121,6 +142,10 @@ export function BatchDetailsDialog({ batch, open, onOpenChange, onEdit }: BatchD
         <GenerateManagementPlanDialog
           open={generatePlanOpen}
           onOpenChange={setGeneratePlanOpen}
+          onSuccess={() => {
+            onOpenChange(false);
+            router.push(managementPlanTabHref(batch.id));
+          }}
           batchId={batch.id}
           hasSpecies={!!batch.species}
         />

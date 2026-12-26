@@ -5,6 +5,9 @@
 // Types
 export type {
   ManagementPlan,
+  ManagementPlanContent,
+  ManagementPlanDraft,
+  GenerateManagementPlanInput,
   ManagementPlanItem,
   ManagementPlanItemCategory,
   ManagementPlanStatus,
@@ -19,7 +22,7 @@ export type {
 } from './types';
 
 // Schemas
-export { reviewManagementPlanSchema } from './schemas';
+export { generateManagementPlanSchema, reviewManagementPlanSchema } from './schemas';
 export type { ReviewManagementPlanFormData } from './schemas';
 
 // Services
@@ -27,6 +30,9 @@ export { managementPlanService } from './services/managementPlanService';
 
 // Permissions
 export { MANAGEMENT_PLAN_VIEW_ROLES, MANAGEMENT_PLAN_REVIEW_ROLES } from './utils/permissions';
+
+// Navegação
+export { MANAGEMENT_PLAN_TAB, managementPlanTabHref } from './utils/navigation';
 
 // Hooks
 export {
@@ -41,6 +47,7 @@ export {
   ManagementPlanStatusBadge,
   ManagementPlanItemsTable,
   MissingSpeciesBanner,
+  GenerateManagementPlanButton,
   GenerateManagementPlanDialog,
   ReviewManagementPlanModal,
   ManagementPlanDetailPanel,

@@ -1,0 +1,110 @@
+1
+00:00:00,500 --> 00:00:04,379
+Será que os peixes estão
+crescendo como deveriam?
+
+2
+00:00:04,429 --> 00:00:06,624
+E a ração está virando peso?
+
+3
+00:00:06,674 --> 00:00:08,869
+Quem responde é a biometria:
+
+4
+00:00:08,919 --> 00:00:12,879
+você pesa uma amostra e o
+sistema calcula o resto.
+
+5
+00:00:15,929 --> 00:00:18,928
+Em Biometrias, cada linha é uma pesagem.
+
+6
+00:00:18,978 --> 00:00:24,722
+A sigla FCR, que em outras partes aparece
+como FCA, é a conversão alimentar:
+
+7
+00:00:24,772 --> 00:00:30,135
+quantos quilos de ração foram usados
+para cada quilo que o lote ganhou.
+
+8
+00:00:30,185 --> 00:00:31,736
+Quanto menor, melhor.
+
+9
+00:00:36,786 --> 00:00:41,879
+Clique em Nova Biometria, escolha
+o lote TIL-02 e confira a data.
+
+10
+00:00:49,929 --> 00:00:55,378
+Pesamos trinta peixes juntos e a balança
+marcou dez mil e duzentos gramas.
+
+11
+00:00:55,428 --> 00:00:59,614
+Dividindo, o peso médio é de
+trezentos e quarenta gramas.
+
+12
+00:00:59,664 --> 00:01:02,736
+Preencha os três campos, sempre em gramas.
+
+13
+00:01:14,786 --> 00:01:18,912
+Clique em Criar biometria. A
+mensagem já traz os resultados:
+
+14
+00:01:18,962 --> 00:01:22,879
+a conversão alimentar, a
+densidade e a ração recomendada.
+
+15
+00:01:30,929 --> 00:01:33,043
+Nos detalhes, veja com calma.
+
+16
+00:01:33,093 --> 00:01:36,700
+Há uma semana, os peixes
+tinham trezentos gramas.
+
+17
+00:01:36,750 --> 00:01:38,940
+Hoje têm trezentos e quarenta.
+
+18
+00:01:38,990 --> 00:01:44,164
+E a recomendação passou para cerca
+de oitenta quilos de ração por dia.
+
+19
+00:01:51,214 --> 00:01:56,615
+Essa pesagem atualiza o peso do
+lote e a recomendação que você vê
+
+20
+00:01:56,665 --> 00:01:58,543
+na tela de alimentação.
+
+21
+00:01:58,593 --> 00:02:04,664
+Se a conversão passar de dois, ou se
+houver peixe demais para o tanque, o
+
+22
+00:02:04,714 --> 00:02:06,593
+sistema abre um alerta.
+
+23
+00:02:10,643 --> 00:02:15,680
+Faça a biometria com regularidade
+e sempre com uma boa amostra.
+
+24
+00:02:15,730 --> 00:02:21,736
+No próximo vídeo, vamos registrar as
+perdas e ver o que elas mudam no lote.

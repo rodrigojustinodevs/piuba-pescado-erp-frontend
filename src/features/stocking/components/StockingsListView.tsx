@@ -7,7 +7,7 @@ import { StockingCreateDialog } from './StockingCreateDialog';
 import { StockingTable, getStockingRowLabel } from './StockingTable';
 import { ListHeader, Pagination, SearchField } from '@/shared/components/list';
 import { SpinnerIcon } from '@/shared/components/icons/AppIcons';
-import { CheckCircle2, Eye, Fish, Pencil, Scale, Shrimp, Sprout, Trash } from 'lucide-react';
+import { Eye, Fish, Pencil, Scale, Shrimp, Sprout, Trash } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/Card';
 import { formatNumber } from '@/shared/utils/numberFormat';
 
@@ -30,7 +30,6 @@ export type StockingsListViewProps = {
     active: number;
     totalQuantity: number;
     totalBiomass: number;
-    totalCost: number;
   };
 };
 
@@ -166,7 +165,7 @@ export function StockingsListView({
         setDialogOpen={() => openStockingDialog('create')}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Total</CardTitle>
@@ -197,16 +196,6 @@ export function StockingsListView({
               {formatNumber(Math.round(stats.totalBiomass))} kg
             </div>
             <p className="text-xs text-muted-foreground">total ativo</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-sm font-medium">Custo Acumulado</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{formatNumber(stats.totalCost)}</div>
-            <p className="text-xs text-muted-foreground">custos fixos totais</p>
           </CardContent>
         </Card>
       </div>

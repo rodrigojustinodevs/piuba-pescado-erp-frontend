@@ -1,0 +1,167 @@
+1
+00:00:00,500 --> 00:00:03,707
+Uma boa compra tem começo, meio e fim:
+
+2
+00:00:03,757 --> 00:00:06,621
+o pedido, a entrega e o pagamento.
+
+3
+00:00:06,671 --> 00:00:12,107
+Quando você registra cada etapa,
+sabe o que ainda falta chegar e
+
+4
+00:00:12,157 --> 00:00:14,164
+o que ainda falta pagar.
+
+5
+00:00:17,214 --> 00:00:19,154
+Comece pelos fornecedores.
+
+6
+00:00:19,204 --> 00:00:24,894
+A lista mostra o contato, a categoria,
+a avaliação e quanto você já comprou
+
+7
+00:00:24,944 --> 00:00:25,736
+de cada um.
+
+8
+00:00:30,786 --> 00:00:32,715
+Clique em Novo Fornecedor.
+
+9
+00:00:32,765 --> 00:00:37,893
+São obrigatórios a razão social, o
+CPF ou CNPJ, o nome do contato, o
+
+10
+00:00:37,943 --> 00:00:39,416
+telefone e o e-mail.
+
+11
+00:00:39,466 --> 00:00:44,670
+Aproveite para informar a categoria
+e a forma de pagamento combinada.
+
+12
+00:00:44,720 --> 00:00:45,736
+Depois, salve.
+
+13
+00:01:03,786 --> 00:01:06,326
+Em Compras, clique em Nova Compra.
+
+14
+00:01:06,376 --> 00:01:11,812
+Escolha o fornecedor, informe a pessoa
+responsável, a data do pedido e a
+
+15
+00:01:11,862 --> 00:01:17,450
+previsão de entrega. Como o pedido já
+foi autorizado, o status é Aprovado.
+
+16
+00:01:31,500 --> 00:01:37,689
+Nos itens, escolha a ração, com dois
+mil quilos a três reais e noventa e
+
+17
+00:01:37,739 --> 00:01:41,502
+cinco o quilo. O frete
+é de trezentos reais.
+
+18
+00:01:41,552 --> 00:01:46,007
+O resumo calcula o total:
+oito mil e duzentos reais.
+
+19
+00:01:46,057 --> 00:01:47,307
+Salve a compra.
+
+20
+00:02:02,357 --> 00:02:05,066
+O caminhão chegou com parte do pedido.
+
+21
+00:02:05,116 --> 00:02:08,260
+No menu da compra,
+clique em Receber compra.
+
+22
+00:02:08,310 --> 00:02:12,616
+Em Recebendo agora, digite mil
+e duzentos quilos e confirme.
+
+23
+00:02:12,666 --> 00:02:15,593
+A compra fica como parcialmente recebida.
+
+24
+00:02:26,643 --> 00:02:31,450
+Quando chegar o restante, abra de
+novo e clique em Receber pendente.
+
+25
+00:02:31,500 --> 00:02:35,236
+O sistema preenche os
+oitocentos quilos que faltavam.
+
+26
+00:02:35,286 --> 00:02:37,736
+Confirme, e a compra está recebida.
+
+27
+00:02:46,786 --> 00:02:48,266
+Agora, o pagamento.
+
+28
+00:02:48,316 --> 00:02:54,226
+Clique em Registrar pagamento, informe
+a data, o valor de quatro mil e cem
+
+29
+00:02:54,276 --> 00:02:58,736
+reais e o método, PIX. O saldo
+pendente cai pela metade.
+
+30
+00:03:11,786 --> 00:03:14,881
+Registre a segunda parcela do mesmo jeito.
+
+31
+00:03:14,931 --> 00:03:19,450
+O histórico guarda cada pagamento,
+com a data e a referência.
+
+32
+00:03:28,500 --> 00:03:31,771
+Cada entrega recebida
+entra no estoque da ração.
+
+33
+00:03:31,821 --> 00:03:35,508
+Mas atenção: o pagamento
+feito aqui controla a compra.
+
+34
+00:03:35,558 --> 00:03:39,037
+Para que a despesa apareça
+no resultado da fazenda,
+
+35
+00:03:39,087 --> 00:03:41,736
+lance também em Transações financeiras.
+
+36
+00:03:45,786 --> 00:03:48,434
+Do pedido ao pagamento, tudo registrado.
+
+37
+00:03:48,484 --> 00:03:53,021
+No próximo vídeo, vamos lançar essa
+despesa e conhecer o financeiro.

@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { fail, ok, signIn } from './mockApi';
+import {
+  apiPlanFixture,
+  contentFixture,
+  draftFixture,
+} from '../src/features/managementPlan/testing/planFixtures';
+import { fail, mockManagementPlans, ok, signIn } from './mockApi';
 
 /** Fase 3: pré-condições do ciclo produtivo, alertas e cota de IA (BFF mockado). */
 
@@ -223,5 +228,222 @@ test.describe('plano de manejo IA', () => {
     const dialog = page.getByRole('dialog').filter({ hasText: 'Cota do plano esgotada' });
     await expect(dialog).toBeVisible();
     await expect(dialog).toContainText('faça upgrade para o Professional');
+  });
+
+  const pending = {
+    ...apiPlanFixture,
+    status: 'pending' as const,
+    isInProgress: true,
+    aiModelVersion: null,
+    content: null,
+  };
+
+  async function openPlanTab(page: Page) {
+    await page.route('**/api/company/batches/b1', (route) => ok(route, batch));
+    await page.goto('/company/batches/b1?aba=plano-manejo');
+    await expect(page.getByRole('heading', { name: 'Plano de Manejo (IA)' })).toBeVisible();
+  }
+
+  async function submitGeneration(page: Page) {
+    await page.getByRole('button', { name: 'Gerar plano' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Gerar Plano' }).click();
+  }
+
+  test('detalhes do lote levam aos planos já gerados', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockProduction(page, { feedings: 1, biometries: [] });
+    await page.route('**/api/company/batches/b1', (route) => ok(route, batch));
+    await mockManagementPlans(page, [apiPlanFixture]);
+
+    await page.goto('/company/batches');
+    await page.getByRole('button', { name: 'Ações' }).first().click();
+    await page.getByRole('menuitem', { name: 'Ver detalhes' }).click();
+    await page.getByRole('link', { name: 'Ver planos de manejo' }).click();
+
+    await expect(page).toHaveURL(/\/company\/batches\/b1\?aba=plano-manejo$/);
+    await expect(page.getByText('Aguardando revisão')).toBeVisible();
+  });
+
+  test('gera com metas a partir do lote: Na fila → Aguardando revisão', async ({
+    page,
+    baseURL,
+  }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockProduction(page, { feedings: 1, biometries: [] });
+    await page.route('**/api/company/batches/b1', (route) => ok(route, batch));
+    const plans = await mockManagementPlans(page, []);
+    let body: unknown;
+    await page.route('**/api/company/batches/b1/management-plan/generate', (route) => {
+      body = route.request().postDataJSON();
+      plans.set([pending]);
+      return ok(route, pending, 202);
+    });
+
+    await page.goto('/company/batches');
+    await page.getByRole('button', { name: 'Ações' }).first().click();
+    await page.getByRole('menuitem', { name: 'Ver detalhes' }).click();
+    await page.getByRole('button', { name: 'Criar Plano de Manejo' }).click();
+    await page.getByRole('button', { name: 'Personalizar (opcional)' }).click();
+    await page.getByLabel('Peso-alvo (g)').fill('0');
+    await page.getByRole('button', { name: 'Gerar Plano' }).click();
+    await expect(page.getByText('O peso deve ser maior que zero')).toBeVisible();
+    await page.getByLabel('Peso-alvo (g)').fill('800');
+    await page.getByRole('button', { name: 'Gerar Plano' }).click();
+
+    await expect(page).toHaveURL(/\/company\/batches\/b1\?aba=plano-manejo$/);
+    expect(body).toEqual({ targetWeightG: 800 });
+    await expect(page.getByText('Na fila')).toBeVisible();
+    await expect(
+      page.getByRole('status').filter({ hasText: 'A IA está escrevendo' }),
+    ).toBeVisible();
+    await expect(page.getByText('Biomassa na despesca')).toBeVisible();
+    await expect(page.getByText(/Modelo:/)).toHaveCount(0);
+
+    plans.set([apiPlanFixture]);
+    await expect(page.getByText('Aguardando revisão')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(contentFixture.summary)).toBeVisible();
+    await expect(page.getByText(contentFixture.disclaimer)).toBeVisible();
+    await expect(page.getByText('Reduza o trato em dias nublados.')).toBeVisible();
+    // Operador não revisa.
+    await expect(page.getByRole('button', { name: 'Aprovar' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Rejeitar' })).toHaveCount(0);
+  });
+
+  test('geração que falha mostra o motivo e oferece gerar outro', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    const plans = await mockManagementPlans(page, [pending]);
+    await openPlanTab(page);
+    await expect(page.getByText('Na fila')).toBeVisible();
+    plans.set([
+      {
+        ...pending,
+        status: 'failed',
+        isInProgress: false,
+        failureReason: 'A IA não respondeu a tempo.',
+      },
+    ]);
+    await expect(page.getByText('A IA não respondeu a tempo.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('button', { name: 'Gerar outro' })).toBeVisible();
+  });
+
+  test('422 sem campo: mensagem no diálogo, que continua aberto', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockManagementPlans(page, []);
+    await page.route('**/management-plan/generate', (route) =>
+      fail(route, 422, 'Registre uma biometria para gerar o plano.'),
+    );
+    await openPlanTab(page);
+    await submitGeneration(page);
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('alert')).toHaveText(
+      'Registre uma biometria para gerar o plano.',
+    );
+    await expect(dialog.getByRole('button', { name: 'Gerar Plano' })).toBeEnabled();
+  });
+
+  test('422 com campo: erro no campo, com a seção aberta', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockManagementPlans(page, []);
+    await page.route('**/management-plan/generate', (route) =>
+      fail(route, 422, 'Dados inválidos.', {
+        fieldErrors: { targetWeightG: ['Peso abaixo do atual.'] },
+      }),
+    );
+    await openPlanTab(page);
+    await submitGeneration(page);
+    await expect(page.getByText('Peso abaixo do atual.')).toBeVisible();
+    await expect(page.getByLabel('Peso-alvo (g)')).toBeFocused();
+  });
+
+  test('409: fecha o diálogo e mostra o plano em andamento', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    const plans = await mockManagementPlans(page, []);
+    await page.route('**/management-plan/generate', (route) => {
+      plans.set([pending]);
+      return fail(route, 409, 'Este lote já tem um plano em geração.');
+    });
+    await openPlanTab(page);
+    await submitGeneration(page);
+    await expect(page.getByText('Este lote já tem um plano em geração.')).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.getByText('Na fila')).toBeVisible();
+  });
+
+  test('429 do limite diário: botão bloqueado até amanhã', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockManagementPlans(page, []);
+    await page.route('**/management-plan/generate', (route) =>
+      route.fulfill({
+        status: 429,
+        headers: { 'Retry-After': '40000' },
+        contentType: 'application/json',
+        body: JSON.stringify({ success: false, error: 'Limite diário da empresa atingido.' }),
+      }),
+    );
+    await openPlanTab(page);
+    await submitGeneration(page);
+    await expect(page.getByText('Limite diário da empresa atingido.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Disponível amanhã' })).toBeDisabled();
+  });
+
+  test('requiresAttention bloqueia só a aprovação', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'manager');
+    await mockManagementPlans(page, [{ ...apiPlanFixture, requiresAttention: true }]);
+    await openPlanTab(page);
+    await expect(page.getByText(/não pode ser aprovado\. Rejeite e gere outro\./)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Aprovar' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Rejeitar' })).toBeEnabled();
+  });
+
+  test('aprovar avisa qual versão deixa de valer e atualiza as duas', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'manager');
+    const current = { ...apiPlanFixture, id: 'plan-0', version: 1, status: 'approved' as const };
+    const plans = await mockManagementPlans(page, [apiPlanFixture, current]);
+    await page.route('**/management-plan/plan-1/review', (route) => {
+      const approved = { ...apiPlanFixture, status: 'approved' as const };
+      plans.set([approved, { ...current, status: 'superseded' }]);
+      return ok(route, approved);
+    });
+    await openPlanTab(page);
+    // Abre por padrão o plano em vigor.
+    await expect(page.getByRole('button', { name: /Versão 1/ })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    await page.getByRole('button', { name: /Versão 2/ }).click();
+    await page.getByRole('button', { name: 'Aprovar' }).click();
+    await expect(page.getByText(/A versão 1 deixará de valer\./)).toBeVisible();
+    await page.getByRole('button', { name: 'Sim, Aprovar' }).click();
+    await expect(page.getByRole('button', { name: /Versão 2 Em vigor/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Versão 1 Substituído/ })).toBeVisible();
+  });
+
+  test('plano antigo, só com itens, continua visível', async ({ page, baseURL }) => {
+    await signIn(page, baseURL!, 'operator');
+    await mockManagementPlans(page, [
+      {
+        ...apiPlanFixture,
+        version: null,
+        status: 'approved',
+        content: null,
+        calculatedDraft: null,
+        items: [{ id: 'i1', category: 'feeding', dayOffset: 7, description: 'Ajustar o trato' }],
+      },
+    ]);
+    await openPlanTab(page);
+    await expect(page.getByRole('cell', { name: 'Ajustar o trato' })).toBeVisible();
+  });
+
+  test('360 px: o plano completo não estoura a largura', async ({ page, baseURL }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await signIn(page, baseURL!, 'manager');
+    await mockManagementPlans(page, [{ ...apiPlanFixture, calculatedDraft: draftFixture }]);
+    await openPlanTab(page);
+    await expect(page.getByText(contentFixture.summary)).toBeVisible();
+    await expect(page.locator('.recharts-surface').first()).toBeVisible();
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow).toBeLessThanOrEqual(0);
   });
 });

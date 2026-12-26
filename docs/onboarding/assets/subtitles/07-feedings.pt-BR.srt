@@ -1,0 +1,120 @@
+1
+00:00:00,500 --> 00:00:04,042
+A ração costuma ser o maior
+custo da piscicultura.
+
+2
+00:00:04,092 --> 00:00:06,485
+Dar de menos atrasa o crescimento.
+
+3
+00:00:06,535 --> 00:00:09,789
+Dar demais desperdiça
+dinheiro e piora a água.
+
+4
+00:00:09,839 --> 00:00:12,879
+Por isso, vale registrar
+cada fornecimento.
+
+5
+00:00:15,929 --> 00:00:21,135
+Em Alimentações, os indicadores
+mostram quanto foi fornecido hoje
+
+6
+00:00:21,185 --> 00:00:22,671
+e o total da lista.
+
+7
+00:00:22,721 --> 00:00:28,736
+Cada linha traz a data, o lote, a ração,
+a quantidade e a baixa no estoque.
+
+8
+00:00:33,786 --> 00:00:36,190
+Clique em Nova Alimentação.
+
+9
+00:00:36,240 --> 00:00:42,736
+Escolha o lote TIL-02 e informe a
+data e a hora em que a ração foi dada.
+
+10
+00:00:51,786 --> 00:00:54,613
+Em Quantidade fornecida,
+digite setenta quilos.
+
+11
+00:00:54,663 --> 00:00:57,674
+Logo abaixo, o sistema
+mostra a ração recomendada,
+
+12
+00:00:57,724 --> 00:00:59,511
+calculada na última biometria.
+
+13
+00:00:59,561 --> 00:01:01,164
+Estamos dentro do esperado.
+
+14
+00:01:08,214 --> 00:01:13,564
+Escolha o tipo, Ração engorda,
+e o produto que saiu do estoque:
+
+15
+00:01:13,614 --> 00:01:17,593
+a ração de trinta e dois
+por cento de proteína.
+
+16
+00:01:25,643 --> 00:01:29,223
+Em Redução de estoque,
+repita os setenta quilos.
+
+17
+00:01:29,273 --> 00:01:31,870
+É esse campo que dá baixa na ração.
+
+18
+00:01:31,920 --> 00:01:34,593
+Depois, clique em Criar alimentação.
+
+19
+00:01:42,643 --> 00:01:47,580
+O registro entrou no histórico e
+o total de hoje foi atualizado.
+
+20
+00:01:47,630 --> 00:01:52,879
+Para ver a alimentação de um lote
+específico, busque pelo nome dele.
+
+21
+00:01:58,929 --> 00:02:04,127
+Se a quantidade ficar mais de
+vinte por cento acima ou abaixo da
+
+22
+00:02:04,177 --> 00:02:07,244
+recomendada, o sistema abre um alerta.
+
+23
+00:02:07,294 --> 00:02:12,164
+E ele não aceita baixar mais
+ração do que existe no estoque.
+
+24
+00:02:16,214 --> 00:02:21,934
+Você registrou a ração, comparou com
+a recomendação e deu baixa no estoque.
+
+25
+00:02:21,984 --> 00:02:24,549
+Mas de onde vem essa recomendação?
+
+26
+00:02:24,599 --> 00:02:28,164
+Da biometria, que é o
+assunto do próximo vídeo.

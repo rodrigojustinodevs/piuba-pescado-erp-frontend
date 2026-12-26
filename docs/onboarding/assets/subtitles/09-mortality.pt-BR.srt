@@ -1,0 +1,110 @@
+1
+00:00:00,500 --> 00:00:05,210
+Perdas acontecem. O problema é
+não perceber quando elas aumentam.
+
+2
+00:00:05,260 --> 00:00:10,191
+Registrar cada ocorrência, com a
+causa, ajuda a agir cedo e mantém a
+
+3
+00:00:10,241 --> 00:00:12,021
+contagem do lote correta.
+
+4
+00:00:15,071 --> 00:00:20,328
+Em Mortalidades, os indicadores mostram
+quantos peixes foram perdidos, a
+
+5
+00:00:20,378 --> 00:00:22,687
+taxa geral e a causa mais comum.
+
+6
+00:00:22,737 --> 00:00:26,593
+A lista pode ser filtrada
+por causa e por severidade.
+
+7
+00:00:31,643 --> 00:00:35,382
+Clique em Registrar Mortalidade
+e escolha o lote TIL-02.
+
+8
+00:00:35,432 --> 00:00:38,427
+O sistema informa quantos
+peixes estão vivos:
+
+9
+00:00:38,477 --> 00:00:40,593
+sete mil oitocentos e cinquenta.
+
+10
+00:00:47,643 --> 00:00:50,164
+Informe a data e a quantidade:
+
+11
+00:00:50,214 --> 00:00:51,964
+vinte e cinco peixes.
+
+12
+00:00:52,014 --> 00:00:57,021
+O sistema não aceita um número
+maior que o de peixes vivos.
+
+13
+00:01:04,071 --> 00:01:09,019
+Na causa, escolha Manejo, porque a
+perda aconteceu depois da pesagem.
+
+14
+00:01:09,069 --> 00:01:14,307
+A severidade é baixa. Na descrição,
+conte em poucas palavras o que houve.
+
+15
+00:01:25,357 --> 00:01:27,347
+Clique em Criar mortalidade.
+
+16
+00:01:27,397 --> 00:01:32,593
+O registro aparece na lista com o
+percentual que ele representa no lote.
+
+17
+00:01:39,643 --> 00:01:44,439
+A partir de agora, o lote tem
+sete mil oitocentos e vinte
+
+18
+00:01:44,489 --> 00:01:46,224
+e cinco peixes vivos.
+
+19
+00:01:46,274 --> 00:01:51,241
+Esse número entra na próxima
+biometria e limita a despesca.
+
+20
+00:01:51,291 --> 00:01:57,532
+Se as perdas passarem de cinco por
+cento do lote, ou se subirem de repente
+
+21
+00:01:57,582 --> 00:02:00,593
+em um dia, o sistema abre um alerta.
+
+22
+00:02:04,643 --> 00:02:08,953
+Registre as perdas no mesmo
+dia e com a causa certa.
+
+23
+00:02:09,003 --> 00:02:13,313
+No próximo vídeo, vamos
+cuidar do ambiente do peixe:
+
+24
+00:02:13,363 --> 00:02:16,164
+os sensores e a qualidade da água.

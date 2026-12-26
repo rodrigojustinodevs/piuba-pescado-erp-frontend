@@ -1,0 +1,152 @@
+1
+00:00:00,500 --> 00:00:04,164
+A despesca é o resultado
+de meses de trabalho.
+
+2
+00:00:04,214 --> 00:00:10,059
+Registrar quantos peixes saíram, com
+que tamanho e por quanto mostra se o
+
+3
+00:00:10,109 --> 00:00:11,593
+ciclo valeu a pena.
+
+4
+00:00:14,643 --> 00:00:20,075
+Em Despescas, os indicadores somam a
+biomassa retirada, a receita e o lucro
+
+5
+00:00:20,125 --> 00:00:22,267
+depois dos custos da operação.
+
+6
+00:00:22,317 --> 00:00:24,021
+Abaixo está o histórico.
+
+7
+00:00:29,071 --> 00:00:32,627
+Clique em Nova Despesca
+e escolha o lote TIL-01.
+
+8
+00:00:32,677 --> 00:00:36,307
+O tanque e a população
+inicial aparecem sozinhos.
+
+9
+00:00:43,357 --> 00:00:47,444
+O tipo é Parcial, porque
+só uma parte vai sair hoje.
+
+10
+00:00:47,494 --> 00:00:50,785
+O status é Concluída e o destino, Atacado.
+
+11
+00:00:50,835 --> 00:00:56,593
+Foram quatro mil peixes, com peso
+médio de oitocentos e cinquenta gramas.
+
+12
+00:01:09,643 --> 00:01:12,457
+Agora, a classificação por tamanho.
+
+13
+00:01:12,507 --> 00:01:18,431
+São mil peixes pequenos, dois mil
+médios e mil grandes, cada classe com o
+
+14
+00:01:18,481 --> 00:01:21,132
+seu peso e o seu preço por quilo.
+
+15
+00:01:21,182 --> 00:01:25,879
+Confira se a soma das classes
+é igual ao total despescado.
+
+16
+00:01:45,929 --> 00:01:49,853
+Informe quem foi responsável
+e o custo da operação.
+
+17
+00:01:49,903 --> 00:01:51,801
+O resumo calcula na hora:
+
+18
+00:01:51,851 --> 00:01:55,853
+três mil e quatrocentos
+quilos e trinta e dois mil e
+
+19
+00:01:55,903 --> 00:01:59,593
+trezentos reais de receita.
+Clique em Registrar.
+
+20
+00:02:11,643 --> 00:02:16,110
+Para encerrar o ciclo, registre
+a retirada do restante.
+
+21
+00:02:16,160 --> 00:02:19,641
+O lote é o mesmo, mas
+o tipo agora é Total.
+
+22
+00:02:19,691 --> 00:02:23,665
+São os cinco mil e seiscentos
+peixes que ficaram.
+
+23
+00:02:23,715 --> 00:02:25,307
+Clique em Registrar.
+
+24
+00:02:39,357 --> 00:02:41,890
+Veja o lote: ele está Finalizado.
+
+25
+00:02:41,940 --> 00:02:45,959
+O Viveiro 01 fica livre
+para receber um novo lote, e
+
+26
+00:02:46,009 --> 00:02:48,307
+o histórico continua guardado.
+
+27
+00:02:54,357 --> 00:02:55,619
+Atenção à ordem:
+
+28
+00:02:55,669 --> 00:03:01,194
+registre todas as vendas do lote
+antes de concluir a despesca total.
+
+29
+00:03:01,244 --> 00:03:06,359
+Depois que o ciclo é encerrado,
+o lote não aceita novas vendas.
+
+30
+00:03:06,409 --> 00:03:07,097
+E lembre:
+
+31
+00:03:07,147 --> 00:03:13,164
+a despesca calcula o resultado, mas
+quem cria a conta a receber é a venda.
+
+32
+00:03:18,214 --> 00:03:22,983
+Você registrou a despesca, classificou
+o peixe e encerrou o ciclo.
+
+33
+00:03:23,033 --> 00:03:28,021
+No próximo vídeo, vamos olhar os
+números de tudo isso nos relatórios.

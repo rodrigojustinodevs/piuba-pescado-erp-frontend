@@ -2,6 +2,7 @@
 
 import { CalendarDays, Fish, Package, Scale, Weight } from 'lucide-react';
 import type { Stocking } from '../types';
+import { stockingBiomassKg } from '../utils/biomass';
 import { formatDatePtBR } from '@/shared/utils/dateFormat';
 import {
   DetailsCopyId,
@@ -37,7 +38,7 @@ function StockingDetailsBody({
   batchMap,
 }: Readonly<{ stocking: Stocking; batchMap: Record<string, string> }>) {
   const lot = batchLabel(stocking, batchMap);
-  const totalWeightKg = stocking.quantity * stocking.averageWeight;
+  const totalWeightKg = stockingBiomassKg(stocking);
   const date = formatDatePtBR(stocking.stockingDate);
 
   return (
@@ -55,7 +56,7 @@ function StockingDetailsBody({
           <span className="text-xl tabular-nums">{numberFmt.format(totalWeightKg)} kg</span>
         </DetailsTile>
         <DetailsTile icon={Scale} label="Peso médio">
-          <span className="tabular-nums">{numberFmt.format(stocking.averageWeight)} kg</span>
+          <span className="tabular-nums">{numberFmt.format(stocking.averageWeight)} g</span>
         </DetailsTile>
         <DetailsTile icon={CalendarDays} label="Data do povoamento" emptyLabel="Não informada">
           {stocking.stockingDate ? date : null}

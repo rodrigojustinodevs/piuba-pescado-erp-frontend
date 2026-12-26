@@ -1,0 +1,107 @@
+1
+00:00:00,500 --> 00:00:03,043
+Povoar é colocar os peixes na água.
+
+2
+00:00:03,093 --> 00:00:08,376
+Registrar esse momento direito é o
+que permite saber, mais tarde, quanto
+
+3
+00:00:08,426 --> 00:00:12,450
+eles cresceram e quanta ração
+foi necessária para isso.
+
+4
+00:00:15,500 --> 00:00:17,953
+Em Produção, abra Povoamentos.
+
+5
+00:00:18,003 --> 00:00:23,210
+Cada linha é uma entrada de
+peixes, com a data, a quantidade, o
+
+6
+00:00:23,260 --> 00:00:24,879
+peso médio e o lote.
+
+7
+00:00:29,929 --> 00:00:33,945
+Clique em Novo Povoamento
+e escolha o lote TIL-04.
+
+8
+00:00:33,995 --> 00:00:36,873
+Você não precisa informar o viveiro:
+
+9
+00:00:36,923 --> 00:00:41,021
+o sistema já sabe que esse
+lote está no Viveiro 05.
+
+10
+00:00:48,071 --> 00:00:50,593
+Informe a data e a quantidade:
+
+11
+00:00:50,643 --> 00:00:54,450
+oito mil peixes, a mesma
+do cadastro do lote.
+
+12
+00:01:02,500 --> 00:01:06,060
+Agora, o peso médio de
+cada peixe na entrada:
+
+13
+00:01:06,110 --> 00:01:07,183
+trinta gramas.
+
+14
+00:01:07,233 --> 00:01:13,279
+Com oito mil peixes, isso dá duzentos
+e quarenta quilos de biomassa inicial.
+
+15
+00:01:13,329 --> 00:01:17,450
+Biomassa é o peso de todos
+os peixes do lote juntos.
+
+16
+00:01:23,500 --> 00:01:29,450
+Clique em Criar povoamento. O registro
+entra na lista e fica ligado ao lote.
+
+17
+00:01:36,500 --> 00:01:41,261
+Nos detalhes, confira a
+quantidade, o peso médio e a data.
+
+18
+00:01:41,311 --> 00:01:46,736
+Se algo saiu errado, peça a correção
+a quem tem perfil de gerente.
+
+19
+00:01:52,786 --> 00:01:56,853
+Daqui para frente, o povoamento
+acompanha a vida do lote.
+
+20
+00:01:56,903 --> 00:02:01,837
+Quando você registra uma perda ou
+uma despesca, a quantidade diminui.
+
+21
+00:02:01,887 --> 00:02:05,593
+Quando faz uma biometria,
+o peso médio é atualizado.
+
+22
+00:02:09,643 --> 00:02:12,646
+Os peixes estão na água e registrados.
+
+23
+00:02:12,696 --> 00:02:18,593
+No próximo vídeo, vamos ver como mover
+parte de um lote para outro tanque.

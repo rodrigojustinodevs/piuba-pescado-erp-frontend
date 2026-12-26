@@ -67,7 +67,7 @@ function buildColumns(batchMap: Record<string, string>): Array<DataTableColumn<S
     },
     {
       id: 'averageWeight',
-      header: 'Peso médio (kg)',
+      header: 'Peso médio (g)',
       cell: (row) => <AverageWeightCell row={row} batchMap={batchMap} />,
     },
     {

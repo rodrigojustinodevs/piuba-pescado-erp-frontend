@@ -1,0 +1,154 @@
+1
+00:00:00,500 --> 00:00:04,593
+Chegou a hora de transformar
+a produção em receita.
+
+2
+00:00:04,643 --> 00:00:10,523
+Registrando a venda no lote certo,
+você sabe quem comprou, de onde saiu o
+
+3
+00:00:10,573 --> 00:00:12,879
+peixe e quanto tem a receber.
+
+4
+00:00:15,929 --> 00:00:18,218
+Em Comercial, abra Clientes.
+
+5
+00:00:18,268 --> 00:00:23,981
+A lista mostra o segmento, a cidade,
+o limite de crédito e o total já
+
+6
+00:00:24,031 --> 00:00:25,736
+vendido para cada um.
+
+7
+00:00:30,786 --> 00:00:34,622
+Clique em Novo Cliente.
+O tipo é Pessoa Jurídica.
+
+8
+00:00:34,672 --> 00:00:40,331
+Informe a razão social e o CNPJ,
+escolha o segmento Atacado e complete o
+
+9
+00:00:40,381 --> 00:00:45,803
+contato e a cidade. O limite de
+crédito é opcional, mas protege você:
+
+10
+00:00:45,853 --> 00:00:48,658
+a venda que passar dele é bloqueada.
+
+11
+00:00:48,708 --> 00:00:50,879
+Clique em Cadastrar cliente.
+
+12
+00:01:09,929 --> 00:01:12,394
+Em Vendas, clique em Nova Venda.
+
+13
+00:01:12,444 --> 00:01:14,988
+Escolha a Peixaria Mar do Sertão.
+
+14
+00:01:15,038 --> 00:01:19,075
+Na categoria financeira,
+selecione Venda de pescado:
+
+15
+00:01:19,125 --> 00:01:21,748
+é isso que cria a conta a receber.
+
+16
+00:01:21,798 --> 00:01:25,756
+O status é Confirmada, o
+pagamento é por boleto e o
+
+17
+00:01:25,806 --> 00:01:27,879
+vencimento, em trinta dias.
+
+18
+00:01:44,929 --> 00:01:48,960
+No item, escolha o lote
+TIL-01 e o povoamento dele.
+
+19
+00:01:49,010 --> 00:01:50,881
+Os dois são necessários.
+
+20
+00:01:50,931 --> 00:01:56,564
+Informe o peso, três mil e quatrocentos
+quilos, e o preço, nove reais e
+
+21
+00:01:56,614 --> 00:01:58,164
+cinquenta por quilo.
+
+22
+00:02:12,214 --> 00:02:15,914
+O total é de trinta e dois
+mil e trezentos reais.
+
+23
+00:02:15,964 --> 00:02:20,889
+Deixe Colheita total desligada,
+porque ainda há peixe no viveiro.
+
+24
+00:02:20,939 --> 00:02:22,879
+Clique em Cadastrar venda.
+
+25
+00:02:29,929 --> 00:02:32,370
+Veja o resultado no Financeiro:
+
+26
+00:02:32,420 --> 00:02:37,111
+a conta a receber já está lá,
+pendente e com o mesmo valor.
+
+27
+00:02:37,161 --> 00:02:41,450
+Quando o cliente pagar,
+registre o pagamento por aqui.
+
+28
+00:02:48,500 --> 00:02:54,479
+O sistema compara o peso vendido com
+a biomassa estimada do lote, para
+
+29
+00:02:54,529 --> 00:02:57,149
+evitar vender o que não existe.
+
+30
+00:02:57,199 --> 00:03:01,541
+E, se a venda não se
+confirmar, use Cancelar venda.
+
+31
+00:03:01,591 --> 00:03:06,450
+O peso volta para o lote e a
+conta a receber é cancelada.
+
+32
+00:03:11,500 --> 00:03:16,379
+Cliente cadastrado, venda registrada
+e valor a receber no financeiro.
+
+33
+00:03:16,429 --> 00:03:19,664
+No próximo vídeo, vamos
+tirar o peixe da água:
+
+34
+00:03:19,714 --> 00:03:20,450
+a despesca.

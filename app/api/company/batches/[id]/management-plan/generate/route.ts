@@ -1,13 +1,34 @@
-import type { ApiManagementPlanResponse, ManagementPlan } from '@/features/managementPlan';
+import type {
+  ApiManagementPlanResponse,
+  GenerateManagementPlanInput,
+  ManagementPlan,
+} from '@/features/managementPlan';
 import { mapApiManagementPlan } from '@/features/managementPlan/utils/apiMapper';
-import { createDetailPostHandler } from '@/shared/lib/api/routeFactories';
+import { serverHttpClient } from '@/shared/lib/http';
+import { withAuthGuard } from '@/features/auth/guards/withAuthGuard';
+import { successResponse } from '@/shared/lib/api/responseEnvelope';
+import { withErrorHandling } from '@/shared/lib/api/routeMiddleware';
 
 const CONTEXT = 'Generate Management Plan API Proxy';
 
-type RouteParams = { id: string };
+type RouteParams = { params: Promise<{ id: string }> };
 
-export const POST = createDetailPostHandler<ApiManagementPlanResponse, RouteParams>({
-  backendPathBuilder: (params) => `/api/company/batch/${params.id}/management-plan/generate`,
-  context: CONTEXT,
-  mapResponse: (data): ManagementPlan => mapApiManagementPlan(data.response),
-});
+const handler = withErrorHandling(async function POST(req: Request, routeContext: RouteParams) {
+  const { id } = await routeContext.params;
+  const body = (await req.json()) as GenerateManagementPlanInput;
+
+  const data = await serverHttpClient.request<ApiManagementPlanResponse>(
+    `/api/company/batch/${id}/management-plan/generate`,
+    {
+      method: 'POST',
+      body: JSON.stringify(body),
+    },
+  );
+
+  const managementPlan: ManagementPlan = mapApiManagementPlan(data.response);
+  return successResponse(managementPlan, 202);
+}, CONTEXT);
+
+export const POST = withAuthGuard(async (_auth, req: Request, routeContext: RouteParams) =>
+  handler(req, routeContext),
+);

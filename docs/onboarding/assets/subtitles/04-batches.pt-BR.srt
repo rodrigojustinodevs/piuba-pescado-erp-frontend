@@ -1,0 +1,135 @@
+1
+00:00:00,500 --> 00:00:06,335
+O lote é o grupo de peixes que
+você acompanha do começo ao fim.
+
+2
+00:00:06,385 --> 00:00:11,659
+É ele que liga a ração, as
+pesagens, as perdas e a venda.
+
+3
+00:00:11,709 --> 00:00:15,021
+Sem o lote, os números ficam soltos.
+
+4
+00:00:18,071 --> 00:00:20,422
+Em Produção, clique em Lotes.
+
+5
+00:00:20,472 --> 00:00:26,052
+A tela mostra o total de lotes, os
+ativos, os animais e as espécies.
+
+6
+00:00:26,102 --> 00:00:31,020
+Na lista, cada linha traz a
+espécie, o cultivo, a quantidade
+
+7
+00:00:31,070 --> 00:00:32,593
+inicial e o status.
+
+8
+00:00:37,643 --> 00:00:41,304
+Clique em Novo Lote e
+fique na aba Simples.
+
+9
+00:00:41,354 --> 00:00:46,138
+O nome vai ser TIL-04. Em
+Viveiro, escolha o Viveiro 05.
+
+10
+00:00:46,188 --> 00:00:50,021
+Repare que só aparecem
+os que estão sem lote.
+
+11
+00:00:59,071 --> 00:01:03,915
+Escreva a espécie, Tilápia do
+Nilo, e a quantidade inicial:
+
+12
+00:01:03,965 --> 00:01:08,892
+oito mil peixes. A data de
+entrada já vem com o dia de hoje.
+
+13
+00:01:08,942 --> 00:01:11,879
+No tipo de cultivo, escolha Engorda.
+
+14
+00:01:23,929 --> 00:01:28,593
+Complete a descrição, que é
+obrigatória, e clique em Criar lote.
+
+15
+00:01:35,643 --> 00:01:37,936
+O lote já aparece como Ativo.
+
+16
+00:01:37,986 --> 00:01:43,996
+Em Ver detalhes, você confere todas as
+informações e encontra o atalho para
+
+17
+00:01:44,046 --> 00:01:45,450
+o plano de manejo.
+
+18
+00:01:52,500 --> 00:01:56,399
+Comprou alevinos para
+vários viveiros de uma vez?
+
+19
+00:01:56,449 --> 00:01:58,172
+Use a aba Distribuído.
+
+20
+00:01:58,222 --> 00:02:03,974
+Você informa o fornecedor, o custo
+total e quanto vai para cada viveiro.
+
+21
+00:02:04,024 --> 00:02:09,695
+O sistema cria um lote por viveiro,
+divide o custo e já deixa a conta a
+
+22
+00:02:09,745 --> 00:02:11,307
+pagar no financeiro.
+
+23
+00:02:18,357 --> 00:02:22,135
+A quantidade inicial é a
+base das contas do lote.
+
+24
+00:02:22,185 --> 00:02:26,353
+Dela saem as mortes, as
+transferências e as despescas.
+
+25
+00:02:26,403 --> 00:02:29,712
+Por isso, confira o
+número antes de salvar.
+
+26
+00:02:29,762 --> 00:02:34,164
+O lote é encerrado quando você
+registra a despesca total.
+
+27
+00:02:37,214 --> 00:02:42,637
+Você criou o lote e viu como distribuir
+uma compra em vários viveiros.
+
+28
+00:02:42,687 --> 00:02:46,156
+Falta registrar a entrada
+dos peixes na água.
+
+29
+00:02:46,206 --> 00:02:48,736
+É o povoamento, no próximo vídeo.
