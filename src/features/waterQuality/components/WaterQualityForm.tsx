@@ -20,6 +20,8 @@ import { createWaterQualitySchema, type CreateWaterQualityFormData } from '../sc
 
 type WaterQualityFormProps = {
   initialValues?: CreateWaterQualityFormData;
+  /** Campos já preenchidos num registro novo (ex.: viveiro escolhido em outra tela). */
+  prefill?: Partial<CreateWaterQualityFormData>;
   onSubmit: (data: CreateWaterQualityData) => void;
   isSubmitting?: boolean;
   submitLabel: string;
@@ -44,6 +46,7 @@ function paramHint(param: WaterParam, value: unknown) {
 
 export function WaterQualityForm({
   initialValues,
+  prefill,
   onSubmit,
   isSubmitting = false,
   submitLabel,
@@ -73,6 +76,7 @@ export function WaterQualityForm({
       salinity: 0,
       turbidity: 0,
       notes: '',
+      ...prefill,
     },
   });
 

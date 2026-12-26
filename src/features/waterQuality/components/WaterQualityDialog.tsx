@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import type { CreateWaterQualityData, WaterQuality, WaterQualityDialogMode } from '../types';
+import type { CreateWaterQualityFormData } from '../schemas';
 import { waterQualityToFormValues } from '../utils/waterQualityFormMapper';
 import { useCreateWaterQuality } from '../hooks/useCreateWaterQuality';
 import { useUpdateWaterQuality } from '../hooks/useUpdateWaterQuality';
@@ -20,6 +21,8 @@ export interface WaterQualityDialogProps {
   readonly onOpenChange: (open: boolean) => void;
   readonly mode: WaterQualityDialogMode;
   readonly record: WaterQuality | null;
+  /** Campos já preenchidos no modo `create`. */
+  readonly prefill?: Partial<CreateWaterQualityFormData>;
   /** Chamado pelo botão "Editar" da visualização (troca o modo para 'edit'). */
   readonly onEdit?: () => void;
 }
@@ -29,6 +32,7 @@ export function WaterQualityDialog({
   onOpenChange,
   mode,
   record,
+  prefill,
   onEdit,
 }: Readonly<WaterQualityDialogProps>) {
   const isView = mode === 'view';
@@ -72,6 +76,7 @@ export function WaterQualityDialog({
         <WaterQualityForm
           key={isEdit && record ? record.id : 'create'}
           initialValues={isEdit ? initialValues : undefined}
+          prefill={prefill}
           onCancel={() => onOpenChange(false)}
           onSubmit={(data: CreateWaterQualityData) => {
             if (isEdit && record) {
