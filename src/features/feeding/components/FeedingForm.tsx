@@ -18,6 +18,8 @@ const pct = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDi
 
 type FeedingFormProps = {
   initialValues?: CreateFeedingFormData;
+  /** Campos já preenchidos num registro novo (ex.: lote escolhido em outra tela). */
+  prefill?: Partial<CreateFeedingFormData>;
   onSubmit: (data: CreateFeedingData) => void;
   isSubmitting?: boolean;
   submitLabel: string;
@@ -46,6 +48,7 @@ export function toDateTimeLocalValue(value: string | null): string {
 
 export function FeedingForm({
   initialValues,
+  prefill,
   onSubmit,
   isSubmitting = false,
   submitLabel,
@@ -90,6 +93,7 @@ export function FeedingForm({
       feedType: '',
       supplyId: '',
       stockReductionQuantity: 0,
+      ...prefill,
     },
   });
 

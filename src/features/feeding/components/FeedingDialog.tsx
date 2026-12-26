@@ -19,7 +19,9 @@ type FeedingDialogProps = {
   onOpenChange: (open: boolean) => void;
   mode: FeedingDialogMode;
   feeding: Feeding | null;
-  onSuccess: () => void;
+  onSuccess?: () => void;
+  /** Campos já preenchidos no modo `create`. */
+  prefill?: Partial<CreateFeedingFormData>;
   /** Chamado pelo botão "Editar" da visualização (troca o modo para 'edit'). */
   onEdit?: () => void;
 };
@@ -48,6 +50,7 @@ export function FeedingDialog({
   mode,
   feeding,
   onSuccess,
+  prefill,
   onEdit,
 }: Readonly<FeedingDialogProps>) {
   const createFeeding = useCreateFeeding({ skipNavigateToList: true });
@@ -66,7 +69,7 @@ export function FeedingDialog({
       const payload: UpdateFeedingData = { id: feeding.id, ...data };
       updateFeeding.mutate(payload, {
         onSuccess: () => {
-          onSuccess();
+          onSuccess?.();
           handleClose();
         },
       });
@@ -75,7 +78,7 @@ export function FeedingDialog({
 
     createFeeding.mutate(data, {
       onSuccess: () => {
-        onSuccess();
+        onSuccess?.();
         handleClose();
       },
     });
@@ -111,6 +114,7 @@ export function FeedingDialog({
     return (
       <FeedingForm
         key={`create-${open ? 'open' : 'closed'}`}
+        prefill={prefill}
         onSubmit={handleSubmit}
         isSubmitting={isLoading}
         submitLabel="Criar alimentação"
